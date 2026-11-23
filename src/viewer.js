@@ -153,6 +153,30 @@
     return cells;
   }
 
+  // --- Entry state machine (Requirement 4.1-4.5) -----------------------------
+  // Pure: three-digit entry. State {buf, page}; events digit(d) | back |
+  // timeout | goto(n). Returns {state, navigate}: navigate is the page number
+  // once three digits are entered (a leading 0 is ignored, so the buffer is
+  // always 100-999 when it fires) and the buffer is then cleared; otherwise
+  // navigate is null. goto(n) sets the current page without touching the buffer.
+  function entryReducer(state, event) {
+    const buf = String((state && state.buf != null) ? state.buf : '');
+    const page = (state && state.page != null) ? state.page : 0;
+    if (!event || typeof event !== 'object') return { state: { buf, page }, navigate: null };
+    if (event.type === 'digit') {
+      const d = String(event.d);
+      // A leading 0 is ignored: the buffer never starts with 0.
+      if (buf.length === 0 && d === '0') return { state: { buf, page }, navigate: null };
+      const next = buf + d;
+      if (next.length >= 3) return { state: { buf: '', page }, navigate: Number(next) };
+      return { state: { buf: next, page }, navigate: null };
+    }
+    if (event.type === 'back') return { state: { buf: buf.slice(0, -1), page }, navigate: null };
+    if (event.type === 'timeout') return { state: { buf: '', page }, navigate: null };
+    if (event.type === 'goto') return { state: { buf, page: event.n }, navigate: null };
+    return { state: { buf, page }, navigate: null };
+  }
+
   // --- Grid rendering (Requirement 3.1-3.6) -----------------------------------
   // renderPage writes 24 row <div>s into the grid element. Each run of
   // same-colour cells is one <span class="r|g|y|m|c|w">; wide characters get
@@ -216,28 +240,153 @@
   // Node tests import the pure functions and layoutRow/renderPage. No-op in the
   // inlined browser classic script, where `module` is undefined.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, renderPage };
+    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage };
   }
 
-  // --- Browser first-screen render (Requirement 4.8, 3.1) --------------------
-  // Show page 100 from the inline <script type="text/plain" id="page-100">
-  // element with no extra request: parse it and render the 40x24 grid.
+  // --- Browser app: routing and three-digit entry (Requirement 4) -----------
+  // The build inlines this file as a classic script; this block runs only in
+  // the browser (document is defined). First load shows page 100 from the
+  // inline #page-100 element with no request, or routes to a #NNN deep link.
   if (typeof document !== 'undefined') {
-    (function showPage100() {
-      const src = document.getElementById('page-100');
-      const grid = document.getElementById('grid');
-      if (!src || !grid) return;
-      const text = src.textContent || '';
-      try {
-        renderPage(parsePage(text), grid);
-      } catch (e) {
-        grid.textContent = text; // fallback: should not happen for page 100
+    const grid = document.getElementById('grid');
+    const page100Src = document.getElementById('page-100');
+    const BUFFER_TIMEOUT_MS = 10000; // Requirement 4.4: 10s clears the buffer
+
+    let appState = { buf: '', page: 100 };
+    let bufferTimer = null;
+    // Setting location.hash ourselves fires hashchange; this holds the page we
+    // just routed to so the handler can skip the redundant re-route (and its
+    // second fetch).
+    let pendingHashNav = null;
+
+    // Row 0 header: the entry buffer while typing ("P1__"), else the current
+    // page number ("P100 GHOST TELETEXT").
+    function headerText(page, buf) {
+      return buf.length > 0
+        ? 'P' + buf + '_'.repeat(3 - buf.length) + ' GHOST TELETEXT'
+        : 'P' + page + ' GHOST TELETEXT';
+    }
+
+    // Repaint only row 0 from the current state (Requirement 4.1).
+    function renderHeader() {
+      const row0 = grid.children[0];
+      if (row0) row0.innerHTML = renderCells(layoutRow(headerText(appState.page, appState.buf)));
+    }
+
+    // Requirement 4.6: not-found shows "PAGE <n> NOT FOUND", offers page 100,
+    // and keeps the previous page number in the header and in history
+    // (appState.page is not changed here).
+    function renderNotFound(n) {
+      const body = ['No page at this number.', 'Type 100 for the index.'];
+      const rows = [];
+      rows.push(renderCells(layoutRow(headerText(appState.page, appState.buf))));
+      rows.push(renderCells(layoutRow('PAGE ' + n + ' NOT FOUND')));
+      for (let i = 0; i < 20; i++) rows.push(renderCells(layoutRow(body[i] || '')));
+      rows.push(renderCells(layoutRow('NOT FOUND')));
+      rows.push(renderCells(layoutRow('100 Index|101 Help|110 Alert|190 Hold')));
+      grid.innerHTML = rows
+        .map(function (c) { return '<div class="row">' + c + '</div>'; })
+        .join('');
+    }
+
+    function clearBufferTimer() {
+      if (bufferTimer !== null) { clearTimeout(bufferTimer); bufferTimer = null; }
+    }
+    // (Re)start the 10s timeout after entry activity; no timer when empty.
+    function resetBufferTimer() {
+      clearBufferTimer();
+      if (appState.buf.length > 0) {
+        bufferTimer = setTimeout(function () { dispatch({ type: 'timeout' }); }, BUFFER_TIMEOUT_MS);
       }
-    })();
+    }
+
+    // Run an entry event through the pure reducer and apply its side effects:
+    // header repaint, buffer timeout, and navigation when three digits land.
+    function dispatch(event) {
+      const result = entryReducer(appState, event);
+      appState = result.state;
+      if (event.type === 'digit' || event.type === 'back') resetBufferTimer();
+      else if (event.type === 'timeout') clearBufferTimer();
+      renderHeader();
+      if (result.navigate !== null) {
+        clearBufferTimer();
+        route(result.navigate);
+      }
+    }
+
+    // Requirement 4.2, 4.7: load p/en/<n>.txt and render it. A missing page
+    // shows the not-found screen and leaves the current page unchanged.
+    async function route(n) {
+      try {
+        const res = await fetch('p/en/' + n + '.txt');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const page = parsePage(await res.text());
+        renderPage(page, grid);
+        appState = entryReducer(appState, { type: 'goto', n }).state;
+        renderHeader();
+        updateHash(n);
+      } catch (e) {
+        renderNotFound(n);
+      }
+    }
+
+    // Update the hash for a navigation; guarded so our own change does not
+    // trigger a second route (Requirement 4.7).
+    function updateHash(n) {
+      const target = '#' + n;
+      if (location.hash !== target) {
+        pendingHashNav = n;
+        location.hash = target;
+      }
+    }
+
+    function parseHash(hash) {
+      const m = /^#(\d{3})$/.exec(hash || '');
+      return m ? Number(m[1]) : null;
+    }
+
+    function onHashChange() {
+      const n = parseHash(location.hash);
+      if (n === null) return;
+      if (pendingHashNav !== null && pendingHashNav === n) { pendingHashNav = null; return; }
+      pendingHashNav = null;
+      route(n);
+    }
+
+    // Requirement 4.1, 4.5: digits append to the buffer; Backspace undoes one.
+    function onKeyDown(e) {
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        dispatch({ type: 'digit', d: e.key });
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        dispatch({ type: 'back' });
+      }
+    }
+
+    // Requirement 4.8: no hash -> page 100 from inline content, no request.
+    // Requirement 4.7: #NNN on load -> route to that page.
+    function init() {
+      window.addEventListener('hashchange', onHashChange);
+      document.addEventListener('keydown', onKeyDown);
+      const n = parseHash(location.hash);
+      if (n !== null) {
+        route(n);
+      } else if (page100Src) {
+        try {
+          renderPage(parsePage(page100Src.textContent || ''), grid);
+        } catch (e) {
+          grid.textContent = page100Src.textContent || '';
+        }
+        renderHeader();
+      }
+    }
+
+    if (grid) init();
   }
 
   // Expose the viewer API on the page for E2E tests and later tasks.
   if (typeof window !== 'undefined') {
-    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText };
+    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer };
   }
 })();
