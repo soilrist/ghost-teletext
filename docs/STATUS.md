@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 1/10 조각 (M0-01 끝)
+- 마일스톤: M0 뼈대 — 2/10 조각 (M0-02 끝)
 - 브랜치: develop
-- 다음 조각: M0-02 (LICENSE·README 뼈대)
+- 다음 조각: M0-03 (Kiro: page-viewer task 1)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
@@ -15,6 +15,18 @@
 
 ---
 
+## #0003 · 2026-11-23 · M0-02 LICENSE·README 뼈대
+- 계획: M0-02 `LICENSE`(MIT)·`README.md` 뼈대 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: `LICENSE` `README.md` / 근거: DESIGN §1 한 줄 소개
+- 한 것: MIT LICENSE(저작자 soilrist, 2026), 영어 README(이름·한 줄 소개·"Snapshot, not live"·실행 명령 칸·License).
+- 커밋: `docs(repo)` 1개
+- 검사: 1층 못 함(코드 없음) / 2층 통과(`head -1 LICENSE` → `MIT License`, `grep -c "Ghost Teletext" README.md` → `1`, 실명·이메일 grep → `0`. `jev.py evidence` 결과는 아래 커밋 전 확인) / 3층 못 함(화면 없음)
+- 플레이어 눈: 해당 없음
+- 점검한 규칙: GitCommit, DESIGN §1·§11
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음
+- INBOX 처리: 처리할 줄 없음
+- 다음: M0-03
+
+---
 ## #0002 · 2026-11-23 · M0-01 .gitignore 정리
 - 계획: M0-01 `.gitignore` 에 `node_modules/` `dist/` `test-results/` `playwright-report/` `제출본/footage/` 추가 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: `.gitignore` / 근거: DESIGN §9.3 (`.kiro/` 무시하면 실격)
 - 한 것: `.gitignore` 끝에 Node·Playwright 블록 추가(`.kiro/` 는 무시하지 않는다는 주석 포함). 기존 Unity 식 줄은 건드리지 않음.

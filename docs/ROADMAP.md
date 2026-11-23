@@ -12,7 +12,7 @@
 
 ## M0 — 뼈대 (합격: 새로 받은 저장소에서 `npm run build && npm test && npm run e2e` 가 통과하고 100번 글자가 화면에 보인다)
 - [x] M0-01 `.gitignore` 정리 — `node_modules/` `dist/` `test-results/` `playwright-report/` `제출본/footage/` 추가. 합격: `git check-ignore -q .kiro/steering/product.md; echo $?` → `1` (무시 안 됨), `git check-ignore -q dist/x; echo $?` → `0`
-- [ ] M0-02 `LICENSE`(MIT, 저작자 `soilrist`, 2026) + 영어 `README.md` 뼈대(이름·한 줄 소개·"snapshot, not live"·실행 명령 칸) — 합격: `head -1 LICENSE` → `MIT License`, `grep -c "Ghost Teletext" README.md` ≥ 1, 실명·이메일 0건
+- [x] M0-02 `LICENSE`(MIT, 저작자 `soilrist`, 2026) + 영어 `README.md` 뼈대(이름·한 줄 소개·"snapshot, not live"·실행 명령 칸) — 합격: `head -1 LICENSE` → `MIT License`, `grep -c "Ghost Teletext" README.md` ≥ 1, 실명·이메일 0건
 - [ ] M0-03 Kiro: spec `page-viewer` task 1 (프로젝트 뼈대) — 합격: `npm run build | tail -1` 이 `BUILD OK pages=2 shell_gz=` 로 시작, `npm test` → `fail 0`, `.kiro/specs/page-viewer/tasks.md` task 1 이 `[x]`
 - [ ] M0-04 출처 확인 ① 재난문자(`kr-alert`) — 키 없이 받을 수 있는 길을 순서대로 실제로 받아 본다: (가) 공공데이터포털 파일데이터 (나) 국민재난안전포털 재난문자 목록 화면이 부르는 주소. 받은 명령·HTTP 코드·첫 200바이트·날짜 범위·라이선스 문구를 `docs/source-check.md` 에 적는다. 합격: 그 파일에 `kr-alert` 줄과 `판정: 쓸 수 있음 / 못 씀(이유)` 이 있고, 쓸 수 있으면 `data/raw/kr-alert/` 에 원본 1개. 키·토큰 0건
 - [ ] M0-05 출처 확인 ② 대피시설(`kr-shelter`, `kr-temp-shelter`) — 파일을 실제로 내려받아 줄 수·칸 이름·좌표 유무·라이선스 문구를 `docs/source-check.md` 에 적는다. 합격: `wc -l data/raw/kr-shelter/*` 가 1 보다 크거나, 못 받으면 이유와 HTTP 코드가 적혀 있다
