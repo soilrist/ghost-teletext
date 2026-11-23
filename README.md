@@ -6,10 +6,11 @@ Dead tech that still gets through: disaster alerts and shelters in 1 KB pages yo
 
 ## Run it
 
-_Commands will be filled in when the project skeleton lands (milestone M0-03)._
+Needs Node 20+ and Python 3. Run these in order (the Playwright browser download is needed once, only for `npm run e2e`):
 
 ```
 npm install
+npx playwright install chromium
 npm run build
 npm test
 npm run e2e

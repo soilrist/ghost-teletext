@@ -5,15 +5,24 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 8/10 조각 (M0-09 시트 작성됨, jev 통과 못 받아 `[ ]` 유지)
+- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 시트 작성됨, jev 통과 못 받아 `[ ]` 유지. M0-98 완료)
 - 브랜치: develop
-- 다음 조각: M0-09 검증 다시(시트는 docs/reference/teletext-look.md 에 있음) → 그다음 M0-98. 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
+- 다음 조각: M0-09 검증 다시(시트는 docs/reference/teletext-look.md 에 있음) → 그다음 M1-01. 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0011 · 2026-11-23 · M0-98 처음 하는 사람 통 점검
+- 계획: M0-98 / 고른 이유: INBOX 에 루프 몫 없음, M0-09 는 지난 바퀴 jev 4회 미통과라 다음 `[ ]` → M0-98 / 파일: README.md
+- 한 것: 임시 폴더에 `git clone` 후 네 명령 실행. 전부 종료 코드 0. README 에 Node/Python 요구와 `npx playwright install chromium` 한 줄 추가(새 컴퓨터는 브라우저가 없어 e2e 가 막힘 — 이 컴퓨터는 캐시가 있어 통과했으므로 그 명령 자체는 이번에 돌리지 않음). 임시 clone 폴더는 삭제 권한이 거절돼 시스템 임시 폴더에 남아 있다(저장소 밖, 무해).
+- 커밋: `docs(readme)` + 이 기록
+- 검사: 1층 해당 없음 / 2층 통과 — 실제 출력: `npm install exit=0 added 3 packages`, `npm run build exit=0 BUILD OK pages=2 shell_gz=1228 max_page=187`, `npm test exit=0 ℹ fail 0`, `npm run e2e exit=0 4 passed (1.6s)`. jev evidence → SUPPORTED(p 0.72). / 3층 해당 없음.
+- 점검한 규칙: 규칙 11·12·13·15
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 처리할 줄 없음
+- 다음: M0-09 jev 재시도, 그다음 M1-01.
 
 ## #0010 · 2026-11-23 · M0-09 레퍼런스 시트 (검증 미통과)
 - 계획: M0-09 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: docs/reference/teletext-look.md / 근거: DESIGN §7·§4.1·Reference.md §2·§6

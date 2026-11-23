@@ -20,7 +20,7 @@
 - [x] M0-07 Kiro: spec `page-viewer` task 2 (Playwright 스모크) — 합격: `npm run e2e | tail -3` 에 `passed` 가 있고 `failed` 없음(desktop·mobile 두 프로젝트)
 - [x] M0-08 사례 사실 조사 → `docs/case-facts.md` — DESIGN §5.4 사례(1순위 2025-03 경북 산불, 재현 날짜 2025-03-25)의 그 날 재난문자 원문을 M0-04 에서 확정한 출처에서 찾는다. 문자마다 발송 시각·발송 기관·원문·출처 주소. 통신 장애·피해 숫자는 공식 발표·보도 주소가 있는 것만 적고 없으면 "확인 안 됨". 원문을 10건 이상 못 구하면 §5.4 대체 순서로 바꾸고 DESIGN §5.4 를 고친다. 합격: `grep -c "^| " docs/case-facts.md` ≥ 12, 출처 주소 없는 줄 0, 실종자 문자 0
 - [ ] M0-09 레퍼런스 시트 `docs/reference/teletext-look.md` — 장르 규칙(격자·8색·블록 글자·번호·색 버튼)과 **안 베낄 것 목록**(DESIGN §7), 우리 머리줄·색 배치 초안을 글자 그림으로. 합격: 파일에 "따를 것" "다르게 할 것" 두 표가 있고 실제 방송사 화면 그림 파일 0개
-- [ ] M0-98 처음 하는 사람 통 점검 — 임시 폴더에 `git clone` 한 새 사본에서 README 순서 그대로 `npm install && npm run build && npm test && npm run e2e`. 막힌 곳은 README 를 고친다. 합격: 네 명령 종료 코드 전부 0 (출력 마지막 줄을 STATUS 에 인용)
+- [x] M0-98 처음 하는 사람 통 점검 — 임시 폴더에 `git clone` 한 새 사본에서 README 순서 그대로 `npm install && npm run build && npm test && npm run e2e`. 막힌 곳은 README 를 고친다. 합격: 네 명령 종료 코드 전부 0 (출력 마지막 줄을 STATUS 에 인용)
 - [!] 감독: M0 검수 — 출처 판정(§5.3)·사례 사실(`docs/case-facts.md`)·`docs/kiro-usage.md` 기록이 실제와 맞는지 — 기다리는 마일스톤: M2
 - [!] 사람: Kiro 크레딧 신청(무료분이 모자랄 때만) — https://kiroween.devpost.com/ 의 크레딧 신청 양식, **12/2(수) 05:00 KST 까지** — 기다리는 마일스톤: M2, M3
 
