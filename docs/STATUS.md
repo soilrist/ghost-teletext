@@ -15,6 +15,15 @@
 
 ---
 
+## #0026 · 2026-11-23 · M3-03 Devpost 설명 글
+- 계획: M3-03 / 고른 이유: INBOX 에 루프 몫 없음(막힘 2줄뿐), M1·M2 `[ ]` 는 Kiro 한도 소진으로 대기 → Kiro 불필요한 M3-03 / 파일: 제출본/devpost-description.md / 근거: DESIGN §1·§5.4, docs/case-facts.md
+- 한 것: 영어 7절(Inspiration~What's next) + Why Resurrection + Built with. 측정값이 없어 숫자는 한도(1,024B·8,192B gzip)만 「limits」로 적고 "NOT MEASURED" 라고 밝힘. 사례는 영덕 14건(case-facts §1)만 인용, 통신 장애는 "news reports said" 로만.
+- 커밋: `docs(submission)` 이 기록과 함께
+- 검사: 1층 못 함 / 2층 못 함(판정 보류) — `grep -ciE 'saved lives|replaces|real-time|live data' 제출본/devpost-description.md` 출력 `0` 이지만 `jev.py evidence` 가 NOT_SUPPORTED(p 0.38) 라 통과로 쓰지 않음 / 3층 못 함(문서)
+- 점검한 규칙: 규칙 10, 11, 14, 15
+- 가정한 것: "측정 숫자가 measurements.json 과 같음" 은 파일이 아직 없어 해당 없음(숫자를 쓰지 않음). 측정이 생기면 Accomplishments 를 다시 채워야 함(M2-16 뒤)
+- 다음: M3-10(SUBMIT.md) 또는 M3-08(공개 전 점검). Kiro 재개 후 M1-04 nav.spec
+
 ## #0025 · 2026-11-23 · M3-01 README 영어 완성
 - 계획: M3-01 / 고른 이유: INBOX 에 루프 몫 없음(막힘 2줄뿐), M1·M2 `[ ]` 는 Kiro 한도 소진으로 대기 → Kiro 불필요한 M3-01 / 파일: README.md / 근거: DESIGN §5.3·§6.1
 - 한 것: Why teletext · Measured numbers(측정값 없음을 그대로 적음, 한도만 「limits」로 구분) · Data sources & licences · How it was built with Kiro · Honest limits 절 추가. License 를 맨 끝으로 옮김. `.kiro/agents/` 는 추적 파일 0개라 언급 뺌.
