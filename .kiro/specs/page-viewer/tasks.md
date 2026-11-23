@@ -10,7 +10,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - Create `tests/unit/smoke.test.mjs` asserting the build output line format.
   - _Requirements: 2.5, 2.6_
 
-- [ ] 2. Add Playwright and a smoke e2e test
+- [x] 2. Add Playwright and a smoke e2e test
   - Add devDependency `@playwright/test`; `playwright.config.mjs` with a `webServer` running `npm run serve` on port 4173, Chromium only, projects `desktop` (1280x800) and `mobile` (360x740).
   - `tests/e2e/smoke.spec.mjs`: opening `/` shows the text of page 100; no cross-origin requests are made.
   - _Requirements: 4.8, 3.7_

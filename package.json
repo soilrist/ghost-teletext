@@ -10,5 +10,8 @@
     "test": "node --test \"tests/unit/**/*.test.mjs\"",
     "e2e": "npx playwright test",
     "serve": "python3 -m http.server 4173 -d dist"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }
