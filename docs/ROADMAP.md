@@ -71,7 +71,7 @@
 - [ ] M3-01 `README.md` 영어 완성(일꾼) — What / Why teletext / How to use / Measured numbers(§6.3 값만, 잰 조건) / Data sources & licences / How it was built with Kiro(`.kiro/` 안내) / Honest limits / License. 합격: `grep -ci "real-time\|live data" README.md` → `0`, 숫자마다 잰 날짜
 - [!] M3-02 (주소 대기) README·`제출본/` 글에 공개 저장소·데모 주소 넣기 — 합격: `grep -c "미정\|TBD" README.md 제출본/*.md` → `0`
 - [ ] M3-03 `제출본/devpost-description.md`(영어: Inspiration / What it does / How we built it / Challenges / Accomplishments / What we learned / What's next, 카테고리 Resurrection 이유 한 단락) — 합격: 파일 있음, 측정 숫자가 `docs/measurements.json` 과 같음, "saved lives"·"replaces" 0건
-- [ ] M3-04 `제출본/kiro-usage-writeup.md`(영어: steering·spec·hooks·CLI 위임을 어떻게 썼나, `docs/kiro-usage.md` 의 실제 숫자 — 호출 수·통과율·재시도, 가장 잘 된 지시 1개와 실패 1개 원문, "첫 spec 은 기획 단계에서 사람이 방향을 잡아 썼다" 밝힘) — 합격: 인용 숫자가 `docs/kiro-usage.md` 줄 수와 같음(명령으로 세어 STATUS 인용)
+- [x] M3-04 `제출본/kiro-usage-writeup.md`(영어: steering·spec·hooks·CLI 위임을 어떻게 썼나, `docs/kiro-usage.md` 의 실제 숫자 — 호출 수·통과율·재시도, 가장 잘 된 지시 1개와 실패 1개 원문, "첫 spec 은 기획 단계에서 사람이 방향을 잡아 썼다" 밝힘) — 합격: 인용 숫자가 `docs/kiro-usage.md` 줄 수와 같음(명령으로 세어 STATUS 인용)
 - [x] M3-05 `제출본/video-script.md`(영어, **3분 미만** — 낭독 400단어 이하) + 화면 목록 표(초 / 화면 / 누를 숫자 / 내레이션 / 자막) — 흐름: 문제 15초 → 숫자 3개 시연 → 사례 재현 → 보류 페이지 → 큰 글씨·끊김 → 측정값 800 → Kiro spec·hook 화면 30초 → 맺음. 음악 없음(또는 무음). 합격: `wc -w` 내레이션 ≤ 400, 화면 목록 합계 ≤ 175초
 - [ ] M3-06 Kiro: `scripts/record-footage.mjs`(Playwright 영상 녹화로 M3-05 화면 목록을 그대로 눌러 `제출본/footage/*.webm` 생성 — 깃 제외) — 합격: `ls 제출본/footage/*.webm | wc -l` ≥ 1, `git status --porcelain 제출본/footage` 빈 출력
 - [ ] M3-07 `제출본/rules-checklist.md` — 요강(https://kiroween.devpost.com/rules) 제출 조건을 한 줄씩 옮기고 줄마다 충족 증거(파일·명령 출력) / 사람 몫 / 미충족. 합격: "미충족" 0, 사람 몫 줄마다 주소
