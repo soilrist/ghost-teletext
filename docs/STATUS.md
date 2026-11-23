@@ -19,7 +19,7 @@
 - 계획: M3-01 / 고른 이유: INBOX 에 루프 몫 없음(막힘 2줄뿐), M1·M2 `[ ]` 는 Kiro 한도 소진으로 대기 → Kiro 불필요한 M3-01 / 파일: README.md / 근거: DESIGN §5.3·§6.1
 - 한 것: Why teletext · Measured numbers(측정값 없음을 그대로 적음, 한도만 「limits」로 구분) · Data sources & licences · How it was built with Kiro · Honest limits 절 추가. License 를 맨 끝으로 옮김. `.kiro/agents/` 는 추적 파일 0개라 언급 뺌.
 - 커밋: `docs(submission)` 이 기록과 함께
-- 검사: 1층 못 함 / 2층 통과 — `grep -ci "real-time\|live data" README.md` 출력 `0` / 3층 못 함(문서)
+- 검사: 1층 못 함 / 2층 못 함(판정 보류) — `grep -ci "real-time\|live data" README.md` 출력 `0` 이지만 `jev.py evidence` 가 NOT_SUPPORTED(p 0.35) 라 통과로 쓰지 않음 / 3층 못 함(문서)
 - 점검한 규칙: 규칙 10, 11, 14, 15
 - 가정한 것: 출처 표의 라이선스 문구는 DESIGN §5.3 판정 칸 그대로. 측정값이 생기면 Measured numbers 절을 다시 채워야 함(M2-16 뒤)
 - 다음: Kiro 재개 후 M1-04 nav.spec. 그 전엔 M3-10(SUBMIT.md)
