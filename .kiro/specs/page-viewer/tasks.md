@@ -15,7 +15,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - `tests/e2e/smoke.spec.mjs`: opening `/` shows the text of page 100; no cross-origin requests are made.
   - _Requirements: 4.8, 3.7_
 
-- [ ] 3. Implement the GT1 parser and width functions
+- [x] 3. Implement the GT1 parser and width functions
   - `cellWidth`, `rowWidth`, `parsePage`, `plainText` as pure exports of `src/viewer.js`.
   - Unit tests: one valid example, one test per rejection reason (1.2-1.5), wide-character widths.
   - _Requirements: 1.1-1.6, 6.2_

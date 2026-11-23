@@ -1,0 +1,5 @@
+{
+  "type": "commonjs",
+  "private": true,
+  "_comment": "src/viewer.js is a classic browser script (inlined by the build) that also exports its pure functions for Node tests via a `typeof module` guard. This file marks it CommonJS so that guard actually runs under Node."
+}
