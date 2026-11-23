@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 ### Added
+- 40×24 격자 화면: 8색 낱말, 넓은 글자 2칸, 360px 폭에 맞춤
 ### Changed
 ### Fixed
 ### Removed

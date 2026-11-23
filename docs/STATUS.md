@@ -5,15 +5,25 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-02 까지 완료
+- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-03 까지 완료
 - 브랜치: develop
-- 다음 조각: M1-03 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
+- 다음 조각: M1-04 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0015 · 2026-11-23 · M1-03 40×24 격자 그리기 (Kiro task 5)
+- 계획: M1-03 / 고른 이유: INBOX 에 루프 몫 없음, ROADMAP 첫 `[ ]` / 파일: src/viewer.js, src/viewer.css, tests/e2e/grid.spec.mjs, tests/unit/layout.test.mjs / 근거: page-viewer requirements 3.1-3.7
+- 한 것: Kiro 1회 호출(약 9분, 17:17~17:27). layoutRow·renderPage·8색 CSS·넓은 글자 2칸, 시험 추가. 첫 캡처에서 글자가 모바일에서 너무 작고 데스크톱은 맨 아래 줄이 잘려, 일꾼이 viewer.css 한 줄(font-size `min(3.9vw, 3.3vh)`)과 tasks.md 체크박스 한 줄을 직접 고침(손질 2줄).
+- 커밋: `feat(ui)` 67f9060 + 이 기록
+- 검사: 1층 통과 — 실제 출력 `ℹ pass 27` `ℹ fail 0`, jev SUPPORTED(p 0.95) / 2층 통과 — `BUILD OK pages=2 shell_gz=4331 max_page=187`, e2e `6 passed (1.2s)`, jev SUPPORTED(p 0.88) / 3층 통과 — `captures/viewer-desktop.png`·`captures/viewer-mobile.png` 를 열어 봄: 888 의 RED·GREEN·YELLOW·MAGENTA·CYAN·WHITE 가 각각 빨·초·노·자홍·청록·흰으로 보임, 360px 에서 가로로 넘치지 않고(맨 아래 줄 끝 x≈325) 마지막 두 줄(상태·색 버튼)이 보임, 한글 줄 칸 맞음.
+- 플레이어 눈: 처음 하는 사람 — 아직 입력 없음(M1-04) / 손 — 글자 높이 약 12px(360px 폭)로 작음, 큰 글씨 설정은 M1-11 / 카메라 — 40칸 다 보임 / 장르 — 검정 바탕·8색 맞음 / 갇힘 — 해당 없음. 레퍼런스 시트는 "대조 포인트"만 봤고 그림 시트는 없음.
+- 점검한 규칙: 규칙 11·12·13, DESIGN §9.2(호출 1번, 9분 이내), check_conventions 통과
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 처리할 줄 없음
+- 다음: M1-04 (세 자리 이동·`#번호`·없는 페이지)
 
 ## #0014 · 2026-11-23 · M1-02 빌드 한도 (Kiro task 4)
 - 계획: M1-02 / 고른 이유: INBOX 에 루프 몫 없음(막힘 1줄은 감독 몫), ROADMAP 첫 `[ ]` / 파일: scripts/build.mjs, tests/unit/build.test.mjs, tests/fixtures/bad-*/ / 근거: page-viewer requirements 2.1-2.5
