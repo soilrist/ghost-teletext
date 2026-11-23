@@ -68,7 +68,7 @@
 - [!] 감독: M2 검수 — 사례 원문·영어 번역·측정값(§6.3)이 실제와 맞는지, 과장 문구 없는지 — 기다리는 마일스톤: M3
 
 ## M3 — 제출물 (합격: `제출본/` 만 보고 사람이 30분 안에 제출할 수 있다 — **12/3 까지**)
-- [ ] M3-01 `README.md` 영어 완성(일꾼) — What / Why teletext / How to use / Measured numbers(§6.3 값만, 잰 조건) / Data sources & licences / How it was built with Kiro(`.kiro/` 안내) / Honest limits / License. 합격: `grep -ci "real-time\|live data" README.md` → `0`, 숫자마다 잰 날짜
+- [x] M3-01 `README.md` 영어 완성(일꾼) — What / Why teletext / How to use / Measured numbers(§6.3 값만, 잰 조건) / Data sources & licences / How it was built with Kiro(`.kiro/` 안내) / Honest limits / License. 합격: `grep -ci "real-time\|live data" README.md` → `0`, 숫자마다 잰 날짜
 - [!] M3-02 (주소 대기) README·`제출본/` 글에 공개 저장소·데모 주소 넣기 — 합격: `grep -c "미정\|TBD" README.md 제출본/*.md` → `0`
 - [ ] M3-03 `제출본/devpost-description.md`(영어: Inspiration / What it does / How we built it / Challenges / Accomplishments / What we learned / What's next, 카테고리 Resurrection 이유 한 단락) — 합격: 파일 있음, 측정 숫자가 `docs/measurements.json` 과 같음, "saved lives"·"replaces" 0건
 - [x] M3-04 `제출본/kiro-usage-writeup.md`(영어: steering·spec·hooks·CLI 위임을 어떻게 썼나, `docs/kiro-usage.md` 의 실제 숫자 — 호출 수·통과율·재시도, 가장 잘 된 지시 1개와 실패 1개 원문, "첫 spec 은 기획 단계에서 사람이 방향을 잡아 썼다" 밝힘) — 합격: 인용 숫자가 `docs/kiro-usage.md` 줄 수와 같음(명령으로 세어 STATUS 인용)
