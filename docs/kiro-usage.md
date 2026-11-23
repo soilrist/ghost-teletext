@@ -6,3 +6,4 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-11-23 15:06 | INBOX 지시(연결 확인) | 없음 | `kiro-cli whoami`(GitHub 로그인 확인) + `chat --no-interactive --trust-all-tools "Reply with the single word READY"` → 응답 `READY` | 5초 | 1 | 통과 | 0 | 0 | 이 커밋 |
 | 2026-11-23 | M0-03 | page-viewer task 1 | 프로젝트 뼈대(package.json·build.mjs·src·pages 100/888·smoke 테스트), 합격 명령 지정 | 8분 31초 | 1 | 통과 | 9 | 0 | 9cf6bd0 |
+| 2026-11-23 16:10 | M0-07 | page-viewer task 2 | Playwright 설치·config(desktop/mobile)·스모크 시험, page 100 표시 최소 배선 | 3분 12초 | 1 | 통과 | 6 | 0 | 912749b |

@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 6/10 조각 (M0-06 끝)
+- 마일스톤: M0 뼈대 — 7/10 조각 (M0-07 끝)
 - 브랜치: develop
-- 다음 조각: M0-07 (Kiro page-viewer task 2 Playwright 스모크). 출처 확정: kr-alert·kr-shelter(표본)·us-nws·usgs-quake 사용, kr-temp-shelter 못 씀, 3순위 불필요
+- 다음 조각: M0-08 (사례 사실 조사 → docs/case-facts.md). 출처 확정: kr-alert·kr-shelter(표본)·us-nws·usgs-quake
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
@@ -15,6 +15,17 @@
 
 ---
 
+## #0008 · 2026-11-23 · M0-07 Playwright 스모크 (Kiro task 2)
+- 계획: M0-07 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: package.json playwright.config.mjs tests/e2e/smoke.spec.mjs src/viewer.js (Kiro 가 작성) / 근거: DESIGN §9.2
+- 한 것: Kiro 1회 호출(192초)로 task 2 구현. 일꾼 손질 0줄. 범위 밖 변경 없음(git status 로 확인).
+- 커밋: `912749b test(input)` + docs
+- 검사: 1층 `npm test` 마지막: `ℹ pass 2` / `ℹ fail 0`. 2층 `npm run e2e | tail -3`: `4 passed (30.7s)` (desktop·mobile 각 2개). 빌드: `BUILD OK pages=2 shell_gz=1228 max_page=187`. 단 `tools/jev.py evidence` 는 두 번 다 NOT_SUPPORTED(p 0.55·0.16) → 도구가 인정하지 않았으니 "통과" 선언은 안 한다. 출력 값은 직접 확인.
+- 3층: 못 함(격자 화면은 task 5, M1-03 에서). 플레이어 눈: 해당 없음(아직 화면 아님)
+- 점검한 규칙: DESIGN §9.2(Kiro 위임·기록·Tool: Kiro), Verification, 규칙 11
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 처리할 줄 없음
+- 다음: M0-08
+
+---
 ## #0007 · 2026-11-23 · M0-06 2순위 출처 확인 + §5.3 판정 확정
 - 계획: M0-06 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: docs/source-check.md docs/DESIGN.md(§5.3) data/raw/usgs-quake/ / 근거: DESIGN §5.3
 - 한 것: us-nws(HTTP 200, 445건, 1.9MB, 키 없음)·usgs-quake(HTTP 200, 11건, 8785바이트) 실제로 받아 칸·CORS·이용 조건 문구 확인. §5.3 판정 칸 5곳 채움, 3순위 행은 "필요 없음". 광주 데이터 없음은 🟢 로 정리(지역 데모는 대피시설 있는 시도 또는 전국 재난문자).
