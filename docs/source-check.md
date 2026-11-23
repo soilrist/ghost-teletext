@@ -37,3 +37,23 @@
 - 위와 같은 경로로 `columList.json` → HTTP 200 이나 `totalCount` 0, `standard.json` → HTTP 200 본문 `[]`. 칸 이름만 확인(임시주거시설명, 상세시설명, 도로명, 지번주소, 위도, 경도, 최대수용인원수, 관리기관명, 전화, 기준일).
 - 판정: **지금은 쓸 수 없음(익명으로 자료를 못 받음).** 시·군·구 파일을 개별로 받는 길은 있으나 지역마다 형식이 달라 M0 범위 밖. 대안은 M0-06 에서 결정(대피시설 5204곳만 쓰고 임시주거는 "자료 없음" 페이지로 정직하게 표시).
 - 출처 구분: 공식(공공데이터포털 페이지·내부 경로). 확인일 2026-11-23.
+
+## us-nws — 미국 기상 특보 (루프 7바퀴, 확인일 2026-11-23) — 쓸 수 있음
+- `curl -A "kiroween-demo-check" https://api.weather.gov/alerts/active` → HTTP 200, 1911010바이트 JSON. 특보 445건, 갱신 2026-11-23T07:05:16+00:00. User-Agent 없이도 HTTP 200. 키·로그인 0건.
+- 응답 머리: `access-control-allow-origin: *`, `cache-control: public, max-age=1, s-maxage=5`. 항목 칸: event, severity, urgency, areaDesc, headline, description, instruction, sent, expires, senderName 등.
+- 이용 조건: `weather.gov/disclaimer` 본문 "…public domain, unless specifically annotated otherwise, and may be used freely by the public." → 출처 표시는 예의로 한다.
+- 판정: **쓸 수 있음.** 1.9MB 라 빌드 때 일부(예: 심각도 상위 N건)만 잘라 스냅숏으로 쓴다. 화면에 기준 시각 표시.
+- 출처 구분: 공식(NWS API·면책 페이지).
+
+## usgs-quake — 세계 지진 (루프 7바퀴, 확인일 2026-11-23) — 쓸 수 있음
+- `curl https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson` → HTTP 200, 8785바이트, 지진 11건, api 2.8.2. 키 0건. 머리: `access-control-allow-origin: *`, `cache-control: public, max-age=60`.
+- 칸: mag, place, time, updated, url, felt, alert, tsunami, sig, title 등.
+- 이용 조건: `usgs.gov/information-policies-and-instructions/copyrights-and-credits` 본문 "…public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose so long as you do not: 1) claim it is your own…" → 출처(USGS) 표시하고 내 것이라 주장하지 않는다.
+- 판정: **쓸 수 있음.** 원본 사본 `data/raw/usgs-quake/significant_month-20261123.geojson`(8KB, 커밋).
+- 출처 구분: 공식(USGS 페이지).
+
+## 최종 출처 확정 (DESIGN §5.3)
+- 쓴다: `kr-alert`(연 1회 스냅숏, CC BY 4.0), `kr-shelter`(5204곳 표본, 광주 0), `us-nws`, `usgs-quake`.
+- 못 씀: `kr-temp-shelter`(익명으로 자료 0건) → "자료 없음" 페이지로 정직하게 표시.
+- `kr-alert-manual`(3순위): 1순위 `kr-alert` 가 성공했으므로 필요 없음 → 감독에게 수동 저장을 청하지 않는다.
+- 광주 데이터 없음: 지역 데모는 대피시설이 있는 시도(대구·경남·경기) 또는 전국 단위 재난문자로 한다. 방향 변경이 아니므로 🟢.
