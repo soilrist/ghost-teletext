@@ -1,4 +1,4 @@
-/* Ghost Teletext — shell styles. The 40x24 grid, 8 colours and keypad arrive in later tasks. */
+/* Ghost Teletext — shell styles. 40x24 grid, eight colours, wide-cell alignment. */
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -7,7 +7,25 @@ body {
   color: #fff;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
-#grid { margin: 0; padding: .25rem; white-space: pre; line-height: 1.2; }
+/* The 40x24 grid. Font size scales with the viewport (design.md clamp) so the
+   full 40 columns fit a 360px screen with no horizontal scroll (Requirement 3.6). */
+#grid {
+  margin: 0;
+  padding: .25rem;
+  white-space: pre;
+  line-height: 1.2;
+  font-size: min(3.9vw, 3.3vh);
+}
+/* A wide (East Asian) character occupies 2 cells; an inline-block at 2ch keeps
+   columns aligned (Requirement 3.3). */
+#grid .wd { display: inline-block; width: 2ch; }
+/* Text colours on black. Blue is decoration-only and never a text colour. */
+#grid .r { color: #ff4040; }
+#grid .g { color: #40ff40; }
+#grid .y { color: #ffff40; }
+#grid .m { color: #ff40ff; }
+#grid .c { color: #40ffff; }
+#grid .w { color: #ffffff; }
 /* Screen-reader mirror: visually hidden, still announced. */
 .visually-hidden {
   position: absolute !important;
