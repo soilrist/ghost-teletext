@@ -10,12 +10,12 @@
 | 4 | 공개 GitHub 저장소(GitLab 불가) | 사람 몫 | 새 저장소 만들기 https://github.com/new (공개) |
 | 5 | 오픈소스 라이선스 파일 | 충족 | `LICENSE` 첫 줄 `MIT License` |
 | 6 | 루트 `/.kiro` (specs·hooks·steering), `.gitignore` 에 넣지 않기 | 미충족 | `git check-ignore -q .kiro` → 종료 코드 1(무시 안 됨) 확인. 하지만 `git ls-files .kiro` 6개 — hooks 없음(M1-15 대기) |
-| 7 | 기능 설명 글(영어) | 미충족 | M3-03 |
-| 8 | Kiro 활용 글(영어) | 미충족 | M3-04 |
+| 7 | 기능 설명 글(영어) | 충족(초안) | `제출본/devpost-description.md` 735단어. 측정값은 아직 없어 숫자 인용 없음 — 측정(M2) 뒤 다시 대조 |
+| 8 | Kiro 활용 글(영어) | 충족(초안) | `제출본/kiro-usage-writeup.md` 933단어, 숫자는 `docs/kiro-usage.md` 출처. Kiro 한도 소진 뒤 호출 수가 바뀌면 갱신 |
 | 9 | 카테고리 1개 선택 (Resurrection) | 사람 몫 | 제출 양식 https://kiroween.devpost.com/ |
 | 10 | 제출 기간(10/30~) 안에 새로 만든 것 | 충족(이력) | `git log --reverse` 첫 커밋 날짜로 M3-98 에서 재확인 |
 | 11 | 마감 2026-12-04 14:00 PT = 12/5 07:00 KST | 사람 몫 | https://kiroween.devpost.com/ 에서 제출 버튼 |
 | 12 | Devpost 가입·제출 | 사람 몫 | https://devpost.com/ |
 | 13 | 상금 수령 시 W-8BEN | 사람 몫(수상 뒤) | 요강 원문 확인 필요 |
 
-미충족 5줄은 M1·M2·M3 가 채운다. M3-98 에서 다시 대조해 0 으로 만든다.
+미충족 3줄(1·2·6)은 M1·M2·M3 가 채운다. M3-98 에서 다시 대조해 0 으로 만든다.
