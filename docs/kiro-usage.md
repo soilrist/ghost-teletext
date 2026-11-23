@@ -10,3 +10,6 @@
 | 2026-11-23 16:34 | M1-01 | page-viewer task 3 | GT1 파서·넓은 글자 칸(cellWidth·rowWidth·parsePage·plainText)과 parser 시험, 거절 이유 4종 이름 지정 | 약 12분(16:34~16:46, 9분 넘음) | 1 | 통과 | 4 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-23 16:50 | M1-02 | page-viewer task 4 | 빌드 한도(1,024바이트·40칸·`{b}`·쉘 8,192 gz)와 build 시험·불량 픽스처 | 약 22분(9분 초과 호출 3번: 9:02 시간초과·8:20 시간초과·4:55) | 3 | 통과(3번째에) | 5 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-23 17:17 | M1-03 | page-viewer task 5 | 40×24 격자(layoutRow·renderPage·8색 CSS)와 grid e2e·layout 시험, 캡처 저장 | 약 9분(17:17~17:27) | 1 | 통과(글자 크기 1줄 손질 후) | 5 | 2 | 67f9060 |
+| 2026-11-23 18:48 | M1-04 | page-viewer task 6 | 세 자리 이동 전체(로직·배선·단위·e2e) 한 번에 지시 | 약 9분 20초(시간초과, 파일 0개 씀) | 1 | 실패 | 0 | 0 | - |
+| 2026-11-23 18:58 | M1-04 | page-viewer task 6 (1부) | entryReducer·키보드·해시 이동·없는 페이지·101 페이지·entry 단위 시험(e2e 제외) | 약 5분 15초 | 1 | 통과 | 3 | 0 | f5ef3c3 |
+| 2026-11-23 19:03 | M1-04 | page-viewer task 6 (2부) | tests/e2e/nav.spec.mjs 작성 | 약 20초 | 1 | 실패(사용량 한도 `UsageLimitReachedError`) | 0 | 0 | - |

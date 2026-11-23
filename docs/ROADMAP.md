@@ -28,11 +28,11 @@
 - [x] M1-01 Kiro: `page-viewer` task 3 (GT1 파서·넓은 글자 칸 계산) — 합격: `npm test` → `fail 0`, 테스트 이름에 거절 이유 4종(상태·번호 범위·본문 20줄 초과·색 버튼 줄)이 보인다
 - [x] M1-02 Kiro: `page-viewer` task 4 (빌드 한도) — 합격: 1,025바이트 시험 페이지로 `node scripts/build.mjs` 종료 코드 1 + `ERROR` 줄, `{b}` 가 든 줄도 종료 코드 1 (단위 테스트가 확인, `fail 0`)
 - [x] M1-03 Kiro: `page-viewer` task 5 (40×24 격자 그리기) — 합격: `npm run e2e` 통과, `captures/viewer-desktop.png`·`captures/viewer-mobile.png` 를 **열어 보고** 레퍼런스 시트 대조(8색 낱말이 제 색, 360px 에서 가로 스크롤 없음, 한글 줄 칸 맞음)
-- [ ] M1-04 Kiro: `page-viewer` task 6 (세 자리 이동·`#번호`·없는 페이지) — 합격: e2e 에서 `8,8,8` → 888 표시, `#101` 바로 열림, `7,7,7` → `PAGE 777 NOT FOUND`, 맨 앞 `0` 무시
+- [ ] M1-04 (절반: 이동 로직·배선·단위 시험 f5ef3c3 완료, 남은 것은 `tests/e2e/nav.spec.mjs` — Kiro 한도 소진으로 대기) Kiro: `page-viewer` task 6 (세 자리 이동·`#번호`·없는 페이지) — 합격: e2e 에서 `8,8,8` → 888 표시, `#101` 바로 열림, `7,7,7` → `PAGE 777 NOT FOUND`, 맨 앞 `0` 무시
 - [ ] M1-05 Kiro: `page-viewer` task 7 (화면 숫자판·이전/다음·색 버튼) — 합격: mobile 프로젝트 e2e 에서 터치만으로 888 도착, 모든 버튼 48×48px 이상, 색 버튼 4개가 제 번호로 이동. 캡처 `captures/keypad-mobile.png` 열어 대조
 - [ ] M1-06 Kiro: `page-viewer` task 8 (스크린리더용 글) — 합격: e2e 에서 이동 뒤 `aria-live` 영역 글이 `Page 888. ` 로 시작하고 `{` 가 없다, 격자는 `aria-hidden`
 - [ ] M1-07 Kiro: `page-viewer` task 9 (속성 기반 테스트 P1~P6, `fast-check`) — 합격: `npm test` → `fail 0`, 출력에 P1~P6 여섯 이름
-- [ ] M1-08 손 페이지 영어 `pages/en/` 100·101·888·900 (일꾼이 직접 씀, DESIGN §5.1·§7) — 100 에 "Official instructions come first"·"SNAPSHOT" 문구, 101 은 "숫자 3개 누르기" 설명을 10줄 안에. 합격: `npm run build` → `BUILD OK`, `max_page` ≤ 1024
+- [x] M1-08 손 페이지 영어 `pages/en/` 100·101·888·900 (일꾼이 직접 씀, DESIGN §5.1·§7) — 100 에 "Official instructions come first"·"SNAPSHOT" 문구, 101 은 "숫자 3개 누르기" 설명을 10줄 안에. 합격: `npm run build` → `BUILD OK`, `max_page` ≤ 1024
 - [ ] M1-09 손 페이지 한국어 `pages/ko/` 100·101·888·900 — 합격: `npm run build` → `BUILD OK`(한글 줄 40칸 검사 통과), `ls pages/en | wc -l` 과 `ls pages/ko | wc -l` 같음
 - [ ] M1-10 Kiro: spec `accessibility-settings` 초안(requirements EARS·design·tasks)을 Kiro 가 쓰게 한다(DESIGN §4.7 을 지시문에 인용) → 일꾼이 §4.7 과 대조해 다른 곳은 Kiro 에게 고치게 한다. 합격: `ls .kiro/specs/accessibility-settings/` 에 파일 3개, `grep -c "THE SYSTEM SHALL" .kiro/specs/accessibility-settings/requirements.md` ≥ 8
 - [ ] M1-11 Kiro: `accessibility-settings` 구현 ① 901 큰 글씨 + 902 고대비(번호를 한 번 더 눌러 바꾸기, `localStorage`) — 합격: e2e 에서 `9,0,1` `9,0,1` 뒤 글자 크기 ≥ 24px, `9,0,2` `9,0,2` 뒤 글자색이 흰색·노랑뿐. 캡처 `captures/large-text.png`·`captures/high-contrast.png` 열어 대조

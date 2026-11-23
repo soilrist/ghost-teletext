@@ -5,15 +5,26 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-03 까지 완료
+- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-03·M1-08 완료, M1-04 절반(e2e 남음)
 - 브랜치: develop
-- 다음 조각: M1-04 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
-- 막힌 것: 없음 (Kiro 로그인 정상)
-- 사람만 할 수 있는 것(`[!] 사람:`): 없음
+- 다음 조각: Kiro 가 필요 없는 것 — M1-09(한국어 손 페이지)·M1-16(199 페이지·README). Kiro 가 풀리면 M1-04 의 nav.spec 부터
+- 막힌 것: **Kiro 월 사용량 한도 소진**(2026-11-23 19:03) — INBOX `막힘` 1줄. Kiro 조각(M1-04 남은 e2e·M1-05~07·M1-10~15·M2 대부분) 전부 대기
+- 사람만 할 수 있는 것(`[!] 사람:`): Kiro 크레딧 신청(12/2 05:00 KST 까지) — 지금 한도 소진이라 급해짐
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0019 · 2026-11-23 · M1-04 절반(세 자리 이동) + M1-08 영어 손 페이지
+- 계획: M1-04 / 고른 이유: INBOX 에 루프 몫 없음, ROADMAP 첫 `[ ]` / 파일: src/viewer.js, tests/unit/entry.test.mjs, tests/e2e/nav.spec.mjs, pages/en/101.txt / 근거: page-viewer requirements 4.1-4.8. 이어서 Kiro 한도 소진 → M1-08(손 페이지, 일꾼 몫 §9.2-6)로 넘어감.
+- 한 것: Kiro 호출 3번. ①전체를 한 번에 시켰더니 9분 20초 시간초과·파일 0개. ②1부(entryReducer·키보드·해시·없는 페이지·101·단위 시험) 5분 15초에 통과, 커밋 f5ef3c3. ③2부(nav.spec) 는 `You've reached your monthly usage limit` 로 거절. DESIGN §9.2-9 대로 직접 구현 안 함. 일꾼 손질 0줄. 1부 브라우저 동작은 임시 e2e(저장소에 안 남김)로 직접 눌러 확인: `PROBE 888 ok hash=#888`, `PROBE header=P77_ GHOST TELETEXT`, `PROBE 777 notfound ok`, `PROBE 101 ok`(앞 `0` 무시 포함). 이건 합격 증거가 아니라 점검이고, M1-04 합격은 nav.spec 이 있어야 해서 `[ ]` 유지.
+  M1-08: `pages/en/100.txt` 에 SNAPSHOT·"Official instructions come first." 목차, `pages/en/900.txt` 신설. 100 의 색 키 줄은 smoke 시험이 그대로 보므로 안 바꿈. 첫 빌드에서 900 키 줄이 41칸이라 `ERROR pages/en/900.txt:12 row too wide` → `902 HiCon` 으로 줄임. 100 의 110·150·190·200·300 은 아직 없는 페이지라 누르면 NOT FOUND(M2 에서 채움).
+- 커밋: `feat(input)` f5ef3c3 (M1-04 1부, Tool: Kiro) · `data(data)` M1-08 · 이 기록
+- 검사: 1층 통과 — 실제 출력 `ℹ pass 33` `ℹ fail 0`, jev SUPPORTED(p 0.93) / 2층 통과(M1-08 범위) — `BUILD OK pages=4 shell_gz=6295 max_page=333`, e2e `6 passed (1.3s)`, jev SUPPORTED(p 0.85·0.93). M1-04 의 nav e2e 는 못 함(Kiro 한도) / 3층 못 함(M1-04: 이동 화면 캡처 없음 — nav.spec 과 같이) · M1-08 은 텍스트라 해당 없음
+- 플레이어 눈: 처음 하는 사람 — 100 이 "Type 3 digits" 를 먼저 말함 / 손 — 숫자판 아직 없음(M1-05) / 카메라 — 캡처 못 봄 / 장르 — 목차 형식 맞음 / 갇힘 — 없는 페이지에서 100 안내 있음(코드로만 확인).
+- 점검한 규칙: DESIGN §9.2(1·4·5·6·7·9), 규칙 11·12·13, check_conventions 통과
+- 가정한 것(🟡): 없음 / 물은 것(🔴): Kiro 한도 소진 → INBOX `막힘`(돈·계정 영역이라 감독 몫) / INBOX 처리: 처리할 줄 없음(M0-09 막힘은 감독 몫)
+- 다음: M1-09(한국어 손 페이지 100·101·888·900) — Kiro 불필요
 
 ## #0015 · 2026-11-23 · M1-03 40×24 격자 그리기 (Kiro task 5)
 - 계획: M1-03 / 고른 이유: INBOX 에 루프 몫 없음, ROADMAP 첫 `[ ]` / 파일: src/viewer.js, src/viewer.css, tests/e2e/grid.spec.mjs, tests/unit/layout.test.mjs / 근거: page-viewer requirements 3.1-3.7
