@@ -26,7 +26,7 @@
 
 ## M1 — 핵심 뷰어 (합격: 숫자 3개만으로 100·101·888·199·900~904 를 오가고, 큰 글씨·고대비·끊김 상태에서도 읽힌다)
 - [x] M1-01 Kiro: `page-viewer` task 3 (GT1 파서·넓은 글자 칸 계산) — 합격: `npm test` → `fail 0`, 테스트 이름에 거절 이유 4종(상태·번호 범위·본문 20줄 초과·색 버튼 줄)이 보인다
-- [ ] M1-02 Kiro: `page-viewer` task 4 (빌드 한도) — 합격: 1,025바이트 시험 페이지로 `node scripts/build.mjs` 종료 코드 1 + `ERROR` 줄, `{b}` 가 든 줄도 종료 코드 1 (단위 테스트가 확인, `fail 0`)
+- [x] M1-02 Kiro: `page-viewer` task 4 (빌드 한도) — 합격: 1,025바이트 시험 페이지로 `node scripts/build.mjs` 종료 코드 1 + `ERROR` 줄, `{b}` 가 든 줄도 종료 코드 1 (단위 테스트가 확인, `fail 0`)
 - [ ] M1-03 Kiro: `page-viewer` task 5 (40×24 격자 그리기) — 합격: `npm run e2e` 통과, `captures/viewer-desktop.png`·`captures/viewer-mobile.png` 를 **열어 보고** 레퍼런스 시트 대조(8색 낱말이 제 색, 360px 에서 가로 스크롤 없음, 한글 줄 칸 맞음)
 - [ ] M1-04 Kiro: `page-viewer` task 6 (세 자리 이동·`#번호`·없는 페이지) — 합격: e2e 에서 `8,8,8` → 888 표시, `#101` 바로 열림, `7,7,7` → `PAGE 777 NOT FOUND`, 맨 앞 `0` 무시
 - [ ] M1-05 Kiro: `page-viewer` task 7 (화면 숫자판·이전/다음·색 버튼) — 합격: mobile 프로젝트 e2e 에서 터치만으로 888 도착, 모든 버튼 48×48px 이상, 색 버튼 4개가 제 번호로 이동. 캡처 `captures/keypad-mobile.png` 열어 대조

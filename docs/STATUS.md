@@ -5,15 +5,24 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-01 완료
+- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-02 까지 완료
 - 브랜치: develop
-- 다음 조각: M1-02 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
+- 다음 조각: M1-03 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0014 · 2026-11-23 · M1-02 빌드 한도 (Kiro task 4)
+- 계획: M1-02 / 고른 이유: INBOX 에 루프 몫 없음(막힘 1줄은 감독 몫), ROADMAP 첫 `[ ]` / 파일: scripts/build.mjs, tests/unit/build.test.mjs, tests/fixtures/bad-*/ / 근거: page-viewer requirements 2.1-2.5
+- 한 것: Kiro 3회 호출. 1회(9분 시간초과)에 build.mjs 한도 검사 구현, 2회(8분 시간초과)엔 파일이 안 쓰임, 3회(5분)에 build.test.mjs·픽스처 작성. 환경변수 GHOST_SRC_DIR·GHOST_PAGES_DIR·GHOST_DIST_DIR 로 시험이 다른 폴더를 빌드한다. 일꾼 손질 0줄.
+- 커밋: `feat(ui)` 한 개 + 이 기록
+- 검사: 1층 통과 — 실제 출력 `ℹ pass 18` `ℹ fail 0`, `✔ build fails with exit 1 on the forbidden {b} marker`, `✔ build fails with exit 1 on a page over 1,024 bytes`; jev evidence "단위 테스트 통과" → SUPPORTED(p 0.95). (종료 코드 1 문장 전체를 한 줄로 묻자 NOT_SUPPORTED p 0.21 — 근거는 위 테스트 이름과 `fail 0`.) / 2층 통과 — `BUILD OK pages=2 shell_gz=2981 max_page=187`, e2e `4 passed (1.4s)`, jev SUPPORTED(p 0.81). / 3층 해당 없음(화면 변화 없음).
+- 점검한 규칙: 규칙 11·12·13, DESIGN §9.2(호출 3번 상한 사용·9분 초과 기록), check_conventions 통과
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 처리할 줄 없음
+- 다음: M1-03 (40×24 격자 그리기, 캡처 대조 필요). 지시문을 파일 목록과 함께 작게, 읽기 없이 쓰게 하면 빠르다.
 
 ## #0013 · 2026-11-23 · M1-01 GT1 파서·넓은 글자 칸 (Kiro task 3)
 - 계획: M1-01 / 고른 이유: INBOX 에 루프 몫 없음(막힘 1줄은 감독 몫), ROADMAP 첫 `[ ]` / 파일: src/viewer.js, src/package.json, tests/unit/parser.test.mjs / 근거: page-viewer requirements 1·6.2
