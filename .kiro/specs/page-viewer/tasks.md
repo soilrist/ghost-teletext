@@ -20,7 +20,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - Unit tests: one valid example, one test per rejection reason (1.2-1.5), wide-character widths.
   - _Requirements: 1.1-1.6, 6.2_
 
-- [ ] 4. Enforce build budgets
+- [x] 4. Enforce build budgets
   - `build.mjs` runs `parsePage` on every page and fails on: > 1,024 bytes, row > 40 cells, `{b}`, shell > 8,192 bytes gzip.
   - Unit tests run the build against `tests/fixtures/bad-*/` and assert exit code 1 and the `ERROR <file>:<row>` line.
   - _Requirements: 2.1-2.5_
