@@ -5,15 +5,24 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` jev 3회 미통과, 감독 판정 대기. M0-98 완료)
+- 마일스톤: M0 뼈대 — 9/10 조각 (M0-09 `[!]` 감독 판정 대기). M1 진행 — M1-01 완료
 - 브랜치: develop
-- 다음 조각: M1-01 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
+- 다음 조각: M1-02 (M0-09 는 감독 판정 대기). 사례 확정: 영덕군 2025-03-25 문자 14건(docs/case-facts.md)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0013 · 2026-11-23 · M1-01 GT1 파서·넓은 글자 칸 (Kiro task 3)
+- 계획: M1-01 / 고른 이유: INBOX 에 루프 몫 없음(막힘 1줄은 감독 몫), ROADMAP 첫 `[ ]` / 파일: src/viewer.js, src/package.json, tests/unit/parser.test.mjs / 근거: page-viewer requirements 1·6.2
+- 한 것: Kiro 1회 호출(약 12분 — 9분 규칙 넘김, 파일은 마지막 몇 분에 쓰임). cellWidth·rowWidth·parsePage·plainText 를 IIFE+`typeof module` 내보내기로 구현, 시험 16개. `src/package.json`(commonjs)은 Kiro 가 Node 쪽 내보내기를 살리려고 추가 — 범위 밖이지만 빌드가 무시하고 브라우저 영향 없어 유지(🟡). 일꾼 손질 0줄.
+- 커밋: `feat(ui)` 한 개 + 이 기록
+- 검사: 1층 통과 — 실제 출력 `ℹ pass 16` `ℹ fail 0`, `✔ rejects bad status` `✔ rejects page number out of range` `✔ rejects more than 20 body rows` `✔ rejects colour-key row not four entries`; jev evidence → SUPPORTED(p 0.92). / 2층 통과 — `BUILD OK pages=2 shell_gz=2981 max_page=187`, e2e `4 passed (1.2s)`. / 3층 해당 없음(화면 변화 없음).
+- 점검한 규칙: 규칙 11·12·13, DESIGN §9.2 (Kiro 위임·기록·`Tool: Kiro`), check_conventions 통과
+- 가정한 것(🟡): src/package.json 추가 / 물은 것(🔴): 없음 / INBOX 처리: 처리할 줄 없음
+- 다음: M1-02 (빌드 한도). 호출이 길어지면 지시문을 더 작게.
 
 ## #0012 · 2026-11-23 · M0-09 jev 재시도 → 막힘 표시
 - 계획: M0-09 / 고른 이유: ROADMAP 첫 `[ ]` (INBOX 에 루프 몫 없음) / 파일: ROADMAP·INBOX·STATUS 만
