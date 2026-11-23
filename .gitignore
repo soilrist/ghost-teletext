@@ -99,3 +99,14 @@ __pycache__/
 /_Source/raw/
 # 레퍼런스 게임 캡처(남의 저작물) — 글로 풀어 쓴 docs/reference/*.md 만 깃에
 /_Source/reference/
+
+# ─────────────────────────────────────────────
+# Kiroween (Node·Playwright) — M0-01
+# 주의: .kiro/ 는 절대 무시하지 않는다 (해커톤 규정: 넣으면 실격)
+# ─────────────────────────────────────────────
+node_modules/
+dist/
+test-results/
+playwright-report/
+# 영상 원본은 큰 파일이라 깃에 안 올린다
+제출본/footage/

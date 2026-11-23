@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 0/10 조각 (Kiro 연결 확인만 끝남)
+- 마일스톤: M0 뼈대 — 1/10 조각 (M0-01 끝)
 - 브랜치: develop
-- 다음 조각: M0-01 (`.gitignore` 정리)
+- 다음 조각: M0-02 (LICENSE·README 뼈대)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
@@ -15,6 +15,18 @@
 
 ---
 
+## #0002 · 2026-11-23 · M0-01 .gitignore 정리
+- 계획: M0-01 `.gitignore` 에 `node_modules/` `dist/` `test-results/` `playwright-report/` `제출본/footage/` 추가 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: `.gitignore` / 근거: DESIGN §9.3 (`.kiro/` 무시하면 실격)
+- 한 것: `.gitignore` 끝에 Node·Playwright 블록 추가(`.kiro/` 는 무시하지 않는다는 주석 포함). 기존 Unity 식 줄은 건드리지 않음.
+- 커밋: `chore(repo)` 1개 (.gitignore·ROADMAP·STATUS 한 커밋)
+- 검사: 1층 못 함(코드 없음, 설정 파일 조각) / 2층 통과(`git check-ignore -q .kiro/steering/product.md; echo $?` → `1`, `git check-ignore -q dist/x; echo $?` → `0`. `jev.py evidence` → `SUPPORTED`. 덧붙여 `node_modules/x`·`test-results/x`·`playwright-report/x`·`제출본/footage/a.mp4` 는 무시(0), `.kiro/specs/page-viewer/tasks.md`·`제출본/README.md` 는 무시 안 됨(1) 확인) / 3층 못 함(화면 없음)
+- 플레이어 눈: 해당 없음
+- 점검한 규칙: GitCommit, Verification 1, DESIGN §9.3
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음
+- INBOX 처리: 처리할 줄 없음
+- 다음: M0-02
+
+---
 ## #0001 · 2026-11-23 15:10 · INBOX 지시(Kiro 기록 표)
 - 계획: `docs/kiro-usage.md` 표 + Kiro 연결 확인 / 고른 이유: INBOX 1번(지시)
 - 한 것: 표 머리(§9.2-7 칸 그대로) 작성. `kiro-cli whoami` → `Logged in with GitHub`. `kiro-cli chat --no-interactive --trust-all-tools "Reply with the single word READY"` → `READY` (5초). 첫 기록 줄 적음.
