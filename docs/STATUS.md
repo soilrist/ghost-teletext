@@ -19,7 +19,7 @@
 - 계획: M0-02 `LICENSE`(MIT)·`README.md` 뼈대 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: `LICENSE` `README.md` / 근거: DESIGN §1 한 줄 소개
 - 한 것: MIT LICENSE(저작자 soilrist, 2026), 영어 README(이름·한 줄 소개·"Snapshot, not live"·실행 명령 칸·License).
 - 커밋: `docs(repo)` 1개
-- 검사: 1층 못 함(코드 없음) / 2층 통과(`head -1 LICENSE` → `MIT License`, `grep -c "Ghost Teletext" README.md` → `1`, 실명·이메일 grep → `0`. `jev.py evidence` 결과는 아래 커밋 전 확인) / 3층 못 함(화면 없음)
+- 검사: 1층 못 함(코드 없음) / 2층 통과(`head -1 LICENSE` → `MIT License`, `grep -c "Ghost Teletext" README.md` → `1`, 실명·이메일 grep → `0`. `jev.py evidence` 두 인용 모두 `SUPPORTED`; 첫 시도의 뭉뚱그린 인용은 `NOT_SUPPORTED` 였어 명령·출력 그대로 다시 넣음) / 3층 못 함(화면 없음)
 - 플레이어 눈: 해당 없음
 - 점검한 규칙: GitCommit, DESIGN §1·§11
 - 가정한 것(🟡): 없음 / 물은 것(🔴): 없음
