@@ -113,3 +113,4 @@ playwright-report/
 
 # 큰 원본 자료(재다운로드 가능, docs/source-check.md 에 명령 기록)
 data/raw/kr-alert/*-2026*.csv
+data/raw/kr-shelter/civil-defense-shelter-*.csv
