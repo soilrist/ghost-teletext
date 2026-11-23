@@ -19,7 +19,7 @@
 - 계획: M1-09 / 고른 이유: INBOX 에 루프 몫 없음, ROADMAP 첫 `[ ]` 중 Kiro 불필요 / 파일: pages/ko/100·101·888·900.txt / 근거: DESIGN §9.2-6(손 페이지는 일꾼 몫)
 - 한 것: 영어 4개와 같은 번호·구조로 한국어 4개. 첫 빌드에서 `ERROR pages/ko/900.txt:12 row too wide: 41 cells` → 키 줄을 `901 큰|902 대비` 로 줄임.
 - 커밋: `data(data)` M1-09 · 이 기록
-- 검사: 1층 통과 — `ℹ pass 33` `ℹ fail 0` / 2층 통과 — `BUILD OK pages=8 shell_gz=6295 max_page=382`, `ls` 개수 en 4 = ko 4, jev SUPPORTED / 3층 못 함(텍스트 페이지, ko 화면 캡처는 M1-05 이후 언어 전환과 함께)
+- 검사: 1층 통과 — `ℹ pass 33` `ℹ fail 0` / 2층 통과 — `BUILD OK pages=8 shell_gz=6295 max_page=382`, `ls | wc -l` en 4 = ko 4, jev SUPPORTED(p 0.87·0.9; 처음 "한글 줄 40칸 통과" 문구는 NOT_SUPPORTED p 0.09 라 빌드 출력만 주장으로 다시 물음) / 3층 못 함(텍스트 페이지, ko 화면 캡처는 M1-05 이후 언어 전환과 함께)
 - 플레이어 눈: 해당 낮음(텍스트). 한글 폭 2칸 기준 40칸 통과.
 - 점검한 규칙: DESIGN §9.2-6, 규칙 11·12
 - 가정/질문: 없음 / INBOX 처리: 처리할 줄 없음
