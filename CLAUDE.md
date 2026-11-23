@@ -8,7 +8,7 @@
 - 위: 총감독 = `~/Git Project/ai-contests` 의 Code 탭 세션 · 팀장 = 그 폴더의 `.claude/agents/lead-p15.md`
 - 제출·계정·폼·결제는 사람이 한다. 루프·감독은 `제출본/` 파일까지만 만든다.
 - 엔진: 없음 (문서+코드) — 검사 모듈은 `docs/checks/docs.md` (DRAFT). `tools/check_conventions.py` 는 엔진 폴더가 없어 이름·폴더 검사를 '못 함' 으로 내는 게 정상
-- 그림·모델·소리 만드는 도구: 없음 — 일꾼이 실제로 쓸 수 있는 것만 적는다 (전역 스킬·MCP 는 일꾼 눈에 안 보임 — 설치 규칙 7-2)
+- 그림·모델·소리 만드는 도구: Kiro CLI (`kiro-cli chat --no-interactive --trust-all-tools`) — 구현 위임용 (규칙: `docs/DESIGN.md` §9.2)
 - 설계서 `docs/DESIGN.md` · 진행 `docs/STATUS.md` · 순서 `docs/ROADMAP.md`
 - 사람의 지시: `docs/feedback/INBOX.md` (맨 위가 최우선)
 
