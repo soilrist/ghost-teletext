@@ -1,0 +1,14 @@
+{
+  "name": "ghost-teletext",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disaster alerts and shelters in 1KB teletext pages you reach by typing three digits.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "e2e": "npx playwright test",
+    "serve": "python3 -m http.server 4173 -d dist"
+  }
+}

@@ -3,7 +3,7 @@
 Do one task per request. Tick the checkbox when its checks pass. Every task ends with
 `npm run build && npm test` (plus `npm run e2e` from task 2 on) passing.
 
-- [ ] 1. Scaffold the project
+- [x] 1. Scaffold the project
   - Create `package.json` (`"type": "module"`, scripts `build`, `test`, `e2e`, `serve`; no dependencies yet).
   - Create `scripts/build.mjs` that copies `pages/` to `dist/p/`, writes `dist/index.html` from `src/index.html`, and prints `BUILD OK pages=<n> shell_gz=<bytes> max_page=<bytes>`.
   - Create minimal `src/index.html`, `src/viewer.js`, `src/viewer.css`, and `pages/en/100.txt`, `pages/en/888.txt` in GT1 format.

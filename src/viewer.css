@@ -1,0 +1,16 @@
+/* Ghost Teletext — shell styles. The 40x24 grid, 8 colours and keypad arrive in later tasks. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #000;
+  color: #fff;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+#grid { margin: 0; padding: .25rem; white-space: pre; line-height: 1.2; }
+/* Screen-reader mirror: visually hidden, still announced. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
