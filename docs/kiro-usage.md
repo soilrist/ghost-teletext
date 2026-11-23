@@ -1,0 +1,7 @@
+# Kiro 사용 기록
+
+> 규칙: `docs/DESIGN.md` §9.2-7. Kiro 를 부를 때마다 한 줄. 숫자는 실제 값만.
+
+| 날짜시각 | 조각 | spec/task | 지시 요지 | 걸린 시간 | 호출 수 | 결과 | 바뀐 파일 수 | 일꾼 손질 줄 수 | 커밋 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-23 15:06 | INBOX 지시(연결 확인) | 없음 | `kiro-cli whoami`(GitHub 로그인 확인) + `chat --no-interactive --trust-all-tools "Reply with the single word READY"` → 응답 `READY` | 5초 | 1 | 통과 | 0 | 0 | 이 커밋 |
