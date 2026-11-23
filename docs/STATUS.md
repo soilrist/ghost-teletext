@@ -15,6 +15,15 @@
 
 ---
 
+## #0022 · 2026-11-23 · M3-07 요강 체크리스트 초안
+- 계획: M3-07 / 고른 이유: INBOX 에 루프 몫 없음, M1·M2 `[ ]` 는 전부 Kiro 필요(한도 소진 재확인), Kiro 불필요 조각 중 M3-07 / 파일: 제출본/rules-checklist.md / 근거: 판정.md §3
+- 한 것: 13줄 체크리스트 초안. 요강 원문 WebFetch 가 `HTTP 403` 이라 판정.md 기준으로 씀 — 원문 대조 못 함. 미충족 5줄이라 합격 기준("미충족 0")은 아직 아님 → ROADMAP `[ ]` 유지.
+- 커밋: `docs(submission)` 이 기록과 함께
+- 검사: 1층 못 함 / 2층 통과 — `git check-ignore -q .kiro` 종료 코드 `ignore=1`(무시 안 됨), `git ls-files .kiro | wc -l` → 6 / 3층 못 함(문서)
+- 점검한 규칙: 규칙 10(외부 텍스트), 11, 15
+- 확인 필요: 요강 원문 대조(감독) / Kiro 재확인: `kiro-cli chat` → `The monthly usage limit has been reached`
+- 다음: Kiro 재개 후 M1-04 nav.spec
+
 ## #0021 · 2026-11-23 · M1-16 199 페이지·README
 - 계획: M1-16 / 고른 이유: INBOX 에 루프 몫 없음(막힘 2줄은 감독 몫), ROADMAP 첫 `[ ]` 중 Kiro 불필요 / 파일: pages/en/199.txt·pages/ko/199.txt·README.md / 근거: DESIGN §5.1·§9.2-6
 - 한 것: 199 출처 틀(en·ko, 출처 3종·스냅숏 문구·저장 시각 안내). README 에 "How to use"(번호표 §5.1 과 같은 15줄)·"Accessibility" 절. 출처 자동 채움은 M2.
