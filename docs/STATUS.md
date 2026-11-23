@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 2/10 조각 (M0-02 끝)
+- 마일스톤: M0 뼈대 — 3/10 조각 (M0-03 끝)
 - 브랜치: develop
-- 다음 조각: M0-03 (Kiro: page-viewer task 1)
+- 다음 조각: M0-04 (재난문자 출처 확인)
 - 막힌 것: 없음 (Kiro 로그인 정상)
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
@@ -15,6 +15,19 @@
 
 ---
 
+## #0004 · 2026-11-23 · M0-03 Kiro page-viewer task 1
+- 계획: M0-03 Kiro 로 task 1 뼈대 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: package.json scripts/build.mjs src/* pages/en/100·888 tests/unit/smoke.test.mjs / 근거: DESIGN §9.2
+- 한 것: Kiro 1회 호출(8분 31초)로 뼈대 생성. 범위 밖 파일 변경 없음(`git status` 확인). Kiro 보고: `npm test` 를 `node --test "tests/unit/**/*.test.mjs"` 로 바꿈(Node 23.11 에서 디렉터리 인자가 안 돼서). 일꾼 손질 0줄.
+- 커밋: `feat(ui)` 9cf6bd0 + `docs(status)`
+- 검사: 1층 통과(`ℹ tests 2 / ℹ suites 0 / ℹ pass 2 / ℹ fail 0`, jev SUPPORTED; 첫 인용 `ℹ fail 0` 한 줄은 NOT_SUPPORTED 라 요약 4줄로 다시 넣음) / 2층 통과(`BUILD OK pages=2 shell_gz=880 max_page=187`, jev SUPPORTED) / 3층 못 함(화면 없음)
+- 플레이어 눈: 해당 없음(뼈대, 화면 검사는 M0-07 이후)
+- 점검한 규칙: DESIGN §9.2 1~4·7·8, GitCommit
+- 가정한 것(🟡): `npm test` 글롭 변경 — `docs/` 의 tech 문구와 다름. 이 대회 steering/tech.md 는 안 고침 → 감독 확인 제안
+- 물은 것(🔴): 없음
+- INBOX 처리: 처리할 줄 없음
+- 다음: M0-04
+
+---
 ## #0003 · 2026-11-23 · M0-02 LICENSE·README 뼈대
 - 계획: M0-02 `LICENSE`(MIT)·`README.md` 뼈대 / 고른 이유: INBOX 에 루프 몫 없음 → ROADMAP M0 첫 `[ ]` / 파일: `LICENSE` `README.md` / 근거: DESIGN §1 한 줄 소개
 - 한 것: MIT LICENSE(저작자 soilrist, 2026), 영어 README(이름·한 줄 소개·"Snapshot, not live"·실행 명령 칸·License).
