@@ -77,7 +77,7 @@
 - [ ] M3-07 `제출본/rules-checklist.md` — 요강(https://kiroween.devpost.com/rules) 제출 조건을 한 줄씩 옮기고 줄마다 충족 증거(파일·명령 출력) / 사람 몫 / 미충족. 합격: "미충족" 0, 사람 몫 줄마다 주소
 - [ ] M3-08 공개 전 점검(일꾼) — 실명·이메일·전화(기관 대표번호 제외)·키·토큰 검색, `.kiro` 무시 여부, LICENSE, 큰 파일. 합격: `git check-ignore -q .kiro; echo $?` → `1`, `git ls-files .kiro | wc -l` ≥ 12, `git grep -nIE "@[a-z0-9-]+\.(com|net|kr)|AKIA|api[_-]?key\s*[:=]" -- . ':!docs/conventions' ':!loop' ':!tools' | wc -l` 결과를 한 줄씩 판정해 STATUS 에, `git ls-files | xargs ls -l | awk '$5>1000000' | wc -l` → `0`
 - [!] M3-09 (주소 대기) 링크 검사 — README·`제출본/*.md` 의 주소 전부 `curl -sIL -o /dev/null -w "%{http_code}"` → 200
-- [ ] M3-10 `제출본/SUBMIT.md`(한국어, 사람용 순서표) — ① 영상: `제출본/footage/` + 원고로 녹화·편집 → https://studio.youtube.com 에 **공개** 업로드(3분 미만, 저작권 음악 금지) ② https://kiroween.devpost.com/ 제출 양식 칸별로 붙일 글(파일 경로)·카테고리 Resurrection·저장소 주소·데모 주소·영상 주소 ③ 마감 12/5 07:00 KST. 합격: 단계마다 주소 또는 파일 경로
+- [x] M3-10 `제출본/SUBMIT.md`(한국어, 사람용 순서표) — ① 영상: `제출본/footage/` + 원고로 녹화·편집 → https://studio.youtube.com 에 **공개** 업로드(3분 미만, 저작권 음악 금지) ② https://kiroween.devpost.com/ 제출 양식 칸별로 붙일 글(파일 경로)·카테고리 Resurrection·저장소 주소·데모 주소·영상 주소 ③ 마감 12/5 07:00 KST. 합격: 단계마다 주소 또는 파일 경로
 - [ ] M3-98 처음 하는 사람 통 점검 — 새 `git clone` 에서 README 대로 설치·빌드·테스트·`npm run serve` 뒤 e2e 전체 + `제출본/rules-checklist.md` 를 위에서 아래로 다시 대조. 합격: 명령 종료 코드 전부 0, 체크리스트 "미충족" 0
 - [!] 감독: 최종 검수 — README·Devpost 글·활용 글·원고의 숫자와 사실 대조, 저장소 공개 상태 확인 — 12/3
 - [!] 사람: 영상 녹화·편집 뒤 유튜브 **공개** 업로드 — https://studio.youtube.com · 원고 `제출본/video-script.md` · 재료 `제출본/footage/` — 12/4 까지

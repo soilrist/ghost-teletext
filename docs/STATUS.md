@@ -15,6 +15,16 @@
 
 ---
 
+## #0028 · 2026-11-23 · M3-10 제출 순서표 SUBMIT.md
+- 계획: M3-10 / 고른 이유: INBOX 에 루프 몫 없음(막힘 2줄뿐), M1·M2 `[ ]` 는 Kiro 한도 소진으로 대기, #0027 이 다음 후보로 지목 / 파일: 제출본/SUBMIT.md / 근거: ROADMAP M3-10 합격 식, 판정.md §2·§3, video-script·devpost-description 의 실제 절 이름
+- 한 것: 한국어 순서표 — 0 시작 전 확인표(저장소·.kiro·데모·LICENSE·미정 grep·체크리스트) / 1 영상 / 2 저장소·데모 / 3 Devpost 양식 칸→붙일 파일 표 / 4 제출 직후 / 5 수상 뒤 / 막혔을 때. 아직 없는 주소(저장소·데모·영상)는 `미정` 으로 솔직히 표시(`grep -c 미정` → 6).
+- 확인한 것: 가리키는 `제출본/` 세 파일 모두 존재(`ok` 3줄), 인용한 절 이름(Tagline·Inspiration~What's next·Built with·Why Resurrection)이 devpost-description.md `^## ` 목록과 일치, 주소 5종 단계마다 주소 또는 파일 경로 있음, `.gitignore` 112행 `제출본/footage/`.
+- 커밋: ee234a0 `docs(submission): M3-10` + 이 기록(ROADMAP `[x]` 포함). 첫 커밋 때 `sed -i` 가 macOS 에서 실패해 ROADMAP·STATUS 가 빠져 두 번째 커밋으로 보완.
+- 검사: 1층 못 함 — 문서 조각, 통과로 인용할 명령 출력 없음(위 확인은 존재·일치 확인일 뿐) / 2층 못 함(문서) / 3층 못 함(문서)
+- 점검한 규칙: 규칙 5, 10, 14, 15 (제출·폼은 사람 몫이라 순서표까지만)
+- 가정한 것(🟡): 없음
+- 다음: Kiro 재개 후 M1-04 nav.spec. 그 전엔 M3-07 체크리스트 7·8행(글 완성) 갱신 가능, M3-08 은 `.kiro` 12개 대기
+
 ## #0027 · 2026-11-23 · M3-08 공개 전 점검 (일부만 — 판정 보류)
 - 계획: M3-08 / 고른 이유: INBOX 에 루프 몫 없음(막힘 2줄뿐), M1·M2 `[ ]` 는 Kiro 한도 소진으로 대기 → Kiro 불필요한 M3-08 / 파일: 없음(점검 기록만) / 근거: ROADMAP M3-08 합격 식
 - 한 것: 점검 명령 4개를 실제로 돌림. ① `git check-ignore -q .kiro` 종료 코드 `1`(무시 안 됨) ② `git ls-files .kiro | wc -l` → `6` (목표 ≥12 **미달** — hooks 없음, M1-10~15 Kiro 대기) ③ 키·이메일 패턴 `git grep` → 출력 없음(0건) ④ `git ls-files -z | xargs -0 ls -l | awk '$5>1000000' | wc -l` → `0` (처음엔 -z 없이 돌려 한글 경로 때문에 오류 → -z 로 재실행). 추가로 이름·전화·경로 검색: `soilrist` 는 LICENSE·DESIGN·ROADMAP·STATUS 에만(의도한 저작자 표기, 실명·이메일 아님). `data/raw/kr-shelter/sample-30.csv` 에 `063-320-xxxx` 형태 전화가 있음 — 주민센터·구청 등 기관 번호로 보임(공공데이터 원문), 공개 전 감독이 한 번 보고 허용 여부 확정 필요.
