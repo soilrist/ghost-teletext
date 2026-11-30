@@ -22,3 +22,4 @@
 | 2026-11-30 18:53 | M1-11 | accessibility-settings task 1~3 | 설정 상태 함수·901~904 페이지·시작 적용·단위/e2e | 약 9분 53초 | 1 | 통과 | 11 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-30 19:07 | M1-11 | accessibility-settings task 4~6 | 확인 토글·CSS 3종·{VAL} 치환·단위/e2e | 약 2분 12초 | 1 | 통과 | 5 | 0 | 7cf21f2 |
 | 2026-11-30 19:13 | M1-12 | accessibility-settings task 7~8 | 언어 라우팅·EN ONLY 대체·시계 초 끄기·e2e | 약 2분 58초 | 1 | 통과 | 4 | 0 | 이 바퀴 feat 커밋 |
+| 2026-11-30 19:20 | M1-13 | offline-cache spec 초안 | requirements·design·tasks 3파일(DESIGN §4.4) | 약 1분 49초 | 1 | 통과 | 3 | 13(숫자 `102 400`→`102400` 기계적 치환) | 이 바퀴 커밋 |
