@@ -237,10 +237,44 @@
       .join('');
   }
 
+  // --- Settings state (Requirement 6, design.md §Modules) -------------------
+  // All pure: no DOM access. localStorage is accessed only by read/writeSettings.
+  var SETTING_KEYS=['gt-large-text','gt-high-contrast','gt-language','gt-reduced-motion'];
+  function settingKey(n){return SETTING_KEYS[n-901]||'';}
+  function isSettingPage(n){return n>=901&&n<=904;}
+  function readSettings(pfx){
+    var s=null;try{s=typeof localStorage!=='undefined'?localStorage:null;}catch(_){}
+    function g(k){try{return s?s.getItem(k):null;}catch(_){return null;}}
+    var lt=g('gt-large-text'),hc=g('gt-high-contrast'),la=g('gt-language'),rm=g('gt-reduced-motion');
+    return{largeText:lt!==null?lt==='1':false,highContrast:hc!==null?hc==='1':false,language:la==='ko'?'ko':'en',reducedMotion:rm!==null?rm==='1':pfx===true};
+  }
+  function writeSettings(s){
+    try{if(typeof localStorage==='undefined')return;
+    localStorage.setItem('gt-large-text',s.largeText?'1':'0');
+    localStorage.setItem('gt-high-contrast',s.highContrast?'1':'0');
+    localStorage.setItem('gt-language',s.language==='ko'?'ko':'en');
+    localStorage.setItem('gt-reduced-motion',s.reducedMotion?'1':'0');}catch(_){}
+  }
+  function toggleSetting(s,n){
+    var nx={largeText:s.largeText,highContrast:s.highContrast,language:s.language,reducedMotion:s.reducedMotion};
+    if(n===901)nx.largeText=!s.largeText;
+    else if(n===902)nx.highContrast=!s.highContrast;
+    else if(n===903)nx.language=s.language==='ko'?'en':'ko';
+    else if(n===904)nx.reducedMotion=!s.reducedMotion;
+    return nx;
+  }
+  function settingLabel(s,n){
+    if(n===901)return s.largeText?'ON':'OFF';
+    if(n===902)return s.highContrast?'ON':'OFF';
+    if(n===903)return s.language==='ko'?'KOREAN':'ENGLISH';
+    if(n===904)return s.reducedMotion?'ON':'OFF';
+    return'';
+  }
+
   // Node tests import the pure functions and layoutRow/renderPage. No-op in the
   // inlined browser classic script, where `module` is undefined.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage };
+    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel };
   }
 
   // --- Browser app: routing and three-digit entry (Requirement 4) -----------
@@ -260,6 +294,22 @@
     let pendingHashNav = null;
     // The last successfully-rendered page; used for colour-key and prev/next nav.
     let currentPage = null;
+
+    // --- Task 3: settings on startup (Requirement 1.6, 6.1-6.4) ------------
+    // Read from matchMedia so applySettings has the correct initial value.
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let settings = readSettings(prefersReducedMotion);
+
+    // Apply the four CSS classes to `rootEl` based on the settings object.
+    // Runs immediately on startup and after every writeSettings (Task 3).
+    function applySettings(s, rootEl) {
+      rootEl.classList.toggle('large-text',    !!s.largeText);
+      rootEl.classList.toggle('high-contrast', !!s.highContrast);
+      rootEl.classList.toggle('lang-ko',       s.language === 'ko');
+      rootEl.classList.toggle('reduced-motion', !!s.reducedMotion);
+    }
 
     // Row 0 header: the entry buffer while typing ("P1__"), else the current
     // page number ("P100 GHOST TELETEXT").
@@ -450,6 +500,9 @@
     // Requirement 4.8: no hash -> page 100 from inline content, no request.
     // Requirement 4.7: #NNN on load -> route to that page.
     function init() {
+      // Task 3: apply settings to <html> before anything is rendered.
+      applySettings(settings, document.documentElement);
+
       window.addEventListener('hashchange', onHashChange);
       document.addEventListener('keydown', onKeyDown);
 
@@ -498,6 +551,6 @@
 
   // Expose the viewer API on the page for E2E tests and later tasks.
   if (typeof window !== 'undefined') {
-    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer };
+    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel };
   }
 })();

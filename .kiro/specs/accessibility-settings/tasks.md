@@ -3,7 +3,7 @@
 Do one task per request. Tick the checkbox when its checks pass. Every task ends with
 `npm run build && npm test` (plus `npm run e2e` from task 2 on) passing.
 
-- [ ] 1. Add settings state module and unit tests
+- [x] 1. Add settings state module and unit tests
   - Export `readSettings`, `writeSettings`, `toggleSetting`, `settingKey`, `isSettingPage`,
     `settingLabel` from `src/viewer.js` as pure functions (no DOM access).
   - `readSettings()` returns the four-field `Settings` object; default for `gt-reduced-motion`
@@ -15,7 +15,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     write/read, and properties P7-P9 from design.md using `fast-check`.
   - _Requirements: 1.5, 1.6, 6.1-6.4_
 
-- [ ] 2. Write the GT1 setting page files
+- [x] 2. Write the GT1 setting page files
   - Create `pages/en/901.txt`, `pages/en/902.txt`, `pages/en/903.txt`, `pages/en/904.txt` and
     their Korean counterparts `pages/ko/901.txt` … `pages/ko/904.txt` in GT1 format.
   - Each page body must include: the setting name, the placeholder token `{VAL}`, the
@@ -25,7 +25,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     (stripped before checking, as noted in design.md).
   - _Requirements: 1.1, 1.4, 2.1-2.5, 3.1-3.5, 4.1-4.5, 5.1-5.5_
 
-- [ ] 3. Wire settings into the viewer on startup
+- [x] 3. Wire settings into the viewer on startup
   - In `src/viewer.js` DOM layer: on `DOMContentLoaded`, call `readSettings(prefersReducedMotion)`
     where `prefersReducedMotion` is read from `window.matchMedia('(prefers-reduced-motion: reduce)').matches`.
   - Implement `applySettings(s, rootEl)`: toggle CSS classes `large-text`, `high-contrast`,

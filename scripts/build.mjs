@@ -75,6 +75,8 @@ function pageLines(text) {
 // Checks the displayed content rows — title, body and the colour-key row — and
 // returns the first violation as an ERROR line, or null. Row numbers are 1-based
 // line numbers in the file (meta = 1, title = 2, body = 3.., key = last).
+// {VAL} is a 3-cell placeholder for setting pages; strip it and add 3 cells
+// before the width check so it does not cause false budget failures (design.md).
 function checkContentRows(text, file) {
   const lines = pageLines(text);
   if (lines.length < 3) return null; // parsePage already reported the structural error
@@ -83,7 +85,10 @@ function checkContentRows(text, file) {
   for (let i = 2; i < lines.length - 1; i++) rows.push({ row: i + 1, line: lines[i] }); // body
   rows.push({ row: lines.length, line: lines[lines.length - 1] }); // colour-key row
   for (const { row, line } of rows) {
-    const w = rowWidth(line);
+    // Strip {VAL} and add its rendered width (3 cells) for budget purposes.
+    const valCount = (line.match(/\{VAL\}/g) || []).length;
+    const lineForWidth = line.replace(/\{VAL\}/g, '');
+    const w = rowWidth(lineForWidth) + valCount * 3;
     if (w > MAX_ROW_CELLS) {
       return `ERROR ${file}:${row} row too wide: ${w} cells (max ${MAX_ROW_CELLS})`;
     }
@@ -135,10 +140,18 @@ async function validatePages(pages) {
   return { valid, errors, maxPage };
 }
 
+// Strip `//` line comments from viewer.js before inlining (viewer.js contains
+// no `//` inside string literals), to keep the gzip shell within budget.
+function stripJsComments(js) {
+  return js
+    .replace(/\/\/[^\n]*/g, '')
+    .replace(/\n\s*\n/g, '\n');
+}
+
 async function buildShell() {
   let html = await readFile(path.join(SRC, 'index.html'), 'utf8');
   const css = await readFile(path.join(SRC, 'viewer.css'), 'utf8');
-  const js = await readFile(path.join(SRC, 'viewer.js'), 'utf8');
+  const js = stripJsComments(await readFile(path.join(SRC, 'viewer.js'), 'utf8'));
   const page100 = await readFile(path.join(PAGES, 'en', '100.txt'), 'utf8');
   return html
     .replace(CSS_TOKEN, () => css)
