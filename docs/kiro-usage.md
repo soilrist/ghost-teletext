@@ -18,3 +18,4 @@
 | 2026-11-30 18:33 | M1-05 | page-viewer task 7 (재시도) | 색 버튼 실패 2개 고침(pages/en/888.txt 색 줄 1줄) | 약 48초 | 1 | 통과 | 8 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-30 18:38 | M1-06 | page-viewer task 8 | 스크린리더 글(#sr)·sr.spec.mjs | 약 1분 2초 | 1 | 통과 | 3 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-30 18:42 | M1-07 | page-viewer task 9 | 속성 기반 테스트 P1~P6(fast-check) | 약 1분 51초 | 1 | 통과 | 4 | 0 | 이 바퀴 test 커밋 |
+| 2026-11-30 18:50 | M1-10 | accessibility-settings spec 초안 | requirements·design·tasks 3개 작성(코드 없음) | 약 1분 42초 | 1 | 통과 | 3 | 0 | 이 바퀴 feat 커밋 |

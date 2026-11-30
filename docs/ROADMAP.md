@@ -34,7 +34,7 @@
 - [x] M1-07 Kiro: `page-viewer` task 9 (속성 기반 테스트 P1~P6, `fast-check`) — 합격: `npm test` → `fail 0`, 출력에 P1~P6 여섯 이름
 - [x] M1-08 손 페이지 영어 `pages/en/` 100·101·888·900 (일꾼이 직접 씀, DESIGN §5.1·§7) — 100 에 "Official instructions come first"·"SNAPSHOT" 문구, 101 은 "숫자 3개 누르기" 설명을 10줄 안에. 합격: `npm run build` → `BUILD OK`, `max_page` ≤ 1024
 - [x] M1-09 손 페이지 한국어 `pages/ko/` 100·101·888·900 — 합격: `npm run build` → `BUILD OK`(한글 줄 40칸 검사 통과), `ls pages/en | wc -l` 과 `ls pages/ko | wc -l` 같음
-- [ ] M1-10 Kiro: spec `accessibility-settings` 초안(requirements EARS·design·tasks)을 Kiro 가 쓰게 한다(DESIGN §4.7 을 지시문에 인용) → 일꾼이 §4.7 과 대조해 다른 곳은 Kiro 에게 고치게 한다. 합격: `ls .kiro/specs/accessibility-settings/` 에 파일 3개, `grep -c "THE SYSTEM SHALL" .kiro/specs/accessibility-settings/requirements.md` ≥ 8
+- [x] M1-10 Kiro: spec `accessibility-settings` 초안(requirements EARS·design·tasks)을 Kiro 가 쓰게 한다(DESIGN §4.7 을 지시문에 인용) → 일꾼이 §4.7 과 대조해 다른 곳은 Kiro 에게 고치게 한다. 합격: `ls .kiro/specs/accessibility-settings/` 에 파일 3개, `grep -c "THE SYSTEM SHALL" .kiro/specs/accessibility-settings/requirements.md` ≥ 8
 - [ ] M1-11 Kiro: `accessibility-settings` 구현 ① 901 큰 글씨 + 902 고대비(번호를 한 번 더 눌러 바꾸기, `localStorage`) — 합격: e2e 에서 `9,0,1` `9,0,1` 뒤 글자 크기 ≥ 24px, `9,0,2` `9,0,2` 뒤 글자색이 흰색·노랑뿐. 캡처 `captures/large-text.png`·`captures/high-contrast.png` 열어 대조
 - [ ] M1-12 Kiro: `accessibility-settings` 구현 ② 903 언어 + 904 움직임 줄이기 + 손 페이지 901~904(en·ko) — 합격: e2e 에서 `9,0,3` `9,0,3` 뒤 100번 제목이 한국어, 새로 고침 뒤에도 유지, `prefers-reduced-motion` 흉내에서 머리줄 초가 안 바뀜
 - [ ] M1-13 Kiro: spec `offline-cache` 초안(DESIGN §4.4 인용) — 합격: 파일 3개, `THE SYSTEM SHALL` ≥ 6, 한도 `bundle ≤ 102400` 가 requirements 에 있음
