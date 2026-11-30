@@ -316,6 +316,9 @@
       }
     }
 
+    // Requirement 6.2: #sr live region for screen readers.
+    const srEl = document.getElementById('sr');
+
     // Requirement 4.2, 4.7: load p/en/<n>.txt and render it. A missing page
     // shows the not-found screen and leaves the current page unchanged.
     async function route(n) {
@@ -324,6 +327,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const page = parsePage(await res.text());
         renderPage(page, grid);
+        if (srEl) srEl.textContent = plainText(page);
         appState = entryReducer(appState, { type: 'goto', n }).state;
         renderHeader();
         updateColourKeys(page.keys);
@@ -478,6 +482,7 @@
         try {
           var p = parsePage(page100Src.textContent || '');
           renderPage(p, grid);
+          if (srEl) srEl.textContent = plainText(p);
           currentPage = p;
           appState = entryReducer(appState, { type: 'goto', n: p.number }).state;
           updateColourKeys(p.keys);

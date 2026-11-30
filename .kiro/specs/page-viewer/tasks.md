@@ -40,7 +40,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - E2E (mobile project): tapping keypad digits navigates; every button is at least 48x48 px; colour keys navigate to their page.
   - _Requirements: 5.1-5.5_
 
-- [ ] 8. Screen-reader mirror
+- [x] 8. Screen-reader mirror
   - Grid `aria-hidden`, live region with `plainText`, buttons with accessible names.
   - E2E: after navigation the live region text starts with `Page 888. ` and contains no `{`.
   - _Requirements: 6.1-6.3_
