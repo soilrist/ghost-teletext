@@ -45,7 +45,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - E2E: after navigation the live region text starts with `Page 888. ` and contains no `{`.
   - _Requirements: 6.1-6.3_
 
-- [ ] 9. Property-based tests
+- [x] 9. Property-based tests
   - Add devDependency `fast-check`; implement properties P1-P6 from design.md in `tests/unit/properties.test.mjs`.
   - _Requirements: 1.1, 1.3, 2.2, 3.2, 3.3, 4.1-4.5, 6.2_
 

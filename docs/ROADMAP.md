@@ -31,7 +31,7 @@
 - [x] M1-04 (1부 f5ef3c3 + nav.spec 2부, #31) Kiro: `page-viewer` task 6 (세 자리 이동·`#번호`·없는 페이지) — 합격: e2e 에서 `8,8,8` → 888 표시, `#101` 바로 열림, `7,7,7` → `PAGE 777 NOT FOUND`, 맨 앞 `0` 무시
 - [x] M1-05 Kiro: `page-viewer` task 7 (화면 숫자판·이전/다음·색 버튼) — 합격: mobile 프로젝트 e2e 에서 터치만으로 888 도착, 모든 버튼 48×48px 이상, 색 버튼 4개가 제 번호로 이동. 캡처 `captures/keypad-mobile.png` 열어 대조
 - [x] M1-06 Kiro: `page-viewer` task 8 (스크린리더용 글) — 합격: e2e 에서 이동 뒤 `aria-live` 영역 글이 `Page 888. ` 로 시작하고 `{` 가 없다, 격자는 `aria-hidden`
-- [ ] M1-07 Kiro: `page-viewer` task 9 (속성 기반 테스트 P1~P6, `fast-check`) — 합격: `npm test` → `fail 0`, 출력에 P1~P6 여섯 이름
+- [x] M1-07 Kiro: `page-viewer` task 9 (속성 기반 테스트 P1~P6, `fast-check`) — 합격: `npm test` → `fail 0`, 출력에 P1~P6 여섯 이름
 - [x] M1-08 손 페이지 영어 `pages/en/` 100·101·888·900 (일꾼이 직접 씀, DESIGN §5.1·§7) — 100 에 "Official instructions come first"·"SNAPSHOT" 문구, 101 은 "숫자 3개 누르기" 설명을 10줄 안에. 합격: `npm run build` → `BUILD OK`, `max_page` ≤ 1024
 - [x] M1-09 손 페이지 한국어 `pages/ko/` 100·101·888·900 — 합격: `npm run build` → `BUILD OK`(한글 줄 40칸 검사 통과), `ls pages/en | wc -l` 과 `ls pages/ko | wc -l` 같음
 - [ ] M1-10 Kiro: spec `accessibility-settings` 초안(requirements EARS·design·tasks)을 Kiro 가 쓰게 한다(DESIGN §4.7 을 지시문에 인용) → 일꾼이 §4.7 과 대조해 다른 곳은 Kiro 에게 고치게 한다. 합격: `ls .kiro/specs/accessibility-settings/` 에 파일 3개, `grep -c "THE SYSTEM SHALL" .kiro/specs/accessibility-settings/requirements.md` ≥ 8
