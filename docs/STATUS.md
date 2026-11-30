@@ -15,6 +15,14 @@
 
 ---
 
+## #0082 · 2026-12-01 · (막힘 재확인)
+- 계획: 고른 조각 없음 / 이유: INBOX 막힘(Kiro 월 한도) 그대로, 남은 `[ ]` 전부 Kiro·사람 몫. `loop/STOP` 다시 만듦.
+- 한 것: `kiro-cli chat --no-interactive "say ok"` 1회. 코드·문서 변경 없음.
+- 검사 출력(실제): `Error: Internal error (code -32603): Encountered an error in the response stream: The monthly usage limit has been reached (request_id: 52b8219b-a7a6-4f23-9922-d0629a420007)` → 아직 소진.
+- 막힘: 사람 답 필요 1개 (1순위: Kiro 한도·크레딧). 마감 12/5 07:00 KST.
+- 검사: 1층 해당 없음 / 2층 해당 없음 / 3층 해당 없음
+- 점검한 규칙: 규칙 5, 15, PROMPT ④-2-4, §9.2-9
+
 ## #0081 · 2026-12-01 · (막힘 재확인)
 - 계획: 고른 조각 없음 / 이유: INBOX 막힘(Kiro 월 한도) 그대로, 남은 `[ ]` 전부 Kiro·사람 몫. `loop/STOP` 다시 만듦.
 - 한 것: `kiro-cli chat --no-interactive "say ok"` 1회. 코드·문서 변경 없음.
