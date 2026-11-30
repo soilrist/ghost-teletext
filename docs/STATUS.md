@@ -5,15 +5,24 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~3 완료(#40)
+- 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~4 완료(#41)
 - 브랜치: develop
-- 다음 조각: M1-14 task 4~9 (HTML 인라인·sw 등록, 번들 로드, SAVED 표시, 언어 전환, 오프라인 e2e, measure) (Kiro 다시 됨, 한도 작으니 아껴 씀)
+- 다음 조각: M1-14 task 5~9 (번들 로드, SAVED 표시, 언어 전환, 오프라인 e2e, measure) (Kiro 다시 됨, 한도 작으니 아껴 씀)
 - 막힌 것: 없음 (Kiro 무료 등급 재로그인 — 한도 작음, 다시 `UsageLimitReachedError` 면 막힘 기록)
 - 사람만 할 수 있는 것(`[!] 사람:`): Kiro 크레딧 신청(12/2 05:00 KST 까지) — 지금 한도 소진이라 급해짐
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0041 · 2026-11-30 · M1-14 (task 4 registerSW·__P100__)
+- 계획: M1-14 / 고른 이유: INBOX 지시 순서, task 4 다음 / 파일: scripts/build.mjs, src/index.html, tests/e2e/offline.spec.mjs / 근거: offline-cache task 4
+- 한 것: Kiro 1번 호출(약 2분 11초). 부트스트랩 registerSW(try/catch)·window.__P100__ 인라인, 첫 화면 1요청 e2e. 일꾼 손질 0줄. e2e 가 바꾼 captures/keypad-mobile.png 는 되돌림. task 5~9 남아 `[ ]` 유지.
+- 커밋: feat(offline) task 4
+- 검사: 1층 통과 — `BUILD OK pages=19 shell_gz=8191 max_page=403 bundle_en=2823 bundle_ko=2978`, `ℹ pass 90` / `ℹ fail 0` / 2층 통과 — offline.spec `4 passed (1.0s)` / 3층 해당 없음(화면 변화 없음)
+- 주의: shell_gz=8191, 한도 8192 에 1바이트 남음 — 다음 task 에서 셸 코드 늘리면 막힘
+- 점검한 규칙: 규칙 4, 11, 15, §9.2-1·3·7·8
+- 다음: M1-14 task 5
 
 ## #0040 · 2026-11-30 · M1-14 (task 1~3 번들 빌드·parseBundle·sw.js)
 - 계획: M1-14 / 고른 이유: INBOX 지시 순서(M1-13 다음), 조각이 커서 task 1~3 먼저 / 파일: scripts/build.mjs, src/viewer.js, src/sw.js, tests/unit/offline.test.mjs / 근거: offline-cache task 1~3
