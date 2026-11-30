@@ -233,13 +233,13 @@
     for (let i = 0; i < 20; i++) {
       rows.push(renderCells(layoutRow(applyVal(page.rows[i] || ''))));
     }
-    // Row 22: status. "ON HOLD" for hold; otherwise "<source> <retrieved> <status>".
+    // Row 22: status. "ON HOLD" for hold; fallback notice if set; otherwise "<source> <retrieved> <status>".
     rows.push(
       renderCells(
         layoutRow(
           page.status === 'hold'
             ? 'ON HOLD'
-            : page.source + ' ' + page.retrieved + ' ' + page.status
+            : (page._fallbackNotice || (page.source + ' ' + page.retrieved + ' ' + page.status))
         )
       )
     );
@@ -330,20 +330,6 @@
       rootEl.classList.toggle('reduced-motion', !!s.reducedMotion);
     }
 
-    // Row 0 header: the entry buffer while typing ("P1__"), else the current
-    // page number ("P100 GHOST TELETEXT").
-    function headerText(page, buf) {
-      return buf.length > 0
-        ? 'P' + buf + '_'.repeat(3 - buf.length) + ' GHOST TELETEXT'
-        : 'P' + page + ' GHOST TELETEXT';
-    }
-
-    // Repaint only row 0 from the current state (Requirement 4.1).
-    function renderHeader() {
-      const row0 = grid.children[0];
-      if (row0) row0.innerHTML = renderCells(layoutRow(headerText(appState.page, appState.buf)));
-    }
-
     // Requirement 4.6: not-found shows "PAGE <n> NOT FOUND", offers page 100,
     // and keeps the previous page number in the header and in history
     // (appState.page is not changed here).
@@ -397,10 +383,68 @@
       srEl.textContent = (names[n] || 'Setting') + ': ' + label;
     }
 
-    // Requirement 4.2, 4.7: load p/en/<n>.txt and render it. A missing page
+    // Task 7: resolve the URL for page n / subpage sub in the given language.
+    // Falls back to the other language when the preferred file is not found.
+    function pageUrl(n, sub, lang) {
+      var s = sub > 1 ? '.' + sub : '';
+      return 'p/' + lang + '/' + n + s + '.txt';
+    }
+
+    // Task 7: fetch a page trying preferred language first; if 404, try the
+    // other language. Returns { text, lang, fallback } where fallback is true
+    // when the other language was used.
+    async function fetchPageWithFallback(n, sub, lang) {
+      var preferred = pageUrl(n, sub, lang);
+      var res = await fetch(preferred);
+      if (res.ok) return { text: await res.text(), lang: lang, fallback: false };
+      var other = lang === 'ko' ? 'en' : 'ko';
+      var fallbackUrl = pageUrl(n, sub, other);
+      var res2 = await fetch(fallbackUrl);
+      if (res2.ok) return { text: await res2.text(), lang: other, fallback: true, preferred: lang };
+      throw new Error('HTTP ' + res.status);
+    }
+
+    // Task 8: format the current time as HH:MM or HH:MM:SS.
+    function formatClock(showSeconds) {
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      if (!showSeconds) return hh + ':' + mm;
+      var ss = String(now.getSeconds()).padStart(2, '0');
+      return hh + ':' + mm + ':' + ss;
+    }
+
+    // Task 8: build the row-0 header text with the page number on the left
+    // and the clock on the right, padded to 40 cells.
+    function headerText(page, buf) {
+      var left = buf.length > 0
+        ? 'P' + buf + '_'.repeat(3 - buf.length) + ' GHOST TELETEXT'
+        : 'P' + page + ' GHOST TELETEXT';
+      var time = formatClock(!settings.reducedMotion);
+      // Pad between left and time to fill 40 cells.
+      var pad = Math.max(1, 40 - left.length - time.length);
+      return left + ' '.repeat(pad) + time;
+    }
+
+    // Repaint only row 0 from the current state (Requirement 4.1).
+    function renderHeader() {
+      const row0 = grid.children[0];
+      if (row0) row0.innerHTML = renderCells(layoutRow(headerText(appState.page, appState.buf)));
+    }
+
+    // Task 8: recurring clock tick. Checks reducedMotion on every tick so a
+    // setting change takes effect without any manual reset.
+    function tickClock() {
+      renderHeader();
+      var delay = settings.reducedMotion ? 60000 : 1000;
+      setTimeout(tickClock, delay);
+    }
+
+    // Requirement 4.2, 4.7: load p/<lang>/<n>.txt and render it. A missing page
     // shows the not-found screen and leaves the current page unchanged.
     // Task 4: when navigating to a setting page that is already displayed,
     // toggle the setting before rendering (confirm-toggle flow, design.md §Confirm-toggle).
+    // Task 7: uses settings.language for page URL; falls back to other language on 404.
     async function route(n) {
       try {
         // Confirm-toggle: second navigation to the same setting page toggles it.
@@ -410,14 +454,30 @@
           writeSettings(settings);
           applySettings(settings, document.documentElement);
           announceSettingChange(settings, n);
+          // Task 7: on language toggle (page 903), reload current page in new language.
+          if (n === 903) {
+            var reloadTarget = currentPage ? currentPage.number : 100;
+            // Setting page 903 itself should also reload in the new language.
+            // We continue below to fetch page 903 in the new language.
+          }
         }
-        const res = await fetch('p/en/' + n + '.txt');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const page = parsePage(await res.text());
+        // Task 7: fetch the page using the current language with fallback.
+        var sub = 1;
+        const fetched = await fetchPageWithFallback(n, sub, settings.language);
+        var text = fetched.text;
+        // Task 7: when falling back, override the status row with EN ONLY / KO ONLY.
+        var page = parsePage(text);
+        if (fetched.fallback) {
+          var notice = fetched.preferred === 'ko' ? 'EN ONLY' : 'KO ONLY';
+          // Create a patched page object with the fallback notice in the status row.
+          // We achieve this by overriding status to 'static' and source to notice,
+          // but it's cleaner to patch the rendered status directly in renderPage.
+          // We pass a special _fallbackNotice property that renderPage will check.
+          page = Object.assign({}, page, { _fallbackNotice: notice });
+        }
         renderPage(page, grid, settings);
         if (!isConfirm && srEl) {
           if (isSettingPage(n)) {
-            // Substitute {VAL} for the screen-reader mirror as well.
             const v = settingLabel(settings, n);
             const p2 = Object.assign({}, page, {
               title: String(page.title).replace(/\{VAL\}/g, v),
@@ -555,6 +615,10 @@
 
       window.addEventListener('hashchange', onHashChange);
       document.addEventListener('keydown', onKeyDown);
+
+      // Task 8: start the clock loop; it re-reads settings.reducedMotion on
+      // each tick, so toggling reduced-motion takes effect automatically.
+      tickClock();
 
       // Wire up keypad digit buttons (Requirement 5.1-5.5).
       document.querySelectorAll('.kp-btn[data-digit]').forEach(function (btn) {

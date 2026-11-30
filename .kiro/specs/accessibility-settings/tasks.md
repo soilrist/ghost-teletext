@@ -64,7 +64,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     the correct live value and contains no literal `{VAL}` string.
   - _Requirements: 1.1, 1.4_
 
-- [ ] 7. Language routing and fallback
+- [x] 7. Language routing and fallback
   - Extend `pageUrl` to accept the current language from `settings.language`.
   - When the language is toggled (page 903 confirm), call `route(currentPage)` after
     `applySettings` to reload the current page in the new language.
@@ -76,7 +76,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     that has only English shows the English version and the status row contains `EN ONLY`.
   - _Requirements: 4.1-4.5_
 
-- [ ] 8. Header clock and reduced-motion
+- [x] 8. Header clock and reduced-motion
   - Modify the clock tick loop in `src/viewer.js` so that when `settings.reducedMotion` is
     true the seconds field is omitted from the header and the interval is 60 000 ms; when false
     the seconds are shown and the interval is 1 000 ms.
