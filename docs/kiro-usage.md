@@ -19,3 +19,4 @@
 | 2026-11-30 18:38 | M1-06 | page-viewer task 8 | 스크린리더 글(#sr)·sr.spec.mjs | 약 1분 2초 | 1 | 통과 | 3 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-30 18:42 | M1-07 | page-viewer task 9 | 속성 기반 테스트 P1~P6(fast-check) | 약 1분 51초 | 1 | 통과 | 4 | 0 | 이 바퀴 test 커밋 |
 | 2026-11-30 18:50 | M1-10 | accessibility-settings spec 초안 | requirements·design·tasks 3개 작성(코드 없음) | 약 1분 42초 | 1 | 통과 | 3 | 0 | 이 바퀴 feat 커밋 |
+| 2026-11-30 18:53 | M1-11 | accessibility-settings task 1~3 | 설정 상태 함수·901~904 페이지·시작 적용·단위/e2e | 약 9분 53초 | 1 | 통과 | 11 | 0 | 이 바퀴 feat 커밋 |
