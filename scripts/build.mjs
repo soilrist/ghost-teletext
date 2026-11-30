@@ -29,6 +29,7 @@ const FORBIDDEN_MARKER = '{b}'; // blue text: ~2.4:1 on black, forbidden as text
 const CSS_TOKEN = '/*__VIEWER_CSS__*/';
 const JS_TOKEN = '/*__VIEWER_JS__*/';
 const PAGE_TOKEN = '__PAGE_100__';
+const BOOTSTRAP_TOKEN = '/*__BOOTSTRAP_JS__*/';
 
 async function readDir(dir) {
   try {
@@ -192,8 +193,28 @@ async function buildShell() {
   const css = await readFile(path.join(SRC, 'viewer.css'), 'utf8');
   const js = stripJsComments(await readFile(path.join(SRC, 'viewer.js'), 'utf8'));
   const page100 = await readFile(path.join(PAGES, 'en', '100.txt'), 'utf8');
+
+  // Requirement 1.1–1.5: strip the meta line and JSON-encode the body so the
+  // viewer can render page 100 without any network request (window.__P100__).
+  // The meta line is the first line; the body is everything after it.
+  const page100Lines = page100.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  const page100Body = page100Lines.slice(1).join('\n').replace(/\n+$/, '');
+
+  // Build the bootstrap script: expose page-100 body and register the SW.
+  // registerSW() is non-fatal (try/catch swallows failure) per Requirement 7.3.
+  const bootstrapJs = [
+    `window.__P100__=${JSON.stringify(page100Body)};`,
+    `function registerSW(){`,
+    `if('serviceWorker' in navigator)`,
+    `try{navigator.serviceWorker.register('/sw.js',{scope:'/'});}catch(_){}`,
+    `}`,
+    `document.readyState==='loading'?`,
+    `document.addEventListener('DOMContentLoaded',registerSW):registerSW();`,
+  ].join('');
+
   return html
     .replace(CSS_TOKEN, () => css)
+    .replace(BOOTSTRAP_TOKEN, () => bootstrapJs)
     .replace(JS_TOKEN, () => js)
     .replace(PAGE_TOKEN, () => page100);
 }

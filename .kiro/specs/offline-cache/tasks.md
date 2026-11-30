@@ -39,7 +39,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - The build must copy `src/sw.js` to `dist/sw.js` unchanged.
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.1, 7.2_
 
-- [ ] 4. Inline page 100 and register service worker in `dist/index.html`
+- [x] 4. Inline page 100 and register service worker in `dist/index.html`
   - In `scripts/build.mjs`, read `pages/en/100.txt`; strip the meta line; JSON-encode the body
     text and emit it as `window.__P100__ = <json>;` in the inlined script block.
   - Add `registerSW()` to the inlined bootstrap: call
