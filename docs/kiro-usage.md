@@ -13,3 +13,4 @@
 | 2026-11-23 18:48 | M1-04 | page-viewer task 6 | 세 자리 이동 전체(로직·배선·단위·e2e) 한 번에 지시 | 약 9분 20초(시간초과, 파일 0개 씀) | 1 | 실패 | 0 | 0 | - |
 | 2026-11-23 18:58 | M1-04 | page-viewer task 6 (1부) | entryReducer·키보드·해시 이동·없는 페이지·101 페이지·entry 단위 시험(e2e 제외) | 약 5분 15초 | 1 | 통과 | 3 | 0 | f5ef3c3 |
 | 2026-11-23 19:03 | M1-04 | page-viewer task 6 (2부) | tests/e2e/nav.spec.mjs 작성 | 약 20초 | 1 | 실패(사용량 한도 `UsageLimitReachedError`) | 0 | 0 | - |
+| 2026-11-30 18:12 | M1-04 | page-viewer task 6 (2부) | tests/e2e/nav.spec.mjs 작성(8,8,8·#101·7,7,7·앞 0) | 약 6분 13초 | 1 | 통과 | 2 | 0 | 이 바퀴 test 커밋 |

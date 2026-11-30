@@ -30,7 +30,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - E2E: page 888 fixture shows each colour word in its colour; no horizontal scroll at 360 px; screenshots saved to `captures/viewer-desktop.png` and `captures/viewer-mobile.png`.
   - _Requirements: 3.1-3.7_
 
-- [ ] 6. Three-digit navigation
+- [x] 6. Three-digit navigation
   - `entryReducer`, keyboard handling, hash routing, not-found screen, 10 s buffer timeout, Backspace.
   - E2E: typing `8`,`8`,`8` shows page 888; `#101` deep link works; typing `7`,`7`,`7` shows `PAGE 777 NOT FOUND`; a leading `0` is ignored.
   - _Requirements: 4.1-4.8, 7.2_
