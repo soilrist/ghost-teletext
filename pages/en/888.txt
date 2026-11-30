@@ -4,4 +4,4 @@ GT1 888 1/1 static - -
 {m}MAGENTA {c}CYAN {w}WHITE
 █▀▄▌▐░ blocks
 한글 넓은 글자 wide chars
-100 Index|101 Help|110 Alert|900 Setup
+100 Index|101 Help|199 Sources|900 Setup

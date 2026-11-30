@@ -258,6 +258,8 @@
     // just routed to so the handler can skip the redundant re-route (and its
     // second fetch).
     let pendingHashNav = null;
+    // The last successfully-rendered page; used for colour-key and prev/next nav.
+    let currentPage = null;
 
     // Row 0 header: the entry buffer while typing ("P1__"), else the current
     // page number ("P100 GHOST TELETEXT").
@@ -324,6 +326,8 @@
         renderPage(page, grid);
         appState = entryReducer(appState, { type: 'goto', n }).state;
         renderHeader();
+        updateColourKeys(page.keys);
+        currentPage = page;
         updateHash(n);
       } catch (e) {
         renderNotFound(n);
@@ -353,7 +357,64 @@
       route(n);
     }
 
+    // Requirement 5.3, 5.4: update on-screen colour key buttons with page number
+    // and label from row 23 of the current page.
+    // key order: red(0), green(1), yellow(2), cyan(3).
+    function updateColourKeys(keys) {
+      var colours = ['r', 'g', 'y', 'c'];
+      for (var i = 0; i < colours.length; i++) {
+        var btn = document.getElementById('kp-' + colours[i]);
+        if (!btn) continue;
+        var k = keys && keys[i];
+        if (k) {
+          btn.dataset.page = k.number;
+          btn.setAttribute('aria-label', colours[i].toUpperCase() + ': ' + k.number + ' ' + k.label);
+          // Show page number and label text inside the button.
+          btn.innerHTML =
+            '<span class="kp-colour-label">' +
+            escapeHtml(String(k.number)) + '\n' + escapeHtml(k.label) +
+            '</span>';
+        }
+      }
+    }
+
+    // Requirement 5.3: navigate to the page assigned to colour key index i.
+    function navigateColourKey(i) {
+      if (!currentPage || !currentPage.keys) return;
+      var k = currentPage.keys[i];
+      if (k) route(k.number);
+    }
+
+    // Requirement 5.1: next subpage or next page number.
+    function navigateNext() {
+      var n = appState.page;
+      var total = currentPage ? currentPage.total : 1;
+      var sub = currentPage ? currentPage.sub : 1;
+      if (sub < total) {
+        // Next subpage of the same page number.
+        route(n);
+      } else {
+        // Next page number after current.
+        route(n < 999 ? n + 1 : 100);
+      }
+    }
+
+    // Requirement 5.2: previous subpage or previous page number.
+    function navigatePrev() {
+      var n = appState.page;
+      var sub = currentPage ? currentPage.sub : 1;
+      if (sub > 1) {
+        // Previous subpage of the same page number.
+        route(n);
+      } else {
+        // Previous page number before current.
+        route(n > 100 ? n - 1 : 999);
+      }
+    }
+
     // Requirement 4.1, 4.5: digits append to the buffer; Backspace undoes one.
+    // Requirement 5.3: R/G/Y/C navigate to their colour-key page.
+    // Requirement 5.1, 5.2: ArrowRight = next, ArrowLeft = previous.
     function onKeyDown(e) {
       if (/^[0-9]$/.test(e.key)) {
         e.preventDefault();
@@ -361,6 +422,24 @@
       } else if (e.key === 'Backspace') {
         e.preventDefault();
         dispatch({ type: 'back' });
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        navigateColourKey(0);
+      } else if (e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        navigateColourKey(1);
+      } else if (e.key === 'y' || e.key === 'Y') {
+        e.preventDefault();
+        navigateColourKey(2);
+      } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        navigateColourKey(3);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        navigateNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navigatePrev();
       }
     }
 
@@ -369,12 +448,39 @@
     function init() {
       window.addEventListener('hashchange', onHashChange);
       document.addEventListener('keydown', onKeyDown);
+
+      // Wire up keypad digit buttons (Requirement 5.1-5.5).
+      document.querySelectorAll('.kp-btn[data-digit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dispatch({ type: 'digit', d: btn.dataset.digit });
+        });
+      });
+      var prevBtn = document.getElementById('kp-prev');
+      if (prevBtn) prevBtn.addEventListener('click', navigatePrev);
+      var nextBtn = document.getElementById('kp-next');
+      if (nextBtn) nextBtn.addEventListener('click', navigateNext);
+      var clearBtn = document.getElementById('kp-clear');
+      if (clearBtn) clearBtn.addEventListener('click', function () { dispatch({ type: 'back' }); });
+
+      // Wire up colour key buttons; they will also be updated after each navigation.
+      document.querySelectorAll('.kp-colour').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var colours = { r: 0, g: 1, y: 2, c: 3 };
+          var idx = colours[btn.dataset.colour];
+          if (idx !== undefined) navigateColourKey(idx);
+        });
+      });
+
       const n = parseHash(location.hash);
       if (n !== null) {
         route(n);
       } else if (page100Src) {
         try {
-          renderPage(parsePage(page100Src.textContent || ''), grid);
+          var p = parsePage(page100Src.textContent || '');
+          renderPage(p, grid);
+          currentPage = p;
+          appState = entryReducer(appState, { type: 'goto', n: p.number }).state;
+          updateColourKeys(p.keys);
         } catch (e) {
           grid.textContent = page100Src.textContent || '';
         }

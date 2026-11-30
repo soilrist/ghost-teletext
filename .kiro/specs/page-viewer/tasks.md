@@ -35,7 +35,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - E2E: typing `8`,`8`,`8` shows page 888; `#101` deep link works; typing `7`,`7`,`7` shows `PAGE 777 NOT FOUND`; a leading `0` is ignored.
   - _Requirements: 4.1-4.8, 7.2_
 
-- [ ] 7. On-screen keypad, previous/next, colour keys
+- [x] 7. On-screen keypad, previous/next, colour keys
   - Buttons `0-9`, `C`, previous, next, four colour keys (labels from row 23); keyboard `R G Y C` and arrows.
   - E2E (mobile project): tapping keypad digits navigates; every button is at least 48x48 px; colour keys navigate to their page.
   - _Requirements: 5.1-5.5_

@@ -29,7 +29,7 @@
 - [x] M1-02 Kiro: `page-viewer` task 4 (빌드 한도) — 합격: 1,025바이트 시험 페이지로 `node scripts/build.mjs` 종료 코드 1 + `ERROR` 줄, `{b}` 가 든 줄도 종료 코드 1 (단위 테스트가 확인, `fail 0`)
 - [x] M1-03 Kiro: `page-viewer` task 5 (40×24 격자 그리기) — 합격: `npm run e2e` 통과, `captures/viewer-desktop.png`·`captures/viewer-mobile.png` 를 **열어 보고** 레퍼런스 시트 대조(8색 낱말이 제 색, 360px 에서 가로 스크롤 없음, 한글 줄 칸 맞음)
 - [x] M1-04 (1부 f5ef3c3 + nav.spec 2부, #31) Kiro: `page-viewer` task 6 (세 자리 이동·`#번호`·없는 페이지) — 합격: e2e 에서 `8,8,8` → 888 표시, `#101` 바로 열림, `7,7,7` → `PAGE 777 NOT FOUND`, 맨 앞 `0` 무시
-- [ ] M1-05 Kiro: `page-viewer` task 7 (화면 숫자판·이전/다음·색 버튼) — 합격: mobile 프로젝트 e2e 에서 터치만으로 888 도착, 모든 버튼 48×48px 이상, 색 버튼 4개가 제 번호로 이동. 캡처 `captures/keypad-mobile.png` 열어 대조
+- [x] M1-05 Kiro: `page-viewer` task 7 (화면 숫자판·이전/다음·색 버튼) — 합격: mobile 프로젝트 e2e 에서 터치만으로 888 도착, 모든 버튼 48×48px 이상, 색 버튼 4개가 제 번호로 이동. 캡처 `captures/keypad-mobile.png` 열어 대조
 - [ ] M1-06 Kiro: `page-viewer` task 8 (스크린리더용 글) — 합격: e2e 에서 이동 뒤 `aria-live` 영역 글이 `Page 888. ` 로 시작하고 `{` 가 없다, 격자는 `aria-hidden`
 - [ ] M1-07 Kiro: `page-viewer` task 9 (속성 기반 테스트 P1~P6, `fast-check`) — 합격: `npm test` → `fail 0`, 출력에 P1~P6 여섯 이름
 - [x] M1-08 손 페이지 영어 `pages/en/` 100·101·888·900 (일꾼이 직접 씀, DESIGN §5.1·§7) — 100 에 "Official instructions come first"·"SNAPSHOT" 문구, 101 은 "숫자 3개 누르기" 설명을 10줄 안에. 합격: `npm run build` → `BUILD OK`, `max_page` ≤ 1024

@@ -32,3 +32,80 @@ body {
   width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* --- On-screen keypad (Requirement 5.4, 5.5) --------------------------------
+   All buttons: min 48x48 CSS px, visible focus outline. Touch targets
+   satisfy the >=48px constraint. */
+#keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  background: #111;
+  border-top: 1px solid #333;
+}
+.kp-digits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.kp-nav {
+  display: flex;
+  gap: 4px;
+}
+.kp-colours {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.kp-btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* Visible focus outline (Requirement 5.5) */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.kp-btn:focus-visible {
+  outline: 2px solid #fff;
+}
+.kp-btn:active {
+  background: #444;
+}
+.kp-prev, .kp-next {
+  background: #1a1a2e;
+}
+.kp-clear {
+  background: #2a1a1a;
+}
+/* Colour key buttons: coloured indicator, label text below */
+.kp-colour {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.7rem;
+  padding: 4px 2px;
+  overflow: hidden;
+}
+.kp-colour .kp-colour-label {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  text-align: center;
+  word-break: break-all;
+  display: block;
+  color: #fff;
+}
+.kp-r { border-top: 4px solid #ff0000; }
+.kp-g { border-top: 4px solid #00ff00; }
+.kp-y { border-top: 4px solid #ffff00; }
+.kp-c { border-top: 4px solid #00ffff; }

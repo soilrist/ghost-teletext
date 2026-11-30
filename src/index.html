@@ -10,6 +10,34 @@
 <body>
   <pre id="grid" aria-hidden="true"></pre>
   <div id="sr" aria-live="polite" class="visually-hidden"></div>
+
+  <!-- On-screen keypad (Requirement 5): digits 1-9, C, 0, prev/next, colour keys -->
+  <div id="keypad" role="group" aria-label="Keypad">
+    <div class="kp-digits">
+      <button class="kp-btn" data-digit="1" aria-label="1">1</button>
+      <button class="kp-btn" data-digit="2" aria-label="2">2</button>
+      <button class="kp-btn" data-digit="3" aria-label="3">3</button>
+      <button class="kp-btn" data-digit="4" aria-label="4">4</button>
+      <button class="kp-btn" data-digit="5" aria-label="5">5</button>
+      <button class="kp-btn" data-digit="6" aria-label="6">6</button>
+      <button class="kp-btn" data-digit="7" aria-label="7">7</button>
+      <button class="kp-btn" data-digit="8" aria-label="8">8</button>
+      <button class="kp-btn" data-digit="9" aria-label="9">9</button>
+      <button class="kp-btn kp-prev" id="kp-prev" aria-label="Previous page">&#9664;</button>
+      <button class="kp-btn" data-digit="0" aria-label="0">0</button>
+      <button class="kp-btn kp-clear" id="kp-clear" aria-label="Clear last digit">C</button>
+    </div>
+    <div class="kp-nav">
+      <button class="kp-btn kp-next" id="kp-next" aria-label="Next page">&#9654; Next</button>
+    </div>
+    <div class="kp-colours">
+      <button class="kp-btn kp-colour kp-r" id="kp-r" data-colour="r" aria-label="Red key">&#11044;</button>
+      <button class="kp-btn kp-colour kp-g" id="kp-g" data-colour="g" aria-label="Green key">&#11044;</button>
+      <button class="kp-btn kp-colour kp-y" id="kp-y" data-colour="y" aria-label="Yellow key">&#11044;</button>
+      <button class="kp-btn kp-colour kp-c" id="kp-c" data-colour="c" aria-label="Cyan key">&#11044;</button>
+    </div>
+  </div>
+
   <script type="text/plain" id="page-100">__PAGE_100__</script>
   <script>/*__VIEWER_JS__*/</script>
 </body>
