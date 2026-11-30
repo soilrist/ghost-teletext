@@ -7,13 +7,19 @@
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
 - 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~4 완료(#41)
 - 브랜치: develop
-- 다음 조각: M1-14 task 5~9 (번들 로드, SAVED 표시, 언어 전환, 오프라인 e2e, measure) (Kiro 다시 됨, 한도 작으니 아껴 씀)
-- 막힌 것: 없음 (Kiro 무료 등급 재로그인 — 한도 작음, 다시 `UsageLimitReachedError` 면 막힘 기록)
+- 다음 조각: M1-14 task 5~9 — Kiro 한도 소진(#42)이라 대기. Kiro 없이 되는 문서·README·영상 원고 먼저
+- 막힌 것: Kiro `UsageLimitReachedError`(월 한도, #42) — 구현 조각 전부 (§9.2-9)
 - 사람만 할 수 있는 것(`[!] 사람:`): Kiro 크레딧 신청(12/2 05:00 KST 까지) — 지금 한도 소진이라 급해짐
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0042 · 2026-11-30 · M1-14 (task 5~6 실패 기록)
+- 계획: M1-14 / 고른 이유: INBOX 지시 순서, task 4 다음 / 파일: src/viewer.js, scripts/build.mjs / 근거: offline-cache task 5~6
+- 실패: Kiro 1번 호출(약 4분 10초) 중 `UsageLimitReachedError`(월 한도). 셸 gzip 이 한도 8192 를 약 30바이트 넘긴 채 중단. 반쪽 변경 2파일은 `git checkout --` 로 되돌림. 일꾼 손질 0줄. 직접 구현 안 함(§9.2-9).
+- 다음 바퀴: Kiro 없이 되는 조각(문서·README·영상 원고)만. Kiro 복구 시 task 5~6 재시도 — 셸 8191/8192 라 viewer 코드 증가분을 지연 로드 쪽에 두거나 기존 코드 압축 필요.
+- 점검한 규칙: 규칙 4, 11, 15, 실패 절차, §9.2-4·9
 
 ## #0041 · 2026-11-30 · M1-14 (task 4 registerSW·__P100__)
 - 계획: M1-14 / 고른 이유: INBOX 지시 순서, task 4 다음 / 파일: scripts/build.mjs, src/index.html, tests/e2e/offline.spec.mjs / 근거: offline-cache task 4

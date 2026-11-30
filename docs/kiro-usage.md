@@ -25,3 +25,4 @@
 | 2026-11-30 19:20 | M1-13 | offline-cache spec 초안 | requirements·design·tasks 3파일(DESIGN §4.4) | 약 1분 49초 | 1 | 통과 | 3 | 13(숫자 `102 400`→`102400` 기계적 치환) | 이 바퀴 커밋 |
 | 2026-11-30 19:23 | M1-14 | offline-cache task 1~3 | 번들 빌드·102400 한도·parseBundle·sw.js·단위 시험 | 약 2분 14초 | 1 | 통과 | 6 | 0 | 8306496 |
 | 2026-11-30 19:31 | M1-14 | offline-cache task 4 | 부트스트랩 registerSW·__P100__·1요청 e2e | 약 2분 11초 | 1 | 통과 | 4 | 0 | 이 바퀴 feat 커밋 |
+| 2026-11-30 19:37 | M1-14 | offline-cache task 5~6 | 번들 로드·updateStatusRow·SAVED | 약 4분 10초 | 1 | 실패(UsageLimitReachedError, 변경 되돌림) | 0 | 0 | 없음 |
