@@ -204,15 +204,34 @@
     return html;
   }
 
-  function renderPage(page, el) {
+  // {VAL} token: used in setting pages (901-904) to show the live value.
+  // The token is replaced just before writing cells; it never reaches rowWidth
+  // checks (the build strips it before budget checks, per design.md).
+  // settingsArg is optional; when present and the page is a setting page,
+  // each body row has {VAL} replaced with settingLabel(settingsArg, page.number).
+  function renderPage(page, el, settingsArg) {
+    // Resolve the live label for {VAL} substitution if needed.
+    const liveVal = (settingsArg && isSettingPage(page.number))
+      ? settingLabel(settingsArg, page.number)
+      : null;
+
+    // Replace {VAL} in a row string with the live value (or empty string if
+    // settingsArg not provided). This prevents the literal token from appearing
+    // in the rendered grid.
+    function applyVal(row) {
+      if (liveVal === null) return row.replace(/\{VAL\}/g, '');
+      return row.replace(/\{VAL\}/g, liveVal);
+    }
+
     const rows = [];
     // Row 0: header "P<number> GHOST TELETEXT".
     rows.push(renderCells(layoutRow('P' + page.number + ' GHOST TELETEXT')));
     // Row 1: title.
-    rows.push(renderCells(layoutRow(page.title)));
+    rows.push(renderCells(layoutRow(applyVal(page.title))));
     // Rows 2-21: up to 20 body rows; missing rows are blank.
+    // {VAL} in any body row is replaced with the current setting label.
     for (let i = 0; i < 20; i++) {
-      rows.push(renderCells(layoutRow(page.rows[i] || '')));
+      rows.push(renderCells(layoutRow(applyVal(page.rows[i] || ''))));
     }
     // Row 22: status. "ON HOLD" for hold; otherwise "<source> <retrieved> <status>".
     rows.push(
@@ -369,15 +388,46 @@
     // Requirement 6.2: #sr live region for screen readers.
     const srEl = document.getElementById('sr');
 
+    // Task 4: write a short phrase to #sr when a setting is toggled.
+    // Called before renderPage so the screen reader announces the change first.
+    function announceSettingChange(s, n) {
+      if (!srEl) return;
+      var names = { 901: 'Large text', 902: 'High contrast', 903: 'Language', 904: 'Reduced motion' };
+      var label = settingLabel(s, n);
+      srEl.textContent = (names[n] || 'Setting') + ': ' + label;
+    }
+
     // Requirement 4.2, 4.7: load p/en/<n>.txt and render it. A missing page
     // shows the not-found screen and leaves the current page unchanged.
+    // Task 4: when navigating to a setting page that is already displayed,
+    // toggle the setting before rendering (confirm-toggle flow, design.md §Confirm-toggle).
     async function route(n) {
       try {
+        // Confirm-toggle: second navigation to the same setting page toggles it.
+        const isConfirm = isSettingPage(n) && currentPage !== null && currentPage.number === n;
+        if (isConfirm) {
+          settings = toggleSetting(settings, n);
+          writeSettings(settings);
+          applySettings(settings, document.documentElement);
+          announceSettingChange(settings, n);
+        }
         const res = await fetch('p/en/' + n + '.txt');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const page = parsePage(await res.text());
-        renderPage(page, grid);
-        if (srEl) srEl.textContent = plainText(page);
+        renderPage(page, grid, settings);
+        if (!isConfirm && srEl) {
+          if (isSettingPage(n)) {
+            // Substitute {VAL} for the screen-reader mirror as well.
+            const v = settingLabel(settings, n);
+            const p2 = Object.assign({}, page, {
+              title: String(page.title).replace(/\{VAL\}/g, v),
+              rows: page.rows.map(function (r) { return String(r).replace(/\{VAL\}/g, v); }),
+            });
+            srEl.textContent = plainText(p2);
+          } else {
+            srEl.textContent = plainText(page);
+          }
+        }
         appState = entryReducer(appState, { type: 'goto', n }).state;
         renderHeader();
         updateColourKeys(page.keys);
@@ -534,7 +584,7 @@
       } else if (page100Src) {
         try {
           var p = parsePage(page100Src.textContent || '');
-          renderPage(p, grid);
+          renderPage(p, grid, settings);
           if (srEl) srEl.textContent = plainText(p);
           currentPage = p;
           appState = entryReducer(appState, { type: 'goto', n: p.number }).state;

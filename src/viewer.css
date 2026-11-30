@@ -109,3 +109,39 @@ body {
 .kp-g { border-top: 4px solid #00ff00; }
 .kp-y { border-top: 4px solid #ffff00; }
 .kp-c { border-top: 4px solid #00ffff; }
+
+/* --- Accessibility settings modes (Tasks 4-6, accessibility-settings) -------
+   Applied to <html> by applySettings(). Additive overrides; nothing above is
+   removed. */
+
+/* Large text (page 901): 24px minimum, rows reflow instead of clipping.
+   Requirement 2.1, 2.2. */
+html.large-text #grid {
+  font-size: 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Wide cells drop the fixed 2ch box so text can flow (design.md uses
+   .cell-wide; the grid markup class is .wd — both are covered). */
+html.large-text #grid .wd,
+html.large-text .cell-wide {
+  display: inline;
+}
+
+/* High contrast (page 902): all non-white text colours become white.
+   Yellow (#ffff00, 15.0:1 on black) and white are already AA on black.
+   Requirement 3.1, 5.2. */
+html.high-contrast #grid .r,
+html.high-contrast #grid .m,
+html.high-contrast #grid .c,
+html.high-contrast #grid .g { color: #ffffff; }
+
+/* Reduced motion (page 904): kill all transitions and animations.
+   Requirement 5.2. */
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+

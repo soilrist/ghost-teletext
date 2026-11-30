@@ -35,7 +35,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     assert the `<html>` element has class `large-text` before any interaction.
   - _Requirements: 1.6, 6.1-6.4_
 
-- [ ] 4. Implement the confirm-toggle flow in `route()`
+- [x] 4. Implement the confirm-toggle flow in `route()`
   - Extend `route(n)` in `src/viewer.js`: when `n === currentPage` and `isSettingPage(n)`,
     call `toggleSetting`, `writeSettings`, `applySettings`, and `announceSettingChange` before
     rendering; otherwise display the setting page without toggling.
@@ -45,7 +45,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     is now present on `<html>` and `#sr` contains `"Large text: ON"`.
   - _Requirements: 1.2, 1.3, 1.5, 7.1, 7.2_
 
-- [ ] 5. Add CSS for large-text, high-contrast, and reduced-motion modes
+- [x] 5. Add CSS for large-text, high-contrast, and reduced-motion modes
   - Add rules to `src/viewer.css` as described in design.md:
     - `.large-text #grid`: `font-size: 24px`, `white-space: pre-wrap`, `overflow-wrap: anywhere`.
     - `.large-text .cell-wide`: `display: inline`.
@@ -55,7 +55,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     `font-size` is ≥ 24 px; with `high-contrast` class, a `.r` span has `color = rgb(255,255,255)`.
   - _Requirements: 2.1, 2.2, 3.1, 5.2_
 
-- [ ] 6. Implement the `{VAL}` placeholder substitution
+- [x] 6. Implement the `{VAL}` placeholder substitution
   - In `renderPage` (or a wrapper), before writing cells, replace `{VAL}` in body rows of
     setting pages 901-904 with the string returned by `settingLabel(settings, pageNumber)`.
   - Ensure `{VAL}` is stripped (or replaced) before `rowWidth` checks so it does not cause
