@@ -16,7 +16,7 @@ test('build exits 0 and ends with a valid BUILD OK line', () => {
   const last = lines[lines.length - 1];
   assert.match(
     last,
-    /^BUILD OK pages=\d+ shell_gz=\d+ max_page=\d+$/,
+    /^BUILD OK pages=\d+ shell_gz=\d+ max_page=\d+(\s+bundle_\w+=\d+)*$/,
     `unexpected last line: ${last}`
   );
 });

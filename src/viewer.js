@@ -290,10 +290,56 @@
     return'';
   }
 
+  // --- Bundle parser (task: offline-cache, Requirement 2.3, 4.5) -----------
+  // parseMeta: parse a GT1 meta line, returning {number, sub} or null.
+  // Pure helper used by parseBundle; no DOM, no globals.
+  function parseMeta(line) {
+    if (typeof line !== 'string') return null;
+    const parts = line.trim().split(/\s+/);
+    if (parts.length !== 6 || parts[0] !== 'GT1') return null;
+    const numStr = parts[1];
+    const subTotalStr = parts[2];
+    if (!/^\d+$/.test(numStr)) return null;
+    const number = Number(numStr);
+    if (number < 100 || number > 999) return null;
+    const subMatch = /^(\d+)\/(\d+)$/.exec(subTotalStr);
+    if (!subMatch) return null;
+    const sub = Number(subMatch[1]);
+    const total = Number(subMatch[2]);
+    if (sub < 1 || total < 1 || sub > total) return null;
+    return { number, sub, total };
+  }
+
+  // parseBundle: pure function (no DOM, no globals).
+  // Splits the bundle text on \x1e (ASCII Record Separator), parses each
+  // entry's meta line, and returns a Map<string, string> keyed by
+  // "<lang>/<number>[.<sub>]" (sub suffix omitted when sub === 1).
+  function parseBundle(text, lang) {
+    const map = new Map();
+    if (typeof text !== 'string' || !text) return map;
+    for (const entry of text.split('\x1e')) {
+      const trimmed = entry.trim();
+      if (!trimmed) continue;
+      const meta = parseMeta(trimmed.split('\n')[0]);
+      if (!meta) continue;
+      const key = lang + '/' + meta.number + (meta.sub > 1 ? '.' + meta.sub : '');
+      map.set(key, trimmed);
+    }
+    return map;
+  }
+
+  // pageFromBundle: looks up lang/number[.sub] in a bundle map returned by
+  // parseBundle. Returns the page text string or null.
+  function pageFromBundle(bundleMap, lang, number, sub) {
+    if (!bundleMap) return null;
+    const key = lang + '/' + number + ((sub != null && sub > 1) ? '.' + sub : '');
+    return bundleMap.get(key) ?? null;
+  }
+
   // Node tests import the pure functions and layoutRow/renderPage. No-op in the
   // inlined browser classic script, where `module` is undefined.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel };
+    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle };
   }
 
   // --- Browser app: routing and three-digit entry (Requirement 4) -----------
@@ -665,6 +711,6 @@
 
   // Expose the viewer API on the page for E2E tests and later tasks.
   if (typeof window !== 'undefined') {
-    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel };
+    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle };
   }
 })();

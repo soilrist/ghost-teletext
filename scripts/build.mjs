@@ -21,6 +21,7 @@ const DIST = process.env.GHOST_DIST_DIR || path.join(ROOT, 'dist');
 const MAX_PAGE_BYTES = 1024;
 const MAX_ROW_CELLS = 40;
 const MAX_SHELL_GZ = 8192;
+const MAX_BUNDLE_BYTES = 102_400;
 const FORBIDDEN_MARKER = '{b}'; // blue text: ~2.4:1 on black, forbidden as text
 
 // Tokens the build replaces in src/index.html. Using a function replacement so
@@ -148,6 +149,44 @@ function stripJsComments(js) {
     .replace(/\n\s*\n/g, '\n');
 }
 
+// Sort page files by page number then subpage number (deterministic order).
+// File names are NNN.txt or NNN.S.txt.
+function byPageOrder(a, b) {
+  const parse = (name) => {
+    const m = /^(\d+)(?:\.(\d+))?\.txt$/.exec(name);
+    return m ? { num: Number(m[1]), sub: Number(m[2] || 1) } : { num: 0, sub: 0 };
+  };
+  const pa = parse(a.name);
+  const pb = parse(b.name);
+  return pa.num !== pb.num ? pa.num - pb.num : pa.sub - pb.sub;
+}
+
+// Requirement 2.6: bundle <= 102400 bytes UTF-8.
+export function checkBundleBudget(bundle, label) {
+  const bytes = Buffer.byteLength(bundle, 'utf8');
+  if (bytes > MAX_BUNDLE_BYTES) {
+    const name = label || 'bundle';
+    console.error(`ERROR ${name}:0 bundle too large: ${bytes} bytes (max ${MAX_BUNDLE_BYTES})`);
+    process.exit(1);
+  }
+  return bytes;
+}
+
+// Assemble dist/bundle.<lang>.txt from validated page files for one language.
+// Returns the byte size of the written bundle.
+async function buildBundle(lang, validPages) {
+  const langPages = validPages.filter((p) => p.lang === lang).slice();
+  langPages.sort(byPageOrder);
+  const entries = [];
+  for (const p of langPages) {
+    entries.push(p.buf.toString('utf8').trimEnd());
+  }
+  const bundle = entries.join('\x1e');
+  const bytes = checkBundleBudget(bundle, `dist/bundle.${lang}.txt`);
+  await writeFile(path.join(DIST, `bundle.${lang}.txt`), bundle, 'utf8');
+  return bytes;
+}
+
 async function buildShell() {
   let html = await readFile(path.join(SRC, 'index.html'), 'utf8');
   const css = await readFile(path.join(SRC, 'viewer.css'), 'utf8');
@@ -178,10 +217,22 @@ export async function build() {
     await writeFile(path.join(destDir, v.name), v.buf);
   }
 
-  // 3. Build the shell: inline CSS, JS and page 100 (default language en).
+  // 3. Assemble language bundles (task 1). buildBundle enforces the 102400 byte
+  //    budget and exits with code 1 if exceeded.
+  const langs = [...new Set(valid.map((v) => v.lang))];
+  const bundleSizes = {};
+  for (const lang of langs) {
+    bundleSizes[lang] = await buildBundle(lang, valid);
+  }
+
+  // 4. Copy src/sw.js to dist/sw.js unchanged (task 3).
+  const swSrc = await readFile(path.join(SRC, 'sw.js'));
+  await writeFile(path.join(DIST, 'sw.js'), swSrc);
+
+  // 5. Build the shell: inline CSS, JS and page 100 (default language en).
   const html = await buildShell();
 
-  // 4. Requirement 2.4: shell <= 8192 bytes gzip. Measure before writing so a
+  // 6. Requirement 2.4: shell <= 8192 bytes gzip. Measure before writing so a
   //    too-large shell is never emitted.
   const shellGz = zlib.gzipSync(Buffer.from(html, 'utf8')).length;
   if (shellGz > MAX_SHELL_GZ) {
@@ -194,12 +245,18 @@ export async function build() {
   }
   await writeFile(path.join(DIST, 'index.html'), html);
 
-  return { ok: true, pages: pages.length, shellGz, maxPage };
+  return { ok: true, pages: pages.length, shellGz, maxPage, bundleSizes };
 }
 
 // Format the contract success line (Requirement 2.5).
-export function formatBuildOk({ pages, shellGz, maxPage }) {
-  return `BUILD OK pages=${pages} shell_gz=${shellGz} max_page=${maxPage}`;
+export function formatBuildOk({ pages, shellGz, maxPage, bundleSizes }) {
+  let line = `BUILD OK pages=${pages} shell_gz=${shellGz} max_page=${maxPage}`;
+  if (bundleSizes) {
+    for (const [lang, bytes] of Object.entries(bundleSizes).sort()) {
+      line += ` bundle_${lang}=${bytes}`;
+    }
+  }
+  return line;
 }
 
 async function main() {

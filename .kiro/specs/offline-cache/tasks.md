@@ -3,7 +3,7 @@
 Do one task per request. Tick the checkbox when its checks pass. Every task ends with
 `npm run build && npm test` (plus `npm run e2e` when UI changed) passing.
 
-- [ ] 1. Add bundle assembly to the build and enforce the 102400-byte budget
+- [x] 1. Add bundle assembly to the build and enforce the 102400-byte budget
   - In `scripts/build.mjs`, add `buildBundle(lang, pageFiles)`: sort page files by page number
     then subpage, join their trimmed text with `\x1e`, write to `dist/bundle.<lang>.txt`.
   - Add `checkBundleBudget(bundle)`: measure UTF-8 byte length; if > 102400, print the file
@@ -13,7 +13,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - Update the final `BUILD OK` summary line to include bundle sizes.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 8.1, 8.3, 8.4_
 
-- [ ] 2. Add pure-function bundle parser and unit tests
+- [x] 2. Add pure-function bundle parser and unit tests
   - Export `parseBundle(text, lang)` from `src/viewer.js` as a pure function (no DOM, no
     globals): split on `\x1e`, call existing `parseMeta` on each entry's first line, build and
     return a `Map<string, string>` keyed by `"<lang>/<number>[.<sub>]"`.
@@ -25,7 +25,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     add properties P10-P12 from design.md using `fast-check`.
   - _Requirements: 2.3, 4.5, 8.2, 8.3_
 
-- [ ] 3. Write `src/sw.js` — install, activate, and stale-while-revalidate fetch handler
+- [x] 3. Write `src/sw.js` — install, activate, and stale-while-revalidate fetch handler
   - Create `src/sw.js` with `CACHE_NAME = 'gt-v1'`.
   - `install` event: open the cache, `addAll` the shell URLs (`/index.html`, `/sw.js`) plus
     `/bundle.en.txt` and `/bundle.ko.txt`; call `self.skipWaiting()`.
