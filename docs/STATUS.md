@@ -15,6 +15,16 @@
 
 ---
 
+## #0108 · 2026-12-01 · M3-07 (요강 체크리스트 갱신, 부분) — Kiro 없이 되는 조각
+- 계획: M3-07 / 고른 이유: ROADMAP 의 `[ ]` 중 Kiro 없이 되는 것 (M2-04·06~11·13·14·16~18·M3-06 은 Kiro 한도 소진으로 건너뜀) / 파일: 제출본/rules-checklist.md
+- 한 것: 6행(`/.kiro`)을 미충족→충족으로 고침. 요강 원문(https://kiroween.devpost.com/rules) WebFetch 는 이번에도 HTTP 403 — 원문 대조는 못 했다. M3-07 은 합격 기준(미충족 0)에 못 미쳐(1·2행 남음) `[ ]` 로 둠.
+- 커밋: 이 status 커밋(체크리스트 + 기록)
+- 검사: 1층 해당 없음(문서) / 2층 해당 없음 / 3층 해당 없음. 확인 명령: `git check-ignore -q .kiro` 종료 코드 `1`, `git ls-files .kiro | wc -l` 출력 `17` (hooks 2·specs 12·steering 3)
+- 점검한 규칙: 규칙 11·15, §9.2-9(직접 구현 안 함)
+- 가정한 것(🟡): 없음
+- 다음: Kiro 풀리면 M2-04. 안 풀리면 M3-98 은 앱이 없어 못 함 — 문서 조각 거의 소진, 감독이 Kiro 크레딧(12/2 05:00 KST)을 챙겨야 함
+
+
 ## #0107 · 2026-12-01 · M2-04 (사례 페이지 200~239) — 실패, Kiro 한도
 - 계획: M2-04 / 고른 이유: ROADMAP 현재 첫 `[ ]` / 파일: scripts/build.mjs(generateCaseReplayPages), tests/unit/case-replay.test.mjs(바퀴 전부터 있던 미추적 초안), pages/en/201.txt→905.txt / 근거: spec data-snapshot task 6
 - 한 것: Kiro 1번 호출(7분 17초) → 코드 읽다가 `UsageLimitReachedError`(월 한도 소진)로 끊김. §9.2-9 대로 직접 구현 안 함. 남은 변경(`scripts/build.mjs` import 2줄)은 `git checkout` 으로 되돌림. 대신 Kiro 없이 되는 M2-05 번역 몫: 영덕 2025-03-25 문자 14건(실종 문자 거른 뒤) 영어 번역을 `data/translations/kr-alert-2025-03-25-yeongdeok.json` 에 씀(`_review: UNREVIEWED` — 검수 안 됨, 영어 쪽 페이지는 보류 사유로 쓸 것). 한국어 원문은 CSV 에서 뽑아 그대로 넣음.
