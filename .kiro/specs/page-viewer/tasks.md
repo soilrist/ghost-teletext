@@ -49,7 +49,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - Add devDependency `fast-check`; implement properties P1-P6 from design.md in `tests/unit/properties.test.mjs`.
   - _Requirements: 1.1, 1.3, 2.2, 3.2, 3.3, 4.1-4.5, 6.2_
 
-- [ ] 10. Saved-copy failure state
+- [x] 10. Saved-copy failure state
   - When fetch fails and the page is in memory/cache, show it with `NO SIGNAL - showing saved copy`; otherwise show the retry message.
   - E2E: with the network set offline after first load, a previously visited page still shows with the status text.
   - _Requirements: 7.1, 7.2_
