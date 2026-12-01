@@ -29,10 +29,24 @@ test.describe('offline-cache', () => {
   });
 
   test('status row contains SAVED after bundle is cached and page 101 loaded', async ({ page }) => {
-    // Load the app once so the service worker installs and caches the bundle.
+    // First visit: service worker installs and pre-caches the bundle.
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // Wait for the bundle to be loaded from the cache (set by loadBundle in viewer.js).
+    // Wait until the SW is active and has cached both bundles.  On a fresh
+    // context the SW install runs alongside viewer.js, so we must confirm the
+    // cache is populated before reloading; that way loadBundle() on the second
+    // visit is guaranteed to read from cache (fromCache = true).
+    await page.evaluate(async () => {
+      if ('serviceWorker' in navigator) await navigator.serviceWorker.ready;
+    });
+    await page.waitForFunction(async () => {
+      if (!('caches' in window)) return false;
+      const c = await caches.open('gt-v1');
+      return !!(await c.match('/bundle.en.txt'));
+    }, null, { timeout: 15000 });
+
+    // Second visit: loadBundle now reads from the SW cache (fromCache = true).
+    await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => window.__GT_BUNDLE__ === true, { timeout: 10000 });
 
     // Navigate to page 101 (exists in the bundle) by typing digits.
@@ -70,6 +84,118 @@ test.describe('offline-cache', () => {
     expect(foreign).toEqual([]);
   });
 
+  // Task 8: full session without network.
+  // Load the app once online so the SW installs and caches the shell + bundles.
+  // Then go offline and navigate to pages 110 and 150; assert both render from
+  // cache (grid non-empty, status row contains SAVED) with zero network errors.
+  // Also asserts no cross-origin requests were made throughout the session.
+  test('Task 8: full offline session — pages 110 and 150 render from cache with SAVED', async ({ page, context }) => {
+    const ORIGIN = 'http://localhost:4173';
+    const crossOriginRequests = [];
+    const networkErrors = [];
+
+    // Track all requests throughout the session for the cross-origin assertion.
+    page.on('request', (req) => {
+      const url = req.url();
+      if (/^https?:\/\//.test(url) && !url.startsWith(ORIGIN)) {
+        crossOriginRequests.push(url);
+      }
+    });
+
+    // Track any network-error events fired during the session.
+    page.on('requestfailed', (req) => {
+      networkErrors.push({ url: req.url(), failure: req.failure()?.errorText });
+    });
+
+    // --- Online phase: load the app so the SW installs and caches the bundle ---
+    // First visit: SW installs and fills the cache.
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    // Wait for the SW to become active and for both bundles to be pre-cached.
+    await page.evaluate(async () => {
+      if ('serviceWorker' in navigator) {
+        await navigator.serviceWorker.ready;
+      }
+    });
+    // Confirm both bundles are in the SW cache (installed during SW install event).
+    await page.waitForFunction(async () => {
+      if (!('caches' in window)) return false;
+      const c = await caches.open('gt-v1');
+      const en = await c.match('/bundle.en.txt');
+      const ko = await c.match('/bundle.ko.txt');
+      return !!(en && ko);
+    }, null, { timeout: 15000 });
+
+    // Second visit: loadBundle now reads the bundle from cache (fromCache = true),
+    // ensuring SAVED will appear in the status row for every bundle-served page.
+    await page.reload({ waitUntil: 'networkidle' });
+
+    // Also wait for the viewer to have loaded and parsed the bundle in memory.
+    await page.waitForFunction(() => window.__GT_BUNDLE__ === true, { timeout: 10000 });
+
+    // --- Offline phase -------------------------------------------------------
+    await context.setOffline(true);
+
+    // Clear prior requestfailed events captured during the online phase
+    // (SW install fetches may show up); we only care about failures after going offline.
+    networkErrors.length = 0;
+
+    // Navigate to page 110 (Alerts) by typing digits.
+    await page.keyboard.press('1');
+    await page.keyboard.press('1');
+    await page.keyboard.press('0');
+
+    // Wait for the grid to render page 110.
+    await page.waitForFunction(
+      () => {
+        const header = document.querySelector('#grid .row:first-child');
+        return header && header.textContent.includes('110');
+      },
+      { timeout: 8000 }
+    );
+
+    // Assert grid is non-empty: all 24 rows are present.
+    const rows110 = page.locator('#grid .row');
+    await expect(rows110).toHaveCount(24);
+
+    // Status row (row 22, 23rd child 1-indexed) must contain SAVED.
+    const statusRow110 = page.locator('#grid .row:nth-child(23)');
+    await expect(statusRow110).toContainText('SAVED');
+
+    // Navigate to page 150 (Shelters) by typing digits.
+    await page.keyboard.press('1');
+    await page.keyboard.press('5');
+    await page.keyboard.press('0');
+
+    // Wait for the grid to render page 150.
+    await page.waitForFunction(
+      () => {
+        const header = document.querySelector('#grid .row:first-child');
+        return header && header.textContent.includes('150');
+      },
+      { timeout: 8000 }
+    );
+
+    // Assert grid is non-empty: all 24 rows present.
+    const rows150 = page.locator('#grid .row');
+    await expect(rows150).toHaveCount(24);
+
+    // Status row must contain SAVED.
+    const statusRow150 = page.locator('#grid .row:nth-child(23)');
+    await expect(statusRow150).toContainText('SAVED');
+
+    // Assert no network errors occurred during offline navigation.
+    // (Failed requests to localhost while offline would show up here.)
+    const offlineErrors = networkErrors.filter((e) => e.url.startsWith(ORIGIN));
+    expect(offlineErrors, 'no network errors during offline navigation').toEqual([]);
+
+    // Assert no cross-origin requests throughout the full session.
+    expect(crossOriginRequests, 'no cross-origin requests').toEqual([]);
+
+    // Restore online state for cleanup.
+    await context.setOffline(false);
+  });
+
   // Task 7: language-switch bundle loading.
   // Load the app in English → SW installs and pre-caches both bundles.
   // Switch to Korean → loadBundle('ko') awaited before route().
@@ -81,9 +207,6 @@ test.describe('offline-cache', () => {
       localStorage.removeItem('gt-language');
     });
     await page.reload({ waitUntil: 'networkidle' });
-
-    // Wait for the English bundle to be loaded by viewer.js.
-    await page.waitForFunction(() => window.__GT_BUNDLE__ === true, { timeout: 15000 });
 
     // Ensure the service worker is active and its install has pre-cached the
     // Korean bundle in the gt-v1 cache, so loadBundle('ko') reads it from
@@ -98,6 +221,12 @@ test.describe('offline-cache', () => {
       const c = await caches.open('gt-v1');
       return !!(await c.match('/bundle.ko.txt'));
     }, null, { timeout: 15000 });
+
+    // Second reload: now loadBundle('en') reads from cache (fromCache = true).
+    await page.reload({ waitUntil: 'networkidle' });
+
+    // Wait for the English bundle to be loaded by viewer.js.
+    await page.waitForFunction(() => window.__GT_BUNDLE__ === true, { timeout: 15000 });
 
     // Visit page 903 (language setting) — first visit shows the page.
     await page.keyboard.press('9');

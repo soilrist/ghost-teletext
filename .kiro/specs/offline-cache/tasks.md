@@ -86,7 +86,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     was fetched during SW install).
   - _Requirements: 4.3, 4.2_
 
-- [ ] 8. Offline E2E test: full session without network
+- [x] 8. Offline E2E test: full session without network
   - In `tests/e2e/offline.spec.mjs`: load the app once (online) so the SW installs and the
     bundle is cached; set `context.setOffline(true)`; navigate to pages 110 and 150; assert
     both pages render, the grid is non-empty, and the status rows contain `SAVED`; assert zero
