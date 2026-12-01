@@ -41,7 +41,7 @@
 - [x] M1-14 Kiro: `offline-cache` 구현(`bundle.<언어>.txt` + `src/sw.js`) + `page-viewer` task 10(저장본 표시) — 합격: e2e 에서 첫 접속 뒤 통신을 끊고 `8,8,8` → 888 이 보이고 상태 줄에 `NO SIGNAL`, `wc -c dist/bundle.en.txt` ≤ 102400
 - [x] M1-15 Kiro: hook 2개를 `.kiro/hooks/` 에 Kiro 가 만들게 한다(형식은 Kiro 가 안다 — 지시: "create two agent hooks in .kiro/hooks: ① when a file under pages/ is saved, run npm run build and report budget violations ② when src/viewer.js is saved, run npm test"). 합격: `ls .kiro/hooks | wc -l` ≥ 2, 일꾼이 `pages/en/888.txt` 를 한 글자 고쳐 hook 이 실제로 도는지(또는 CLI 에서 안 돌면 "IDE 에서만 돈다 — 확인 못 함")를 `docs/kiro-usage.md` 에 적는다
 - [x] M1-16 손 페이지 199(출처 틀, en·ko) + README "How to use"·"Accessibility" 절 — 합격: `BUILD OK`, README 에 번호표가 DESIGN §5.1 과 같다
-- [ ] M1-98 처음 하는 사람 통 점검 — e2e `tests/e2e/first-timer.spec.mjs`(Kiro 에게 시킨다): 새 프로필·mobile 화면에서 **숫자판 터치만으로** 100 → 101 → 888 → 901 켜기 → 902 켜기 → 903 한국어 → 100 을 설명 없이 지난다 + 키보드만으로 같은 길. 합격: `npm run e2e` 통과, 플레이어 눈 다섯 칸(처음·손·보이나·장르 상식·갇힘 없음)을 캡처를 열어 보고 STATUS 에 적음
+- [x] M1-98 처음 하는 사람 통 점검 — e2e `tests/e2e/first-timer.spec.mjs`(Kiro 에게 시킨다): 새 프로필·mobile 화면에서 **숫자판 터치만으로** 100 → 101 → 888 → 901 켜기 → 902 켜기 → 903 한국어 → 100 을 설명 없이 지난다 + 키보드만으로 같은 길. 합격: `npm run e2e` 통과, 플레이어 눈 다섯 칸(처음·손·보이나·장르 상식·갇힘 없음)을 캡처를 열어 보고 STATUS 에 적음
 - [!] 감독: M1 검수 — 캡처·통 점검 결과를 보고 계속 / 고쳐 — 기다리는 마일스톤: M2
 - [!] 감독: 공개 GitHub 저장소를 만들고(그대로 공개 vs 사본 — DESIGN §11) Pages 를 켠 뒤 DESIGN §9.4 에 주소 두 개를 적는다. 그 뒤 M2-12·M2-15·M3-02·M3-09 의 `[!]` 를 `[ ]` 로 바꾼다 — 기다리는 조각: M2-12, M2-15, M3-02, M3-09
 
