@@ -46,7 +46,7 @@
 - [!] 감독: 공개 GitHub 저장소를 만들고(그대로 공개 vs 사본 — DESIGN §11) Pages 를 켠 뒤 DESIGN §9.4 에 주소 두 개를 적는다. 그 뒤 M2-12·M2-15·M3-02·M3-09 의 `[!]` 를 `[ ]` 로 바꾼다 — 기다리는 조각: M2-12, M2-15, M3-02, M3-09
 
 ## M2 — 실데이터·사례·보류·실측 (합격: 110·150·190·199·200대·300·800 이 출처·받은 시각과 함께 보이고, 측정값이 실제 숫자다)
-- [ ] M2-01 Kiro: spec `data-snapshot` 초안(DESIGN §4.5·§4.6·§5.3 판정 결과 인용) — 합격: 파일 3개, `THE SYSTEM SHALL` ≥ 10, "no API key"·"hold"·"missing-person" 요구가 있음
+- [x] M2-01 Kiro: spec `data-snapshot` 초안(DESIGN §4.5·§4.6·§5.3 판정 결과 인용) — 합격: 파일 3개, `THE SYSTEM SHALL` ≥ 10, "no API key"·"hold"·"missing-person" 요구가 있음
 - [ ] M2-02 Kiro: `scripts/fetch-kr-shelter.mjs` + `data/SOURCES.json`(주소·받은 시각·sha256·라이선스) — 합격: `npm run fetch` 뒤 `node -e "const s=require('./data/SOURCES.json');console.log(Object.keys(s).length)"` ≥ 1, `shasum -a 256 data/raw/kr-shelter/*` 가 SOURCES 값과 같음. (M0-06 에서 `kr-shelter` 가 `못 씀` 이면 확정된 대체 출처로)
 - [ ] M2-03 Kiro: 재난문자 적재(`kr-alert` 또는 M0-06 확정 출처) — 사례 날짜분 + 최신분을 `data/raw/` 에. 실종자 문자 걸러 냄. 합격: 단위 테스트 "missing-person alerts are excluded" 통과, SOURCES 에 항목 추가
 - [ ] M2-04 Kiro: 사례 페이지 한국어 200~239 생성(빌드가 `data/raw/` 에서 만듦, 상태 `archive`, 원문 그대로·시간순) — 합격: `BUILD OK`, `ls dist/p/ko | grep -c "^2"` ≥ 11, 페이지마다 1,024바이트 이하
