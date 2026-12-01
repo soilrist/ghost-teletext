@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Build on page save",
+      "description": "Runs npm run build when a file under pages/ is saved, so byte-budget and width violations are reported immediately.",
+      "trigger": "FileSave",
+      "matcher": "(^|/)pages/",
+      "action": {
+        "type": "command",
+        "command": "npm run build"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

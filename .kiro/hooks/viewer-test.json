@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Unit tests on viewer save",
+      "description": "Runs the unit test suite when src/viewer.js is saved.",
+      "trigger": "FileSave",
+      "matcher": "src/viewer\\.js$",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

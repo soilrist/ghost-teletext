@@ -29,3 +29,9 @@
 | 2026-12-01 09:05 | M1-14 | offline-cache task 5~6 | 번들 로드·updateStatusRow·SAVED·셸 크기 확보 | 9분(시간 제한으로 중단) + 약 1분 39초 | 2 | 통과(2번째 호출에서 마무리) | 5 | 0 | 6bf70e9 |
 | 2026-12-01 09:20 | M1-14 | offline-cache task 7 | 언어 전환 번들 로드·bundleStore·e2e | 약 3분 6초 | 1 | 통과 | 4 | 0 | 이 바퀴 feat 커밋 |
 | 2026-12-01 09:35 | M1-14 | offline-cache task 8 | 오프라인 e2e·110/150 자리표시 | 약 6분 30초 | 1 | 통과 | 7 | 0 | 6a099d0 |
+| 2026-12-01 09:43 | M1-15 | hook 2개 | .kiro/hooks 에 FileSave hook 2개(pages/ → npm run build, src/viewer.js → npm test) | 약 28초 | 1 | 통과 | 2 | 0 | 이 바퀴 feat 커밋 |
+| 2026-12-01 09:45 | M1-15 | hook 작동 시험 | pages/en/888.txt 한 글자 수정 후 hook 실행 여부 확인(수정은 되돌림) | 약 13초 | 1 | hook 안 돎(CLI 비대화형에서 HOOK 출력 못 받음 — IDE 에서만 도는지는 확인 못 함) | 0 | 0 | - |
+
+## Hook 작동 확인 (M1-15, 2026-12-01)
+- `.kiro/hooks/pages-build.json`(pages/ 저장 → `npm run build`), `.kiro/hooks/viewer-test.json`(src/viewer.js 저장 → `npm test`) — Kiro 가 만들었다. `ls .kiro/hooks | wc -l` = 2.
+- 시험: Kiro CLI 로 `pages/en/888.txt` 를 한 글자 고치게 했더니 **hook 출력이 세션에 오지 않았다**(hook 안 돎). Kiro 말로는 FileSave hook 은 IDE 에서 저장할 때 도는 것으로 보이며, CLI 비대화형에서는 확인 못 했다. **IDE 에서만 돈다 — 확인 못 함.** 수정은 `git checkout` 으로 되돌렸다.
