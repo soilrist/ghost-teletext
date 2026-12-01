@@ -15,7 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 
 // Pure functions from viewer.js (CommonJS export via src/package.json).
-const { parseBundle, pageFromBundle } = await import('../../src/viewer.js');
+const { parseBundle, pageFromBundle, updateStatusRow, statusText } = await import('../../src/viewer.js');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -159,6 +159,28 @@ test('checkBundleBudget: 102401 bytes fails (exit 1)', () => {
   const res = runBudgetCheck(102_401);
   assert.equal(res.status, 1, 'expected exit 1 at 102401 bytes');
   assert.match((res.stdout ?? '') + (res.stderr ?? ''), /too large/);
+});
+
+// ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// updateStatusRow — unit tests (offline-cache task 6)
+// ---------------------------------------------------------------------------
+
+test('updateStatusRow: true appends SAVED', () => {
+  const result = updateStatusRow('P100 SOURCE - 12:00', true);
+  assert.ok(result.endsWith('SAVED'), `expected to end with SAVED, got: ${result}`);
+});
+
+test('updateStatusRow: false removes existing SAVED', () => {
+  const result = updateStatusRow('P100 SOURCE - 12:00 SAVED', false);
+  assert.ok(!result.includes('SAVED'), `expected SAVED to be removed, got: ${result}`);
+});
+
+test('updateStatusRow: calling with true twice does not duplicate SAVED', () => {
+  const once = updateStatusRow('P100 SOURCE - 12:00', true);
+  const twice = updateStatusRow(once, true);
+  const count = (twice.match(/SAVED/g) || []).length;
+  assert.equal(count, 1, `expected exactly one SAVED, got: ${twice}`);
 });
 
 // ---------------------------------------------------------------------------

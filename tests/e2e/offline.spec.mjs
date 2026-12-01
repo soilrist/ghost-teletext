@@ -28,6 +28,32 @@ test.describe('offline-cache', () => {
     expect(requests[0]).toMatch(/http:\/\/localhost:4173\/?$/);
   });
 
+  test('status row contains SAVED after bundle is cached and page 101 loaded', async ({ page }) => {
+    // Load the app once so the service worker installs and caches the bundle.
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    // Wait for the bundle to be loaded from the cache (set by loadBundle in viewer.js).
+    await page.waitForFunction(() => window.__GT_BUNDLE__ === true, { timeout: 10000 });
+
+    // Navigate to page 101 (exists in the bundle) by typing digits.
+    await page.keyboard.press('1');
+    await page.keyboard.press('0');
+    await page.keyboard.press('1');
+
+    // Wait for the grid to render page 101.
+    await page.waitForFunction(
+      () => {
+        const header = document.querySelector('#grid .row:first-child');
+        return header && header.textContent.includes('101');
+      },
+      { timeout: 5000 }
+    );
+
+    // Row 22 (0-indexed) is the status row — the 23rd child (1-indexed).
+    const statusRow = page.locator('#grid .row:nth-child(23)');
+    await expect(statusRow).toContainText('SAVED');
+  });
+
   test('no cross-origin requests before user interaction', async ({ page }) => {
     const origin = 'http://localhost:4173';
     const foreign = [];

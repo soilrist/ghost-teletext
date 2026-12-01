@@ -143,11 +143,25 @@ async function validatePages(pages) {
 }
 
 // Strip `//` line comments from viewer.js before inlining (viewer.js contains
-// no `//` inside string literals), to keep the gzip shell within budget.
+// no `//` inside string literals), then remove per-line indentation, to keep
+// the gzip shell within budget. Both steps are pure text transforms, so the
+// build stays deterministic.
 function stripJsComments(js) {
   return js
     .replace(/\/\/[^\n]*/g, '')
-    .replace(/\n\s*\n/g, '\n');
+    .replace(/\n\s*\n/g, '\n')
+    .replace(/^[ \t]+/gm, '');
+}
+
+// Minify the CSS before inlining: drop /* */ comments, collapse whitespace
+// and remove spaces around punctuation. A pure text transform (deterministic).
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
 }
 
 // Sort page files by page number then subpage number (deterministic order).
@@ -190,7 +204,7 @@ async function buildBundle(lang, validPages) {
 
 async function buildShell() {
   let html = await readFile(path.join(SRC, 'index.html'), 'utf8');
-  const css = await readFile(path.join(SRC, 'viewer.css'), 'utf8');
+  const css = minifyCss(await readFile(path.join(SRC, 'viewer.css'), 'utf8'));
   const js = stripJsComments(await readFile(path.join(SRC, 'viewer.js'), 'utf8'));
   const page100 = await readFile(path.join(PAGES, 'en', '100.txt'), 'utf8');
 

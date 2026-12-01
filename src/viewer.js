@@ -204,6 +204,18 @@
     return html;
   }
 
+  // --- Status row text (offline-cache task 6) ----------------
+  function statusText(page) {
+    if (page.status === 'hold') return 'ON HOLD';
+    return page._fallbackNotice || (page.source + ' ' + page.retrieved + ' ' + page.status);
+  }
+
+  // updateStatusRow: pure (offline-cache task 6).
+  function updateStatusRow(text, fromCache) {
+    var base = String(text).replace(/(\s*SAVED)+\s*$/, '').trimEnd();
+    return fromCache && base ? base + ' SAVED' : base;
+  }
+
   // {VAL} token: used in setting pages (901-904) to show the live value.
   // The token is replaced just before writing cells; it never reaches rowWidth
   // checks (the build strips it before budget checks, per design.md).
@@ -234,15 +246,7 @@
       rows.push(renderCells(layoutRow(applyVal(page.rows[i] || ''))));
     }
     // Row 22: status. "ON HOLD" for hold; fallback notice if set; otherwise "<source> <retrieved> <status>".
-    rows.push(
-      renderCells(
-        layoutRow(
-          page.status === 'hold'
-            ? 'ON HOLD'
-            : (page._fallbackNotice || (page.source + ' ' + page.retrieved + ' ' + page.status))
-        )
-      )
-    );
+    rows.push(renderCells(layoutRow(statusText(page))));
     // Row 23: colour keys from page.keys, joined as "NNN Label|NNN Label|...".
     rows.push(
       renderCells(
@@ -339,7 +343,7 @@
   // Node tests import the pure functions and layoutRow/renderPage. No-op in the
   // inlined browser classic script, where `module` is undefined.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle };
+    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow };
   }
 
   // --- Browser app: routing and three-digit entry (Requirement 4) -----------
@@ -380,6 +384,7 @@
     // and keeps the previous page number in the header and in history
     // (appState.page is not changed here).
     function renderNotFound(n) {
+      showingNotFound = true;
       const body = ['No page at this number.', 'Type 100 for the index.'];
       const rows = [];
       rows.push(renderCells(layoutRow(headerText(appState.page, appState.buf))));
@@ -450,6 +455,43 @@
       throw new Error('HTTP ' + res.status);
     }
 
+    // --- Bundle cache (offline-cache task 5) --------------------------------
+    var bundleMap = null;
+    var bundleFromCache = false;
+    var bundleLang = null;
+    var showingNotFound = false;
+
+    // loadBundle: check Cache API first; fall back to network; parse + store.
+    // Reuses existing map when already loaded for this language.
+    async function loadBundle(lang) {
+      if (bundleMap && bundleLang === lang) return;
+      var url = '/bundle.' + lang + '.txt';
+      var response = null;
+      var fromCache = false;
+      try {
+        if ('caches' in window) {
+          var c = await caches.open('gt-v1');
+          var hit = await c.match(url);
+          if (hit) { response = hit; fromCache = true; }
+        }
+      } catch (_) {}
+      if (!response) response = await fetch(url);
+      bundleMap = parseBundle(await response.text(), lang);
+      bundleFromCache = fromCache;
+      bundleLang = lang;
+      window.__GT_BUNDLE__ = true;
+      if (currentPage && !showingNotFound) {
+        writeStatusRow(updateStatusRow(statusText(currentPage), bundleFromCache));
+      }
+    }
+
+    // Task 6: write text to row 22 (the status row) of the grid.
+    function writeStatusRow(text) {
+      if (!text) return;
+      var row = grid.children[22];
+      if (row) row.innerHTML = renderCells(layoutRow(text));
+    }
+
     // Task 8: format the current time as HH:MM or HH:MM:SS.
     function formatClock(showSeconds) {
       var now = new Date();
@@ -507,21 +549,25 @@
             // We continue below to fetch page 903 in the new language.
           }
         }
-        // Task 7: fetch the page using the current language with fallback.
+        // Task 5: serve from the in-memory bundle when present (0 requests).
         var sub = 1;
-        const fetched = await fetchPageWithFallback(n, sub, settings.language);
+        var bText = pageFromBundle(bundleMap, settings.language, n, sub);
+        var fromCache = bText !== null && bundleFromCache;
+        var fetched;
+        if (bText !== null) {
+          fetched = { text: bText, lang: settings.language, fallback: false };
+        } else {
+          fetched = await fetchPageWithFallback(n, sub, settings.language);
+        }
         var text = fetched.text;
-        // Task 7: when falling back, override the status row with EN ONLY / KO ONLY.
         var page = parsePage(text);
         if (fetched.fallback) {
-          var notice = fetched.preferred === 'ko' ? 'EN ONLY' : 'KO ONLY';
-          // Create a patched page object with the fallback notice in the status row.
-          // We achieve this by overriding status to 'static' and source to notice,
-          // but it's cleaner to patch the rendered status directly in renderPage.
-          // We pass a special _fallbackNotice property that renderPage will check.
-          page = Object.assign({}, page, { _fallbackNotice: notice });
+          page = Object.assign({}, page, { _fallbackNotice: fetched.preferred === 'ko' ? 'EN ONLY' : 'KO ONLY' });
         }
         renderPage(page, grid, settings);
+        // Task 6: refresh row 22 with the cache indicator.
+        showingNotFound = false;
+        writeStatusRow(updateStatusRow(statusText(page), fromCache));
         if (!isConfirm && srEl) {
           if (isSettingPage(n)) {
             const v = settingLabel(settings, n);
@@ -704,6 +750,11 @@
         }
         renderHeader();
       }
+
+      // Task 5: load the bundle for the current language after the first
+      // screen is rendered. Async and non-blocking; page 100 is already on
+      // screen. Later navigations read pages from the in-memory bundle.
+      loadBundle(settings.language);
     }
 
     if (grid) init();
@@ -711,6 +762,6 @@
 
   // Expose the viewer API on the page for E2E tests and later tasks.
   if (typeof window !== 'undefined') {
-    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle };
+    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow };
   }
 })();

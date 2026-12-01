@@ -51,7 +51,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     document itself).
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 7.3_
 
-- [ ] 5. Load bundle from cache in the viewer after first render
+- [x] 5. Load bundle from cache in the viewer after first render
   - In `src/viewer.js` DOM layer, after rendering page 100 from `window.__P100__`, call
     `loadBundle(settings.language)` asynchronously.
   - `loadBundle(lang)`: check `caches` API first; if a cached response exists set
@@ -63,7 +63,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - Pass `fromCache` to `updateStatusRow` after each page render.
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 6.1, 6.2, 6.4_
 
-- [ ] 6. Cache-status indicator in the status row
+- [x] 6. Cache-status indicator in the status row
   - Export `updateStatusRow(statusText, fromCache)` from `src/viewer.js` as a pure function:
     takes the existing status row text string and a boolean; appends ` SAVED` when `fromCache`
     is true; removes any existing ` SAVED` suffix when false; returns the updated string.
