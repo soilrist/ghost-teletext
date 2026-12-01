@@ -15,7 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 
 // Pure functions from viewer.js (CommonJS export via src/package.json).
-const { parseBundle, pageFromBundle, updateStatusRow, statusText } = await import('../../src/viewer.js');
+const { parseBundle, pageFromBundle, updateStatusRow, statusText, createBundleStore, getBundleEntry, hasBundle, setBundle } = await import('../../src/viewer.js');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -257,4 +257,128 @@ test('P12 bundle budget: boundary conditions are enforced', () => {
   // Well under: should pass.
   const under = runBudgetCheck(1024);
   assert.equal(under.status, 0, 'expected pass at 1024 bytes');
+});
+
+// ---------------------------------------------------------------------------
+// Per-language bundle store (offline-cache task 7)
+// The store keeps one parsed bundle per language for the whole session so a
+// language switch reuses a bundle loaded earlier (no refetch), and the
+// from-cache flag is tracked per language.
+// ---------------------------------------------------------------------------
+
+test('bundle store: starts empty for both languages', () => {
+  const store = createBundleStore();
+  assert.equal(hasBundle(store, 'en'), false);
+  assert.equal(hasBundle(store, 'ko'), false);
+  assert.equal(getBundleEntry(store, 'en'), null);
+  assert.equal(getBundleEntry(store, 'ko'), null);
+});
+
+test('bundle store: setting one language does not mark the other loaded', () => {
+  const store = createBundleStore();
+  const map = parseBundle(makePageText(100).trimEnd(), 'en');
+  setBundle(store, 'en', map, true);
+  assert.equal(hasBundle(store, 'en'), true);
+  assert.equal(hasBundle(store, 'ko'), false, 'ko must stay unloaded');
+});
+
+test('bundle store: both languages can be held simultaneously (switch reuse)', () => {
+  const store = createBundleStore();
+  const enMap = parseBundle(makePageText(100).trimEnd(), 'en');
+  const koMap = parseBundle(makePageText(100).trimEnd(), 'ko');
+  setBundle(store, 'en', enMap, false);
+  setBundle(store, 'ko', koMap, true);
+  assert.ok(hasBundle(store, 'en'));
+  assert.ok(hasBundle(store, 'ko'));
+  // The en entry is untouched by the ko load.
+  assert.equal(getBundleEntry(store, 'en').map, enMap);
+  assert.equal(getBundleEntry(store, 'ko').map, koMap);
+});
+
+test('bundle store: from-cache flag is per language', () => {
+  const store = createBundleStore();
+  setBundle(store, 'en', new Map(), false);
+  setBundle(store, 'ko', new Map(), true);
+  assert.equal(getBundleEntry(store, 'en').fromCache, false);
+  assert.equal(getBundleEntry(store, 'ko').fromCache, true);
+  // Switching back to en still reports its own flag.
+  setBundle(store, 'en', new Map(), true);
+  assert.equal(getBundleEntry(store, 'ko').fromCache, true, 'ko flag unchanged');
+});
+
+test('bundle store: a non-Map value is not a loaded bundle', () => {
+  const store = createBundleStore();
+  setBundle(store, 'en', null, true);
+  assert.equal(hasBundle(store, 'en'), false, 'null map must not count as loaded');
+});
+
+test('bundle store: invalid language is rejected', () => {
+  const store = createBundleStore();
+  setBundle(store, 'ja', new Map(), true);
+  assert.equal(hasBundle(store, 'ja'), false);
+  assert.equal(getBundleEntry(store, 'ja'), null);
+  assert.equal(getBundleEntry(store, null), null);
+  assert.equal(getBundleEntry(null, 'en'), null);
+});
+
+test('language switch flow: ko bundle lookup returns Korean meta, en stays English', () => {
+  // Simulate the route() lookup after a 903 confirm-toggle to Korean.
+  const store = createBundleStore();
+  const enText = makePageText(101).replace('Title for page 101', 'How to use').trimEnd();
+  const koText = makePageText(101).replace('Title for page 101', '사용법').trimEnd();
+  setBundle(store, 'en', parseBundle(enText, 'en'), false);
+  setBundle(store, 'ko', parseBundle(koText, 'ko'), true);
+
+  // Korean lookup uses the ko entry and comes back marked cached.
+  const koEntry = getBundleEntry(store, 'ko');
+  const koText2 = pageFromBundle(koEntry.map, 'ko', 101, 1);
+  assert.ok(koText2 !== null);
+  assert.ok(koText2.includes('사용법'), 'Korean page text expected');
+  assert.equal(koEntry.fromCache, true);
+
+  // The en entry still serves the English page (reuse after switching back).
+  const enEntry = getBundleEntry(store, 'en');
+  const enText2 = pageFromBundle(enEntry.map, 'en', 101, 1);
+  assert.ok(enText2 !== null);
+  assert.ok(enText2.includes('How to use'), 'English page text expected');
+  assert.equal(enEntry.fromCache, false);
+});
+
+// P13: for any language sequence, hasBundle is true exactly for languages
+// that were set at least once (task 7: reuse, never refetch).
+test('P13 bundle store: hasBundle tracks exactly the languages that were set', () => {
+  const langArb = fc.constantFrom('en', 'ko');
+  const seqArb = fc.array(langArb, { minLength: 0, maxLength: 20 });
+  fc.assert(
+    fc.property(seqArb, (seq) => {
+      const store = createBundleStore();
+      const set = new Set();
+      for (const lang of seq) {
+        setBundle(store, lang, new Map(), false);
+        set.add(lang);
+      }
+      assert.equal(hasBundle(store, 'en'), set.has('en'));
+      assert.equal(hasBundle(store, 'ko'), set.has('ko'));
+    }),
+    { numRuns: 300 }
+  );
+});
+
+// P14: after storing both languages, lookups never cross languages (an en/101
+// key is absent from the ko map and vice versa).
+test('P14 bundle store: language lookups stay isolated', () => {
+  fc.assert(
+    fc.property(fc.integer({ min: 100, max: 999 }), (n) => {
+      const store = createBundleStore();
+      setBundle(store, 'en', parseBundle(makePageText(n).trimEnd(), 'en'), false);
+      setBundle(store, 'ko', parseBundle(makePageText(n).trimEnd(), 'ko'), true);
+      const en = getBundleEntry(store, 'en').map;
+      const ko = getBundleEntry(store, 'ko').map;
+      assert.ok(en.has('en/' + n));
+      assert.ok(ko.has('ko/' + n));
+      assert.equal(en.has('ko/' + n), false);
+      assert.equal(ko.has('en/' + n), false);
+    }),
+    { numRuns: 300 }
+  );
 });

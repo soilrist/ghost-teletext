@@ -76,7 +76,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
   - E2E: navigate to page 110 after bundle is cached; assert the status row contains `SAVED`.
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
-- [ ] 7. Language-switch bundle loading
+- [x] 7. Language-switch bundle loading
   - When the language is toggled (page 903 confirm), call `loadBundle(newLang)` before calling
     `route(currentPage)` so the new language bundle is in memory when the page reloads.
   - If the alternate language bundle is already in `bundleCache` (same language loaded earlier

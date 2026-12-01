@@ -69,4 +69,70 @@ test.describe('offline-cache', () => {
 
     expect(foreign).toEqual([]);
   });
+
+  // Task 7: language-switch bundle loading.
+  // Load the app in English → SW installs and pre-caches both bundles.
+  // Switch to Korean → loadBundle('ko') awaited before route().
+  // Navigate to a bilingual page → Korean text shown; status row contains SAVED.
+  test('Task 7: language switch to Korean shows Korean text with SAVED indicator', async ({ page }) => {
+    // Clear any saved language setting so we start in English.
+    await page.goto('/');
+    await page.evaluate(() => {
+      localStorage.removeItem('gt-language');
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+
+    // Wait for the English bundle to be loaded by viewer.js.
+    await page.waitForFunction(() => window.__GT_BUNDLE__ === true, { timeout: 15000 });
+
+    // Ensure the service worker is active and its install has pre-cached the
+    // Korean bundle in the gt-v1 cache, so loadBundle('ko') reads it from
+    // the cache (fromCache = true → SAVED in the status row).
+    await page.evaluate(async () => {
+      if ('serviceWorker' in navigator) {
+        await navigator.serviceWorker.ready;
+      }
+    });
+    await page.waitForFunction(async () => {
+      if (!('caches' in window)) return false;
+      const c = await caches.open('gt-v1');
+      return !!(await c.match('/bundle.ko.txt'));
+    }, null, { timeout: 15000 });
+
+    // Visit page 903 (language setting) — first visit shows the page.
+    await page.keyboard.press('9');
+    await page.keyboard.press('0');
+    await page.keyboard.press('3');
+    await page.waitForURL(/#903/, { timeout: 5000 });
+
+    // Confirm-toggle: second visit to 903 switches language to Korean and
+    // calls loadBundle('ko') before re-routing.
+    await page.keyboard.press('9');
+    await page.keyboard.press('0');
+    await page.keyboard.press('3');
+
+    // Wait for the lang-ko class to appear on <html>.
+    await expect(page.locator('html')).toHaveClass(/lang-ko/, { timeout: 5000 });
+
+    // Wait for the Korean bundle to be held in memory (window.__GT_BUNDLE_LANGS__.ko).
+    await page.waitForFunction(
+      () => window.__GT_BUNDLE_LANGS__ && window.__GT_BUNDLE_LANGS__['ko'] === true,
+      { timeout: 10000 }
+    );
+
+    // Navigate to page 101 which exists in both English and Korean.
+    await page.keyboard.press('1');
+    await page.keyboard.press('0');
+    await page.keyboard.press('1');
+    await page.waitForURL(/#101/, { timeout: 5000 });
+
+    // The grid should contain Korean text (page ko/101.txt uses Korean).
+    const gridText = await page.locator('#grid').innerText();
+    expect(gridText).toMatch(/[\uAC00-\uD7A3]/);
+
+    // The status row (row index 22, 23rd child) should contain SAVED because
+    // the bundle was cached by the SW during install.
+    const statusRow = page.locator('#grid .row:nth-child(23)');
+    await expect(statusRow).toContainText('SAVED');
+  });
 });

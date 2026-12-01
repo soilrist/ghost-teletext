@@ -340,10 +340,32 @@
     return bundleMap.get(key) ?? null;
   }
 
+  // --- Per-language bundle store (offline-cache task 7) ---------------------
+  // Pure: holds one parsed bundle per language together with its from-cache
+  // flag. Both languages are kept for the whole session, so a language switch
+  // (page 903 confirm) reuses a bundle loaded earlier instead of refetching
+  // it. Languages are limited to en/ko (product scope).
+  function createBundleStore() {
+    return { en: null, ko: null };
+  }
+  function getBundleEntry(store, lang) {
+    if (!store || (lang !== 'en' && lang !== 'ko')) return null;
+    return store[lang] || null;
+  }
+  function hasBundle(store, lang) {
+    const e = getBundleEntry(store, lang);
+    return !!e && e.map instanceof Map;
+  }
+  function setBundle(store, lang, map, fromCache) {
+    if (!store || (lang !== 'en' && lang !== 'ko')) return store;
+    store[lang] = { map: map, fromCache: !!fromCache };
+    return store;
+  }
+
   // Node tests import the pure functions and layoutRow/renderPage. No-op in the
   // inlined browser classic script, where `module` is undefined.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow };
+    module.exports = { cellWidth, rowWidth, parsePage, plainText, layoutRow, entryReducer, renderPage, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow, createBundleStore, getBundleEntry, hasBundle, setBundle };
   }
 
   // --- Browser app: routing and three-digit entry (Requirement 4) -----------
@@ -455,16 +477,18 @@
       throw new Error('HTTP ' + res.status);
     }
 
-    // --- Bundle cache (offline-cache task 5) --------------------------------
-    var bundleMap = null;
-    var bundleFromCache = false;
-    var bundleLang = null;
+    // --- Bundle cache (offline-cache tasks 5 and 7) --------------------------
+    // One parsed bundle per language, kept in a store for the whole session.
+    // A language switch (page 903 confirm) calls loadBundle(newLang) before
+    // routing, and a language loaded earlier is reused, never refetched.
+    var bundleStore = createBundleStore();
     var showingNotFound = false;
 
-    // loadBundle: check Cache API first; fall back to network; parse + store.
-    // Reuses existing map when already loaded for this language.
+    // loadBundle: reuse the in-memory map when this language was already
+    // loaded (task 7); otherwise check the Cache API first, fall back to the
+    // network, parse and store per language.
     async function loadBundle(lang) {
-      if (bundleMap && bundleLang === lang) return;
+      if (hasBundle(bundleStore, lang)) return;
       var url = '/bundle.' + lang + '.txt';
       var response = null;
       var fromCache = false;
@@ -476,12 +500,14 @@
         }
       } catch (_) {}
       if (!response) response = await fetch(url);
-      bundleMap = parseBundle(await response.text(), lang);
-      bundleFromCache = fromCache;
-      bundleLang = lang;
+      setBundle(bundleStore, lang, parseBundle(await response.text(), lang), fromCache);
       window.__GT_BUNDLE__ = true;
-      if (currentPage && !showingNotFound) {
-        writeStatusRow(updateStatusRow(statusText(currentPage), bundleFromCache));
+      window.__GT_BUNDLE_LANGS__ = window.__GT_BUNDLE_LANGS__ || {};
+      window.__GT_BUNDLE_LANGS__[lang] = true;
+      // Refresh the status row only when the page on screen is in the
+      // language that was just loaded (so the SAVED flag matches the page).
+      if (currentPage && !showingNotFound && settings.language === lang) {
+        writeStatusRow(updateStatusRow(statusText(currentPage), fromCache));
       }
     }
 
@@ -542,17 +568,21 @@
           writeSettings(settings);
           applySettings(settings, document.documentElement);
           announceSettingChange(settings, n);
-          // Task 7: on language toggle (page 903), reload current page in new language.
+          // Task 7: on language toggle (page 903), load the new language bundle
+          // before routing so the page is served from the in-memory bundle
+          // (and the SAVED indicator is correct on the first render).
           if (n === 903) {
+            await loadBundle(settings.language);
             var reloadTarget = currentPage ? currentPage.number : 100;
             // Setting page 903 itself should also reload in the new language.
             // We continue below to fetch page 903 in the new language.
           }
         }
-        // Task 5: serve from the in-memory bundle when present (0 requests).
+        // Task 5 / 7: serve from the in-memory bundle when present (0 requests).
         var sub = 1;
-        var bText = pageFromBundle(bundleMap, settings.language, n, sub);
-        var fromCache = bText !== null && bundleFromCache;
+        var langEntry = getBundleEntry(bundleStore, settings.language);
+        var bText = langEntry ? pageFromBundle(langEntry.map, settings.language, n, sub) : null;
+        var fromCache = bText !== null && (langEntry ? langEntry.fromCache : false);
         var fetched;
         if (bText !== null) {
           fetched = { text: bText, lang: settings.language, fallback: false };
@@ -762,6 +792,6 @@
 
   // Expose the viewer API on the page for E2E tests and later tasks.
   if (typeof window !== 'undefined') {
-    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow };
+    window.GhostTeletext = { parsePage, renderPage, layoutRow, plainText, entryReducer, readSettings, writeSettings, toggleSetting, settingKey, isSettingPage, settingLabel, parseMeta, parseBundle, pageFromBundle, statusText, updateStatusRow, createBundleStore, getBundleEntry, hasBundle, setBundle };
   }
 })();
