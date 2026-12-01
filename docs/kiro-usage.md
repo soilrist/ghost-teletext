@@ -35,6 +35,7 @@
 | 2026-12-01 10:13 | M2-01 | spec data-snapshot | requirements(EARS 10항목)·design·tasks 초안 작성 | 2분 37초 | 1 | 통과(파일 3개, SHALL 47줄) | 3 | 0 | 이 바퀴 feat 커밋 |
 | 2026-12-01 10:20 | M2-02 | data-snapshot task 1 + task 3 중 kr-shelter | fetch 조정 스크립트·SOURCES.json·demo-fixture·fetch-kr-shelter | 2분 13초 | 1 | 통과 | 5 | 0 | 이 바퀴 feat 커밋 |
 | 2026-12-01 10:26 | M2-03 | data-snapshot task 3 중 kr-alert | fetch-kr-alert.mjs + 실종 문자 걸름 함수 + 단위 테스트 | 1분 37초 | 1 | 통과 | 3 | 0 | 이 바퀴 feat 커밋 |
+| 2026-12-01 10:51 | M2-04 | data-snapshot task 6 중 case-replay | generateCaseReplayPages + 빌드 연결 + 201 fixture 이전 | 7분 17초 | 1 | 실패(UsageLimitReachedError, 월 한도 소진) | 0 (build.mjs 2줄은 되돌림) | 0 | 없음 |
 
 ## Hook 작동 확인 (M1-15, 2026-12-01)
 - `.kiro/hooks/pages-build.json`(pages/ 저장 → `npm run build`), `.kiro/hooks/viewer-test.json`(src/viewer.js 저장 → `npm test`) — Kiro 가 만들었다. `ls .kiro/hooks | wc -l` = 2.

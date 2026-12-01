@@ -1,0 +1,91 @@
+{
+ "_about": "UNOFFICIAL TRANSLATION by the project worker (not by the Ministry of the Interior and Safety). Korean original is the only official text. Keys are kr-alert serial numbers (일련번호). Case: Yeongdeok-gun wildfire, 2025-03-25, 14 messages.",
+ "_source_id": "kr-alert",
+ "_review": "UNREVIEWED",
+ "messages": [
+  {
+   "serial": "231724",
+   "created": "2025-03-25 09:45:13",
+   "ko": "2025-03-25 09:40 기준 초미세먼지 농도가 매우나쁨 단계이므로 외출 시 마스크 착용, 어린이·노약자는 야외 활동을 자제하세요.[영덕군]",
+   "en": "As of 09:40, fine dust (PM2.5) is at the \"very bad\" level. Wear a mask when going out; children and the elderly or frail should avoid outdoor activity. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "231961",
+   "created": "2025-03-25 18:04:16",
+   "ko": "오늘 18:00 강풍경보. 야외 활동 가급적 자제, 입간판 등은 단단히 고정하시고 안전에 유의. [행정안전부]",
+   "en": "Strong wind warning as of 18:00 today. Avoid outdoor activity where possible; secure signboards and similar objects firmly and stay safe. [Ministry of the Interior and Safety]"
+  },
+  {
+   "serial": "231969",
+   "created": "2025-03-25 18:21:50",
+   "ko": "영덕군 달산면, 지품면에 거주하시는 군민들께서는 영덕읍 국민체육센터로 주민대피하여 주시기 바랍니다. [영덕군]",
+   "en": "Residents of Dalsan-myeon and Jipum-myeon in Yeongdeok-gun: please evacuate to the Yeongdeok-eup National Sports Center. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "231971",
+   "created": "2025-03-25 18:26:07",
+   "ko": "현재 국도34호선 지품면 황장재 인근 산불이 발생하였으니, 통행금지 및 대피하여주시기 바랍니다.[영덕군]",
+   "en": "A wildfire has broken out near Hwangjangjae in Jipum-myeon on National Route 34. The road is closed to traffic; please evacuate. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "231985",
+   "created": "2025-03-25 18:51:52",
+   "ko": "현재 국도34호선(영덕~지품) 통제 중이니 통행금지하여주시기 바랍니다.[영덕군]",
+   "en": "National Route 34 (Yeongdeok to Jipum) is currently closed. Do not travel on it. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "231989",
+   "created": "2025-03-25 18:58:23",
+   "ko": "(대피명령 발령) 지품면 옥류리 주민께서는 산불로 도로가 통제되오니, 영덕읍 국민체육센터로 대피해 주시기바랍니다.[영덕군]",
+   "en": "(Evacuation order issued) Residents of Okryu-ri, Jipum-myeon: because of the wildfire the road is closed. Please evacuate to the Yeongdeok-eup National Sports Center. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "231998",
+   "created": "2025-03-25 19:09:28",
+   "ko": "현재 지방도 911호선, 지품면 황장리~석보면 화매리 구간 교통통제중이니, 통행금지하여주시기 바랍니다. [영덕군]",
+   "en": "Local Route 911, between Hwangjang-ri in Jipum-myeon and Hwamae-ri in Seokbo-myeon, is currently closed to traffic. Do not travel on it. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "232000",
+   "created": "2025-03-25 19:18:26",
+   "ko": "19:12 영해면 대리 주민께서는 산불발생으로, 영해면 예주행복드림센터로 대피해 주시기 바랍니다.[영덕군]",
+   "en": "19:12 Residents of Dae-ri, Yeonghae-myeon: because of the wildfire, please evacuate to the Yeonghae-myeon Yeju Happiness Dream Center. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "232011",
+   "created": "2025-03-25 19:45:35",
+   "ko": "(대피명령 발령) 19:40 창수면 주민께서는 산불 확산으로, 영해중·고등학교로 대피하시기 바랍니다.[영덕군]",
+   "en": "(Evacuation order issued) 19:40 Residents of Changsu-myeon: because the wildfire is spreading, please evacuate to Yeonghae Middle and High School. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "232026",
+   "created": "2025-03-25 21:01:00",
+   "ko": "(대피명령 발령) 21:00 강풍으로 인해 산불이 급격하게 확산되고 있으니, 군민께서는 산에서 멀리 떨어진 안전한 곳으로 대피하시기 바랍니다.[영덕군]",
+   "en": "(Evacuation order issued) 21:00 The wildfire is spreading rapidly because of strong wind. Residents: please evacuate to a safe place far from the mountains. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "232028",
+   "created": "2025-03-25 21:26:24",
+   "ko": "21:30 영덕군 산불 발생으로 인한 화재가 확산되고 있으니, 대피시 LPG소형저장탱크 사용주민께서는 탱크 가스밸브를 잠그고 대피해 주시기 바랍니다. [영덕군]",
+   "en": "21:30 The wildfire in Yeongdeok-gun is spreading. When evacuating, residents who use a small LPG storage tank: please close the tank gas valve before you leave. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "232032",
+   "created": "2025-03-25 21:49:37",
+   "ko": "(대피명령 발령)산불 확산. 모든 영덕군민은 안전한 곳으로 대피 하시기 바랍니다.[영덕군]",
+   "en": "(Evacuation order issued) The wildfire is spreading. All Yeongdeok-gun residents: please evacuate to a safe place. [Yeongdeok-gun]"
+  },
+  {
+   "serial": "232038",
+   "created": "2025-03-25 22:27:31",
+   "ko": "포항-동해간 열차운행중단 알림 ▲ 현재 경북지역 산불 발생으로 동해선 포항-동해간 열차 운행을 일시 중지하니 참고 하시기 바랍니다. [한국철도공사]",
+   "en": "Notice of suspended trains between Pohang and Donghae: because of wildfires in the Gyeongbuk region, Donghae Line train service between Pohang and Donghae is temporarily suspended. Please note. [Korail]"
+  },
+  {
+   "serial": "232047",
+   "created": "2025-03-25 23:19:40",
+   "ko": "23:15 산불이 영덕군 전지역에 급격하게 확산되고 있으니, 군민께서는 산에서 멀리 떨어진 안전한 곳으로 대피하시기 바랍니다. [영덕군]",
+   "en": "23:15 The wildfire is spreading rapidly across all of Yeongdeok-gun. Residents: please evacuate to a safe place far from the mountains. [Yeongdeok-gun]"
+  }
+ ]
+}
