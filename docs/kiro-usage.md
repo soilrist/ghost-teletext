@@ -33,6 +33,7 @@
 | 2026-12-01 09:45 | M1-15 | hook 작동 시험 | pages/en/888.txt 한 글자 수정 후 hook 실행 여부 확인(수정은 되돌림) | 약 13초 | 1 | hook 안 돎(CLI 비대화형에서 HOOK 출력 못 받음 — IDE 에서만 도는지는 확인 못 함) | 0 | 0 | - |
 | 2026-12-01 09:48 | M1-98 | e2e 통 점검 | `tests/e2e/first-timer.spec.mjs`(숫자판 터치만 + 키보드만, 100→101→888→901 켬→902 켬→903 한국어→100) | 17분 44초(9분 초과 — 큰 지시 하나) | 1 | 통과(`87 passed`) | 2 + 캡처 30장 | 0 | 이 바퀴 test 커밋 |
 | 2026-12-01 10:13 | M2-01 | spec data-snapshot | requirements(EARS 10항목)·design·tasks 초안 작성 | 2분 37초 | 1 | 통과(파일 3개, SHALL 47줄) | 3 | 0 | 이 바퀴 feat 커밋 |
+| 2026-12-01 10:20 | M2-02 | data-snapshot task 1 + task 3 중 kr-shelter | fetch 조정 스크립트·SOURCES.json·demo-fixture·fetch-kr-shelter | 2분 13초 | 1 | 통과 | 5 | 0 | 이 바퀴 feat 커밋 |
 
 ## Hook 작동 확인 (M1-15, 2026-12-01)
 - `.kiro/hooks/pages-build.json`(pages/ 저장 → `npm run build`), `.kiro/hooks/viewer-test.json`(src/viewer.js 저장 → `npm test`) — Kiro 가 만들었다. `ls .kiro/hooks | wc -l` = 2.

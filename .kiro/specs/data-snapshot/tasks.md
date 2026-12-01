@@ -3,7 +3,7 @@
 Do one task per request. Tick the checkbox when its checks pass. Every task ends with
 `npm run build && npm test` (plus `npm run e2e` when UI changed) passing.
 
-- [ ] 1. Scaffold fetch infrastructure and `data/SOURCES.json`
+- [x] 1. Scaffold fetch infrastructure and `data/SOURCES.json`
   - Create `scripts/fetch.mjs` as the coordinator: imports default exports from all
     `scripts/fetch-*.mjs` files found by glob, runs them in parallel with `Promise.allSettled`,
     prints one status line per source (`<source-id> OK … | FAIL …`), and writes the merged

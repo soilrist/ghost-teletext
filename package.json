@@ -9,7 +9,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test \"tests/unit/**/*.test.mjs\"",
     "e2e": "npx playwright test",
-    "serve": "python3 -m http.server 4173 -d dist"
+    "serve": "python3 -m http.server 4173 -d dist",
+    "fetch": "node scripts/fetch.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
