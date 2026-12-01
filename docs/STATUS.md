@@ -19,7 +19,7 @@
 - 계획: M2-02 / 고른 이유: ROADMAP 현재 첫 `[ ]` / 파일: scripts/fetch.mjs, scripts/fetch-kr-shelter.mjs, data/SOURCES.json, data/claims/demo-fixture.json / 근거: spec data-snapshot task 1 + task 3 절반
 - 한 것: Kiro 1번 호출(2분 13초). 조정 스크립트 + kr-shelter 받기(5204행, 포털 내부 경로). 일꾼 손질 0줄. 원본 CSV 는 .gitignore 라 커밋 안 함(SOURCES 에 해시). task 3 의 kr-alert 절반은 M2-03.
 - 커밋: 아래 feat 커밋 + 이 status 커밋
-- 검사: 1층 통과 — `npm run fetch` 출력 `kr-shelter OK 1364287 bytes sha256=d7998055eec245e091a9bc6f86cd37b7b75750678bb3c09dba52332d0929654d (5204 rows, civil-defense-shelter-20261201.csv)`, SOURCES 항목 수 1, `shasum -a 256` 값 동일 / 2층 해당 없음 / 3층 해당 없음
+- 검사: 1층 통과 — `npm run fetch` 출력 `kr-shelter OK 1364287 bytes sha256=d7998055eec245e091a9bc6f86cd37b7b75750678bb3c09dba52332d0929654d (5204 rows, civil-defense-shelter-20261201.csv)`, SOURCES 항목 수 1, `shasum -a 256` 값 동일 (jev: 「kr-shelter 받기 성공」 SUPPORTED; 첫 문구 「항목 수·sha 일치」는 NOT_SUPPORTED 라 문구를 바꿔 재확인) · `npm test` pass 106 fail 0 / 2층 해당 없음 / 3층 해당 없음
 - 점검한 규칙: 규칙 11·15, §9.2-1·3·7·8, 키 없음
 - 가정한 것(🟡): 없음
 - 다음: M2-03 (kr-alert 적재)
