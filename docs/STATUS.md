@@ -5,15 +5,24 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~7 완료(#98)
+- 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~8 완료(#99)
 - 브랜치: develop
-- 다음 조각: M1-14 task 8~9 (오프라인 e2e·measure) + page-viewer task 10. Kiro 한도 복구(#97 에서 확인)
+- 다음 조각: M1-14 task 9 (measure — scripts/measure.mjs 가 아직 없음, 확인 필요) + page-viewer task 10. Kiro 한도 복구(#97 에서 확인)
 - 막힌 것: 없음 (Kiro 복구)
 - 사람만 할 수 있는 것(`[!] 사람:`): Kiro 크레딧 신청(12/2 05:00 KST 까지) — 지금 한도 소진이라 급해짐
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(판정.md 공개 처리)
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0099 · 2026-12-01 · M1-14 (task 8 오프라인 e2e)
+- 계획: M1-14 / 고른 이유: INBOX 지시 순서대로 offline-cache 다음 task / 파일: tests/e2e/offline.spec.mjs / 근거: offline-cache task 8
+- 한 것: Kiro 1번 호출(약 6분 30초). 통신 끊고 110·150 이동, SAVED·교차 출처 요청 0 확인. 시험이 요구해 pages/{en,ko}/110·150.txt 자리표시 4개가 생김(🟡, M2-06·M2-09 가 교체). 기존 SAVED 시험의 경쟁 상태를 reload 로 고침. 일꾼 손질 0줄. captures 변경은 되돌림.
+- 커밋: 6a099d0 feat(offline) task 8
+- 검사: 1층 통과 — `BUILD OK pages=23 shell_gz=7814 max_page=403 bundle_en=3243 bundle_ko=3498`, `ℹ pass 102` / `ℹ fail 0` (jev SUPPORTED) / 2층 통과 — `82 passed (10.2s)` (jev SUPPORTED) / 3층 못 함(캡처를 열어 보지 않음)
+- 점검한 규칙: 규칙 4, 11, 14, 15, §9.2-1·3·7·8
+- 가정한 것(🟡): 110·150 자리표시 페이지 — ROADMAP 에 없던 파일이지만 task 8 이 요구
+- 다음: task 9 — measure.mjs 없음, measurement spec 몫인지 확인
 
 ## #0098 · 2026-12-01 · M1-14 (task 7 언어 전환 번들)
 - 계획: M1-14 / 고른 이유: INBOX 지시 순서대로 offline-cache 다음 task / 파일: src/viewer.js, tests/unit/offline.test.mjs, tests/e2e/offline.spec.mjs / 근거: offline-cache task 7
