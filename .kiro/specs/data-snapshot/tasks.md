@@ -30,7 +30,7 @@ Do one task per request. Tick the checkbox when its checks pass. Every task ends
     `data/SOURCES.json` contains entries for `usgs-quake` and `us-nws` with all five fields.
   - _Requirements: 1.1, 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 3. Write `scripts/fetch-kr-alert.mjs` and `scripts/fetch-kr-shelter.mjs`
+- [x] 3. Write `scripts/fetch-kr-alert.mjs` and `scripts/fetch-kr-shelter.mjs`
   - `fetch-kr-alert.mjs`: download the CSV from the public data portal (no key — use the
     `fileDownload.do` path documented in `docs/source-check.md`); apply the missing-person
     exclusion filter (rows where `메시지 내용` contains `실종` or `실종자`, or `재해구분 명`

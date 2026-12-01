@@ -1,9 +1,17 @@
 {
   "kr-shelter": {
     "url": "https://www.data.go.kr/download/standard.json?publicDataPk=15021098&totalCount=5204&svcTableNm=tn_pubr_public_clns_shunt_fclty_svc&perPage=10000&page=1&colNmList=CLNS_SHUNT_FCLTY_NM&colNmList=CLNS_SHUNT_FCLTY_SE&colNmList=RDNMADR&colNmList=LNMADR&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=CLNS_SHUNT_FCLTY_FCLTY_AR&colNmList=ACEPTNC_POSBL_CO&colNmList=OPEN_YN&colNmList=NORMAL_PRCUSE_TYPE&colNmList=PHONE_NUMBER&colNmList=INSTITUTION_NM&colNmList=REFERENCE_DATE",
-    "retrieved_at": "2026-12-01T01:22:09.264Z",
+    "retrieved_at": "2026-12-01T01:26:53.685Z",
     "sha256": "d7998055eec245e091a9bc6f86cd37b7b75750678bb3c09dba52332d0929654d",
     "licence": "KOGL / no restriction (data.go.kr)",
     "source_id": "kr-shelter"
+  },
+  "kr-alert": {
+    "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007723720&fileDetailSn=1&dataNm=%ED%96%89%EC%A0%95%EC%95%88%EC%A0%84%EB%B6%80_%EC%9E%AC%EB%82%9C%EB%AC%B8%EC%9E%90_20261014",
+    "retrieved_at": "2026-12-01T01:27:16.743Z",
+    "sha256": "f94be3e6ab20c22e02d14af850136f54dc1362a3541dba0a0ee502e46bcf57ec",
+    "licence": "CC BY 4.0 (data.go.kr / MOIS)",
+    "excluded_rows": 1113,
+    "source_id": "kr-alert"
   }
 }
