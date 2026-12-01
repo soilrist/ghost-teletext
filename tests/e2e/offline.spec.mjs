@@ -196,6 +196,78 @@ test.describe('offline-cache', () => {
     await context.setOffline(false);
   });
 
+  // Task 10: saved-copy failure state.
+  // Load page 101 online so it is stored in the in-memory page cache.
+  // Then go offline (and evict service worker + caches) and navigate 101 again.
+  // The viewer must show the saved copy with status 'NO SIGNAL - showing saved copy'.
+  test('Task 10: previously visited page shows saved copy with NO SIGNAL status when offline', async ({ page, context }) => {
+    // Keep the bundle out of memory so route() must fetch the page file
+    // itself (the in-memory bundle would otherwise serve page 101 with 0
+    // requests and the network-error path would never run).
+    await context.route('**/bundle.*.txt', (route) => route.abort());
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    // Navigate to page 101 while online — this populates the in-memory cache.
+    await page.keyboard.press('1');
+    await page.keyboard.press('0');
+    await page.keyboard.press('1');
+    await page.waitForFunction(
+      () => {
+        const header = document.querySelector('#grid .row:first-child');
+        return header && header.textContent.includes('101');
+      },
+      { timeout: 5000 }
+    );
+    // The page was fetched (not served from a bundle), so the in-memory
+    // page cache now holds en/101. Confirm the fetch-based status row.
+    const statusOnline = page.locator('#grid .row:nth-child(23)');
+    await expect(statusOnline).not.toContainText('NO SIGNAL');
+
+    // Also block the page file itself so the browser's HTTP cache cannot
+    // satisfy the second request while offline (an aborted fetch rejects
+    // with a TypeError, exactly like a network failure).
+    await context.route('**/p/**/101.txt', (route) => route.abort());
+
+    // Disable the network and evict the service worker + all caches so that
+    // the next fetch goes through the network path and throws a TypeError.
+    await context.setOffline(true);
+    await page.evaluate(async () => {
+      // Unregister all service workers.
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const reg of regs) await reg.unregister();
+      }
+      // Delete all caches so the bundle path cannot serve the page either.
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        for (const k of keys) await caches.delete(k);
+      }
+    });
+
+    // Navigate to 101 again via digit keys — route() will hit the network,
+    // get a TypeError (offline), find the cached text and show it.
+    await page.keyboard.press('1');
+    await page.keyboard.press('0');
+    await page.keyboard.press('1');
+
+    // Wait for the grid to still show page 101.
+    await page.waitForFunction(
+      () => {
+        const header = document.querySelector('#grid .row:first-child');
+        return header && header.textContent.includes('101');
+      },
+      { timeout: 5000 }
+    );
+
+    // Row 22 (0-indexed) is the status row — the 23rd child (1-indexed).
+    const statusRow = page.locator('#grid .row:nth-child(23)');
+    await expect(statusRow).toContainText('NO SIGNAL - showing saved copy');
+
+    // Restore network state.
+    await context.setOffline(false);
+  });
+
   // Task 7: language-switch bundle loading.
   // Load the app in English → SW installs and pre-caches both bundles.
   // Switch to Korean → loadBundle('ko') awaited before route().

@@ -15,7 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 
 // Pure functions from viewer.js (CommonJS export via src/package.json).
-const { parseBundle, pageFromBundle, updateStatusRow, statusText, createBundleStore, getBundleEntry, hasBundle, setBundle } = await import('../../src/viewer.js');
+const { parseBundle, pageFromBundle, updateStatusRow, statusText, createBundleStore, getBundleEntry, hasBundle, setBundle, parsePage } = await import('../../src/viewer.js');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -381,4 +381,40 @@ test('P14 bundle store: language lookups stay isolated', () => {
     }),
     { numRuns: 300 }
   );
+});
+
+// ---------------------------------------------------------------------------
+// Task 10: saved-copy failure state
+// updateStatusRow is the only pure helper touched; the in-memory Map and
+// route() logic are tested via the E2E spec. These unit tests cover the
+// status text emitted for the two offline branches.
+// ---------------------------------------------------------------------------
+
+test('Task 10: NO SIGNAL status text does not contain SAVED', () => {
+  // updateStatusRow with fromCache=false must not append SAVED.
+  const result = updateStatusRow('NO SIGNAL - showing saved copy', false);
+  assert.ok(!result.includes('SAVED'), `expected no SAVED, got: ${result}`);
+});
+
+test('Task 10: NO SIGNAL status text is preserved as-is by updateStatusRow(_, false)', () => {
+  const text = 'NO SIGNAL - showing saved copy';
+  const result = updateStatusRow(text, false);
+  assert.equal(result, text);
+});
+
+test('Task 10: parsePage still works on a valid cached page string', () => {
+  const text = makePageText(101);
+  const page = parsePage(text);
+  assert.equal(page.number, 101);
+  assert.equal(page.status, 'static');
+});
+
+test('Task 10: a page-cache key with sub=1 has no dot suffix', () => {
+  // Mirror the pageCacheKey logic used in route().
+  function pageCacheKey(lang, number, sub) {
+    return lang + '/' + number + (sub > 1 ? '.' + sub : '');
+  }
+  assert.equal(pageCacheKey('en', 101, 1), 'en/101');
+  assert.equal(pageCacheKey('ko', 110, 1), 'ko/110');
+  assert.equal(pageCacheKey('en', 110, 2), 'en/110.2');
 });

@@ -484,30 +484,46 @@
     var bundleStore = createBundleStore();
     var showingNotFound = false;
 
+    // --- Task 10: in-memory page cache (Requirements 7.1, 7.2) ---------------
+    // Raw page text keyed by "<lang>/<number>[.<sub>]", filled whenever a page
+    // is fetched successfully via fetchPageWithFallback. Used to serve a saved
+    // copy when the network request fails with a TypeError (network error, not
+    // HTTP 404).
+    var pageTextCache = new Map();
+    function pageCacheKey(lang, number, sub) {
+      return lang + '/' + number + (sub > 1 ? '.' + sub : '');
+    }
+
     // loadBundle: reuse the in-memory map when this language was already
     // loaded (task 7); otherwise check the Cache API first, fall back to the
     // network, parse and store per language.
     async function loadBundle(lang) {
       if (hasBundle(bundleStore, lang)) return;
-      var url = '/bundle.' + lang + '.txt';
-      var response = null;
-      var fromCache = false;
       try {
-        if ('caches' in window) {
-          var c = await caches.open('gt-v1');
-          var hit = await c.match(url);
-          if (hit) { response = hit; fromCache = true; }
+        var url = '/bundle.' + lang + '.txt';
+        var response = null;
+        var fromCache = false;
+        try {
+          if ('caches' in window) {
+            var c = await caches.open('gt-v1');
+            var hit = await c.match(url);
+            if (hit) { response = hit; fromCache = true; }
+          }
+        } catch (_) {}
+        if (!response) response = await fetch(url);
+        setBundle(bundleStore, lang, parseBundle(await response.text(), lang), fromCache);
+        window.__GT_BUNDLE__ = true;
+        window.__GT_BUNDLE_LANGS__ = window.__GT_BUNDLE_LANGS__ || {};
+        window.__GT_BUNDLE_LANGS__[lang] = true;
+        // Refresh the status row only when the page on screen is in the
+        // language that was just loaded (so the SAVED flag matches the page).
+        if (currentPage && !showingNotFound && settings.language === lang) {
+          writeStatusRow(updateStatusRow(statusText(currentPage), fromCache));
         }
-      } catch (_) {}
-      if (!response) response = await fetch(url);
-      setBundle(bundleStore, lang, parseBundle(await response.text(), lang), fromCache);
-      window.__GT_BUNDLE__ = true;
-      window.__GT_BUNDLE_LANGS__ = window.__GT_BUNDLE_LANGS__ || {};
-      window.__GT_BUNDLE_LANGS__[lang] = true;
-      // Refresh the status row only when the page on screen is in the
-      // language that was just loaded (so the SAVED flag matches the page).
-      if (currentPage && !showingNotFound && settings.language === lang) {
-        writeStatusRow(updateStatusRow(statusText(currentPage), fromCache));
+      } catch (_) {
+        // Task 10: when the bundle cannot be fetched (network error), leave
+        // the store empty; route() falls back to per-page fetches and the
+        // saved-copy / retry states.
       }
     }
 
@@ -590,6 +606,8 @@
           fetched = await fetchPageWithFallback(n, sub, settings.language);
         }
         var text = fetched.text;
+        // Task 10: store raw text in page cache for offline fallback.
+        pageTextCache.set(pageCacheKey(fetched.lang, n, sub), text);
         var page = parsePage(text);
         if (fetched.fallback) {
           page = Object.assign({}, page, { _fallbackNotice: fetched.preferred === 'ko' ? 'EN ONLY' : 'KO ONLY' });
@@ -616,7 +634,53 @@
         currentPage = page;
         updateHash(n);
       } catch (e) {
-        renderNotFound(n);
+        // Task 10: distinguish network errors (TypeError from fetch) from
+        // HTTP 404s (the Error thrown by fetchPageWithFallback with 'HTTP').
+        var isNetworkError = e instanceof TypeError;
+        if (isNetworkError) {
+          var sub2 = 1;
+          var cacheKey = pageCacheKey(settings.language, n, sub2);
+          // Also try the fallback language if preferred lang text isn't cached.
+          var cachedText = pageTextCache.get(cacheKey);
+          if (!cachedText) {
+            var other2 = settings.language === 'ko' ? 'en' : 'ko';
+            cachedText = pageTextCache.get(pageCacheKey(other2, n, sub2));
+          }
+          if (cachedText) {
+            // Show the saved copy with a NO SIGNAL notice in row 22.
+            try {
+              var cachedPage = parsePage(cachedText);
+              renderPage(cachedPage, grid, settings);
+              showingNotFound = false;
+              writeStatusRow('NO SIGNAL - showing saved copy');
+              appState = entryReducer(appState, { type: 'goto', n }).state;
+              renderHeader();
+              updateColourKeys(cachedPage.keys);
+              currentPage = cachedPage;
+              updateHash(n);
+              if (srEl) srEl.textContent = plainText(cachedPage);
+            } catch (_) {
+              renderNotFound(n);
+            }
+          } else {
+            // No saved copy: show a retry message, keep appState.page unchanged.
+            showingNotFound = true;
+            var rows = [];
+            rows.push(renderCells(layoutRow(headerText(appState.page, appState.buf))));
+            rows.push(renderCells(layoutRow('NO SIGNAL')));
+            var retryBody = 'Could not load page ' + n + '. Type the number again to retry.';
+            for (var ri = 0; ri < 20; ri++) {
+              rows.push(renderCells(layoutRow(ri === 0 ? retryBody : '')));
+            }
+            rows.push(renderCells(layoutRow('NO SIGNAL')));
+            rows.push(renderCells(layoutRow('100 Index|101 Help|110 Alert|190 Hold')));
+            grid.innerHTML = rows
+              .map(function (c) { return '<div class="row">' + c + '</div>'; })
+              .join('');
+          }
+        } else {
+          renderNotFound(n);
+        }
       }
     }
 
