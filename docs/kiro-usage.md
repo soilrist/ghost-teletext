@@ -27,3 +27,4 @@
 | 2026-11-30 19:31 | M1-14 | offline-cache task 4 | 부트스트랩 registerSW·__P100__·1요청 e2e | 약 2분 11초 | 1 | 통과 | 4 | 0 | 이 바퀴 feat 커밋 |
 | 2026-11-30 19:37 | M1-14 | offline-cache task 5~6 | 번들 로드·updateStatusRow·SAVED | 약 4분 10초 | 1 | 실패(UsageLimitReachedError, 변경 되돌림) | 0 | 0 | 없음 |
 | 2026-12-01 09:05 | M1-14 | offline-cache task 5~6 | 번들 로드·updateStatusRow·SAVED·셸 크기 확보 | 9분(시간 제한으로 중단) + 약 1분 39초 | 2 | 통과(2번째 호출에서 마무리) | 5 | 0 | 6bf70e9 |
+| 2026-12-01 09:20 | M1-14 | offline-cache task 7 | 언어 전환 번들 로드·bundleStore·e2e | 약 3분 6초 | 1 | 통과 | 4 | 0 | 이 바퀴 feat 커밋 |

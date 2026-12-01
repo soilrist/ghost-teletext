@@ -5,15 +5,23 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~6 완료(#97)
+- 마일스톤: M0 뼈대 — 10/10 조각. M1 진행 — M1-03·M1-08·M1-09·M1-16·M3-01 완료, M1-04 완료(#31), M1-05 완료(#32), M1-06 완료(#33), M1-07 완료(#34), M1-10 완료(#35), M1-11 완료(#37), M1-12 완료(#38), M1-13 완료(#39), M1-14 task 1~7 완료(#98)
 - 브랜치: develop
-- 다음 조각: M1-14 task 7~9 (언어 전환 번들·오프라인 e2e·measure) + page-viewer task 10. Kiro 한도 복구(#97 에서 확인)
+- 다음 조각: M1-14 task 8~9 (오프라인 e2e·measure) + page-viewer task 10. Kiro 한도 복구(#97 에서 확인)
 - 막힌 것: 없음 (Kiro 복구)
 - 사람만 할 수 있는 것(`[!] 사람:`): Kiro 크레딧 신청(12/2 05:00 KST 까지) — 지금 한도 소진이라 급해짐
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(판정.md 공개 처리)
 - 감독이 눈으로 봐야 할 것: 없음
 
 ---
+
+## #0098 · 2026-12-01 · M1-14 (task 7 언어 전환 번들)
+- 계획: M1-14 / 고른 이유: INBOX 지시 순서대로 offline-cache 다음 task / 파일: src/viewer.js, tests/unit/offline.test.mjs, tests/e2e/offline.spec.mjs / 근거: offline-cache task 7
+- 한 것: Kiro 1번 호출(약 3분). bundleStore(언어별 번들 보관)로 전환 시 재요청 생략, 903 전환 경로에서 loadBundle 후 렌더. 일꾼 손질 0줄. e2e 가 바꾼 captures 는 되돌림.
+- 커밋: b653a59 feat(offline) task 7
+- 검사: 1층 통과 — `BUILD OK pages=19 shell_gz=7814 max_page=403 bundle_en=2823 bundle_ko=2978`, `ℹ pass 102` / `ℹ fail 0` (jev SUPPORTED) / 2층 통과 — `80 passed (9.6s)` (jev SUPPORTED) / 3층 못 함(캡처를 열어 보지 않음)
+- 점검한 규칙: 규칙 4, 11, 15, §9.2-1·3·7·8
+- 다음: M1-14 task 8
 
 ## #0097 · 2026-12-01 · M1-14 (task 5~6 번들 로드·SAVED)
 - 계획: M1-14 / 고른 이유: `kiro-cli chat "say ok"` → `ok` 로 한도 복구 확인, INBOX 지시 순서대로 task 5 / 파일: src/viewer.js, scripts/build.mjs, tests/unit/offline.test.mjs, tests/e2e/offline.spec.mjs / 근거: offline-cache task 5~6
