@@ -48,7 +48,7 @@
 ## M2 — 실데이터·사례·보류·실측 (합격: 110·150·190·199·200대·300·800 이 출처·받은 시각과 함께 보이고, 측정값이 실제 숫자다)
 - [x] M2-01 Kiro: spec `data-snapshot` 초안(DESIGN §4.5·§4.6·§5.3 판정 결과 인용) — 합격: 파일 3개, `THE SYSTEM SHALL` ≥ 10, "no API key"·"hold"·"missing-person" 요구가 있음
 - [x] M2-02 Kiro: `scripts/fetch-kr-shelter.mjs` + `data/SOURCES.json`(주소·받은 시각·sha256·라이선스) — 합격: `npm run fetch` 뒤 `node -e "const s=require('./data/SOURCES.json');console.log(Object.keys(s).length)"` ≥ 1, `shasum -a 256 data/raw/kr-shelter/*` 가 SOURCES 값과 같음. (M0-06 에서 `kr-shelter` 가 `못 씀` 이면 확정된 대체 출처로)
-- [ ] M2-03 Kiro: 재난문자 적재(`kr-alert` 또는 M0-06 확정 출처) — 사례 날짜분 + 최신분을 `data/raw/` 에. 실종자 문자 걸러 냄. 합격: 단위 테스트 "missing-person alerts are excluded" 통과, SOURCES 에 항목 추가
+- [x] M2-03 Kiro: 재난문자 적재(`kr-alert` 또는 M0-06 확정 출처) — 사례 날짜분 + 최신분을 `data/raw/` 에. 실종자 문자 걸러 냄. 합격: 단위 테스트 "missing-person alerts are excluded" 통과, SOURCES 에 항목 추가
 - [ ] M2-04 Kiro: 사례 페이지 한국어 200~239 생성(빌드가 `data/raw/` 에서 만듦, 상태 `archive`, 원문 그대로·시간순) — 합격: `BUILD OK`, `ls dist/p/ko | grep -c "^2"` ≥ 11, 페이지마다 1,024바이트 이하
 - [ ] M2-05 사례 영어 번역(일꾼이 직접 번역해 `data/translations/` 에, 문자마다 `UNOFFICIAL TRANSLATION`) + Kiro: 빌드가 영어 200대를 만들게 — 합격: `grep -L "UNOFFICIAL" dist/p/en/2*.txt | wc -l` → `0`(표지 200 제외 가능), 번역 없는 문자는 `hold`(이유: 번역 미검수)
 - [ ] M2-06 Kiro: 대피소 페이지 150(지역 목록)·151~179(지역별)·240~249(사례 지역) 생성 — 한 페이지에 다 못 넣으면 쪽 나눔. 합격: `BUILD OK`, e2e 에서 `1,5,0` → 지역 목록, 색 버튼·다음 버튼으로 쪽 넘김
