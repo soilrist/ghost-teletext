@@ -7,9 +7,9 @@
 ## 0. 시작 전 확인 (하나라도 아니면 제출 금지)
 | # | 확인 | 어디서 | 지금 |
 |---|---|---|---|
-| a | 공개 GitHub 저장소가 있고 로그아웃 상태 브라우저로 열린다 | 주소: **미정** | 아직 없음 (ROADMAP 「감독: 공개 저장소」) |
+| a | 공개 GitHub 저장소가 있고 로그아웃 상태 브라우저로 열린다 | 주소: https://github.com/soilrist/ghost-teletext | 있음 (2026-12-04) |
 | b | 저장소 루트에 `.kiro/` 가 보이고(specs·hooks·steering) `.gitignore` 에 `.kiro` 가 없다 | 저장소 첫 화면 | 파일 6개, hooks 없음 — 미충족 |
-| c | 데모 주소가 로그인 없이 열린다 | 주소: **미정** | 아직 없음 (M2-11·M2-12) |
+| c | 데모 주소가 로그인 없이 열린다 | 주소: https://soilrist.github.io/ | 있음 (2026-12-04, soilrist.github.io 저장소에 dist 복사본) |
 | d | `LICENSE` 가 저장소에 있다 | 저장소 첫 화면 | 있음 (`MIT License`) |
 | e | README·`제출본/*.md` 에 `미정`·`TBD` 가 0개 | `grep -c "미정\|TBD" README.md 제출본/devpost-description.md 제출본/kiro-usage-writeup.md` | M3-02 에서 확인 |
 | f | `제출본/rules-checklist.md` 의 「미충족」 0줄 | 같은 폴더 | M3-98 에서 확인 |
@@ -19,7 +19,7 @@
 2. 원고: `제출본/video-script.md` — 화면 목록 표 9줄(합계 175초)과 「낭독 전문」. 영어로 읽는다.
 3. 녹화·편집: 아무 편집 앱. **음악 넣지 않는다**(무음 또는 목소리만). 길이 3분(180초) 미만 확인.
 4. 올리기: https://studio.youtube.com → 만들기 → 동영상 업로드 → 공개 범위 **공개**(일부 공개·비공개는 실격 위험) → 아동용 아님.
-5. 시크릿 창(로그아웃)으로 영상 주소가 열리는지 본다. 주소를 아래 3번 칸에 적어 둔다: **미정**
+5. 시크릿 창(로그아웃)으로 영상 주소가 열리는지 본다. 주소: https://youtu.be/bE8mZWFgKiY (2026-12-04 공개, mindkiln dev 채널)
 
 ## 2. 공개 저장소·데모 주소 (감독과 함께)
 - 저장소: https://github.com/new → **Public**. 이 폴더 그대로 올릴지 사본으로 올릴지는 DESIGN §11 대로 감독이 정한다.
