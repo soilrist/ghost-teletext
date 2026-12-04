@@ -1,21 +1,22 @@
 # How we used Kiro — Ghost Teletext
 
-All numbers below come from `docs/kiro-usage.md` (one row per Kiro call, counted by command on 2026-11-23). Nothing here is rounded up.
+All numbers below come from `docs/kiro-usage.md` (one row per Kiro instruction, 2026-11-23 to 2026-12-01; rows counted on 2026-12-04). Nothing here is rounded up.
 
 ## The rule we set for ourselves
-An automated agent loop writes the docs, but **it is not allowed to write implementation code**. Every line of code, test and build script goes through `kiro-cli chat --no-interactive --trust-all-tools "<instruction>"`. Each instruction names the spec and task number, says "follow .kiro/steering", says "mark the task checkbox", forbids `git commit` and forbids editing `docs/`, `loop/`, `tools/`. If a call fails twice, the loop stops and records a blocker instead of coding by hand (a hand edit is allowed only up to 5 lines, and the line count is logged).
+An automated agent loop writes the docs, but **it is not allowed to write implementation code**. Every line of code, test and build script goes through `kiro-cli chat --no-interactive --trust-all-tools "<instruction>"`. Each instruction names the spec and task number, says "follow .kiro/steering", says "mark the task checkbox", forbids `git commit` and forbids editing `docs/`, `loop/`, `tools/`. If a call fails twice, the loop stops and records a blocker instead of coding by hand (a hand edit is allowed only up to 5 lines, and the line count is logged; the one logged exception is a 13-line mechanical number-format replacement in a spec draft).
 
 ## What is in `.kiro/`
 - **Steering** (3 files): `product.md`, `tech.md`, `structure.md` — what the product must never claim, the size budgets (page ≤ 1,024 bytes, shell ≤ 8,192 bytes gzip), where files go.
-- **Specs**: `page-viewer` (requirements in EARS form, design, tasks). **Honest note: the first spec was written by the human during planning, before any Kiro call.** Later specs are meant to be drafted by Kiro and checked by the loop against the design doc; at the time of writing only `page-viewer` exists.
-- **Hooks**: not created yet (`.kiro/hooks/` is empty at the time of writing). Planned: rebuild-and-check-budget on page save.
+- **Specs** (4, each with requirements, design, tasks): `page-viewer`, `accessibility-settings`, `offline-cache`, `data-snapshot`. **Honest note: the first spec, `page-viewer`, was written during planning, before any Kiro call.** The other three were drafted by Kiro (one call each, all passed) and checked by the loop against the design doc. Task checkboxes today: `page-viewer` 10 of 10, `accessibility-settings` 8 of 10, `offline-cache` 8 of 9, `data-snapshot` 2 of 10.
+- **Hooks** (2 files, written by Kiro in one call): `pages-build.json` (a save under `pages/` runs `npm run build`) and `viewer-test.json` (a save of `src/viewer.js` runs `npm test`). **Honest note: we tested from the non-interactive CLI and the hook did not fire. We could not confirm that the hooks run in the IDE, so we do not claim they ran.**
 
 ## Numbers (from `docs/kiro-usage.md`)
-- Logged calls: **9 rows**, **11** CLI invocations in total (one row can cover several retries).
-- Rows that passed: **7**. Rows that failed: **2** (one timeout, one usage-limit error).
-- Hand edits by the loop after Kiro: **2 lines** in total (a font-size fix in the grid task).
-- Time-outs: the build-limits task needed 3 calls (two ran out of time), and the first navigation attempt ran out of time with no files written.
-- On 2026-11-23 the monthly usage limit was reached and every later Kiro task is waiting; we did not switch to hand-coding.
+- Logged rows: **32**. CLI invocations: **35** (one row can cover retries).
+- Rows that passed: **26**. Rows that failed: **4** (1 timeout with no files written, 3 usage-limit errors). The other **2**: one partial result (2 browser tests failing, fixed by the next call) and the hook test where the hook did not fire.
+- Hand edits by the loop after Kiro: **15 lines** in total — 2 lines for a font-size fix in the grid task, 13 lines of a mechanical number-format replacement (`102 400` → `102400`) in a spec draft.
+- Time-outs: the build-limits task needed 3 calls (two ran out of time); the first navigation attempt ran out of time with no files written; the keypad call and one offline-cache call also hit the time limit and were finished by a follow-up call.
+- Usage limit: reached on 2026-11-23 and 2026-11-30, and on 2026-12-01 the monthly limit was exhausted during the `data-snapshot` task that generates the case-replay pages (0 files kept). Work from that task onward is not built. We did not switch to hand-coding.
+- 27 commits in the repository carry a `Tool: Kiro` trailer.
 
 ## The instruction that worked best
 Navigation, part 1 — small, concrete, tells Kiro to skip exploration, names exact function and event shapes, and ends with a command that must pass. Passed in about 5 minutes 15 seconds, 3 files changed, 0 hand lines (commit `f5ef3c3`):

@@ -1,12 +1,15 @@
 # Ghost Teletext
 
-Dead tech that still gets through: disaster alerts and shelters in 1 KB pages you reach by typing three digits.
+Dead tech, brought back: a teletext viewer for the web. 1 KB pages on a 40x24 grid, opened by typing three digits.
 
-> **Snapshot, not live.** Every page shows data saved at a recorded time, with its source. It does not update by itself while you read. Official instructions always come first.
+- Demo: https://soilrist.github.io/
+- Repository: https://github.com/soilrist/ghost-teletext
+
+> **Status: viewer core only.** The viewer, the settings and the offline copy work. The alert, shelter and case pages are **not built yet**: pages 110 and 150 are placeholders that say there is no data in the snapshot. See "Not built yet" below. Official instructions always come first.
 
 ## Why teletext
 
-Teletext pages were small, fixed-size and readable on the weakest screen. When networks are crowded or slow, a page that is one kilobyte and needs one request is the part most likely to get through. Three digits, no search box, no login.
+Teletext pages were small, fixed-size and readable on the weakest screen. When networks are crowded or slow, a page that is one kilobyte is the part most likely to get through. Three digits, no search box, no login. The long-term goal is disaster alerts and shelter pages in this shape; this repository is the viewer they will run on.
 
 ## Run it
 
@@ -23,61 +26,64 @@ npm run serve
 
 ## How to use
 
-Type three digits to open a page. No mouse needed.
+Type three digits to open a page (keyboard or the on-screen keypad). No mouse needed.
 
-| Page | What it is |
+| Page | What it is today |
 |---|---|
 | 100 | Index |
 | 101 | How to use (three digits) |
-| 110 | Alert messages (latest snapshot) |
-| 111~139 | Alert message bodies |
-| 150 | Shelter areas |
-| 151~179 | Shelters by area |
-| 190 | On hold (not verified) |
-| 199 | Sources, licenses, saved time |
-| 200 | Case: cover page |
-| 201~239 | Case: that day's messages, in time order |
-| 240~249 | Case: shelters named in those messages |
-| 300~309 | World earthquakes (USGS public feed) |
-| 800 | Measurements |
-| 888 | Test screen (8 colors, blocks) |
+| 110 | Alert messages — placeholder: "No current alerts in snapshot" |
+| 150 | Shelter areas — placeholder: "No shelter data in snapshot" |
+| 199 | Sources and licences (static text) |
+| 888 | Test screen (8 colours, blocks, wide characters) |
 | 900~904 | Settings |
+| any other number | "PAGE NOT FOUND" screen with the way back to 100 |
 
-Backspace removes the last digit. Wait 10 seconds to clear an entry.
+Pages exist in English and Korean. Page 201 is an English-only fixture used by the language-fallback test. Backspace removes the last digit. Wait 10 seconds to clear an entry.
 
 ## Accessibility
 
 - Works with keyboard only. Digits open pages.
-- 901 large text, 902 high contrast, 903 language (EN/KO), 904 reduce motion. Press the number twice to switch it. Saved on this device only.
-- Pages are plain text, 1 KB each, so they load on slow networks.
+- 901 large text, 902 high contrast, 903 language (EN/KO), 904 reduce motion. Type the number again to switch it. Saved on this device only.
+- Each page also has a plain-text copy for screen readers.
+- Not tested with real screen readers on real phones yet.
 
-## Measured numbers
+## Offline
 
-Not measured yet. Page 800 shows `NOT MEASURED` for every value that has no recorded measurement, and this README will only quote values from `docs/measurements.json`, each with the date and the command that produced it. Limits the build enforces (these are limits, not measurements): page file <= 1,024 bytes, `index.html` <= 8,192 bytes gzipped, 1 request to first screen, 0 external requests.
+A service worker (`sw.js`) caches the shell and the page bundle. After the first load the pages open again without a connection.
 
-## Data sources & licences
+## Limits the build enforces
 
-Every page shows its source ID and the time the data was saved. Page 199 lists them all.
+These are limits, not measurements: page file <= 1,024 bytes, `index.html` <= 8,192 bytes gzipped, no line over 40 columns. `npm run build` fails if one is broken. No performance numbers have been measured yet, so none are quoted here.
+
+## Not built yet
+
+The index page still lists 190, 200 and 300; typing them opens the not-found screen.
+
+- Showing saved data on pages 110 (alerts) and 150 (shelters), and the detail pages after them.
+- Case replay (200+): the emergency alert messages Yeongdeok County received on 2025-03-25.
+- On-hold page 190, earthquake pages (300+), measurements page 800.
+- Automatic deploy (GitHub Actions). The demo is a hand-deployed copy of `dist/`.
+
+## Data saved in the repository (not shown on pages yet)
 
 | Source ID | What | Licence note |
 |---|---|---|
-| `kr-shelter` | Civil-defence shelter list (Ministry of the Interior and Safety, data.go.kr). A sample, not a national list: 14 provinces, as of 2021-10 or earlier | Portal states no usage restriction |
+| `kr-shelter` | Civil-defence shelter list (Ministry of the Interior and Safety, data.go.kr) | Portal states no usage restriction |
 | `kr-alert` | Emergency alert history (Ministry of the Interior and Safety) | CC BY 4.0 |
 | `usgs-quake` | Significant earthquakes, past month (USGS) | US government work, credit the source |
-| `us-nws` | US weather alerts (NWS) | US government work |
 
-Not used: `kr-temp-shelter` (no data available without an account) is shown as a "no data" page. No API keys are used or stored. English text for Korean alerts is an unofficial translation and is marked as such. Anything without a source URL, saved time and hash is put **on hold** (page 190) instead of shown as fact.
+Raw files are in `data/raw/`; source URL, saved time and hash for the two Korean sources are in `data/SOURCES.json`. `data/translations/` holds an unofficial, unreviewed English translation of 14 alert messages. No API keys are used or stored.
 
 ## How it was built with Kiro
 
-The `.kiro/` folder is part of the repository: `steering/` (product, structure, tech), `specs/` (requirements, design, tasks per feature). Implementation tasks were handed to Kiro CLI one task at a time. A log of each call, including the failed ones, is in `docs/kiro-usage.md`. Agent hooks are not added yet.
+The `.kiro/` folder is part of the repository: `steering/` (product, structure, tech), `specs/` (`page-viewer`, `accessibility-settings`, `offline-cache`, `data-snapshot`; requirements, design and tasks each) and `hooks/` (two hook files; we could not confirm them firing from the CLI). Implementation tasks were handed to Kiro CLI one task at a time. A log of each call, including the failed ones, is in `docs/kiro-usage.md`. The monthly Kiro quota ran out on 2026-12-01 during the `data-snapshot` spec, which is why the data pages are not built.
 
 ## Honest limits
 
-- A saved snapshot, not a live feed. Check official sources first.
-- The shelter data is a partial sample and old.
-- Throttled network tests are an imitation of a slow network, not a real crowded cell.
-- Nothing here is measured until page 800 and `docs/measurements.json` say so.
+- No alert or shelter data is shown by the app today.
+- When data pages are added they will be saved snapshots, not a feed that updates by itself. Check official sources first.
+- Nothing here is measured yet.
 - Not tested with real screen readers on real phones yet.
 
 ## License

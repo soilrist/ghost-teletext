@@ -1,39 +1,61 @@
-# Ghost Teletext — 영상 원고 (영어, 3분 미만)
+# Ghost Teletext — 영상 원고 (영어, 약 2분)
 
-> 상태: 초안. 측정 숫자(M2-14)·Kiro 호출 수(`docs/kiro-usage.md`)가 나오기 전이라 **숫자는 말하지 않는다** — 화면 800 과 spec 화면을 보여 주기만 한다. 숫자가 확정되면 사람이 낭독 때 화면의 값을 읽는다.
-> 음악 없음. 사례 화면(200번대)에는 농담·유령 말투 없음 (DESIGN §5.4).
-> 금지: "real-time", "live", "would have saved" 류 주장. 데이터는 스냅숏이다.
+> 상태: 실제 만든 범위만 담은 최종본(2026-12-04). 없는 화면(190·200번대·300·800)은 찍지 않는다.
+> 데모 주소: https://soilrist.github.io/ · 저장소: https://github.com/soilrist/ghost-teletext
+> 음악 없음. 측정 숫자는 말하지 않는다(측정한 적 없음).
+> 금지: "real-time", "live", "would have saved" 류 주장. hook 이 "돌았다"고 말하지 않는다(파일만 있고, 도는 것은 확인 못 함).
 
 ## 화면 목록
 
 | # | 초 | 화면 | 누를 숫자 | 내레이션 | 자막 |
 |---|---|---|---|---|---|
-| 1 | 15 | 느리게 로딩되는 무거운 화면(비교 대상 포털, 깎아내리지 않음) → 검정 화면 | — | When a disaster hits, networks jam. Heavy pages stall exactly when people need them. | Heavy pages stall when networks jam. |
-| 2 | 20 | 100 목차 | 1 0 0 | Ghost Teletext is a lifeline you put in front of that. It is plain text pages, opened by three digits. No login. No app store. | Three digits. One page. |
-| 3 | 20 | 888 시험 화면 → 777 없는 페이지 | 8 8 8, 7 7 7 | The grid, eight colours, block letters. A missing page says so, in the same shape, and points you home. | Missing page? Same shape, back to 100. |
-| 4 | 30 | 200 사례 표지 → 사례 문자 몇 건 | 2 0 0, 다음 | We replay the March 2025 Gyeongbuk wildfire in Yeongdeok: the real alert messages, verbatim, in time order, with source and time on every page. | Verbatim. Time-ordered. Sourced. |
-| 5 | 15 | 190 보류 목록 | 1 9 0 | Anything we cannot trace to a source goes on hold. We show why, not a guess. | On hold: no source, no page. |
-| 6 | 20 | 902 고대비·901 큰 글씨 → 오프라인 | 9 0 1, 9 0 1, 9 0 2, 9 0 2 | Large text and high contrast are one number away. After the first load, every page is saved on the device, so it still opens with no signal. | Offline copy. No signal needed. |
-| 7 | 15 | 800 측정값 | 8 0 0 | Page 800 shows what we measured, under which conditions. Numbers we have not measured say so. | Measured, not promised. |
-| 8 | 30 | Kiro 화면: `.kiro/specs/` 파일 목록 → spec 한 장 → `.kiro/hooks/` | — | We built it with Kiro. Specs came first: requirements, design, tasks. Steering files held our rules. Hooks rebuilt pages and checked the size budget on every save. Kiro CLI did the implementation. We checked every result. | Specs. Steering. Hooks. CLI. |
-| 9 | 10 | 100 목차, 맨 아래 상태 줄 | — | Resurrecting a 1970s idea for the worst day of the network. | Ghost Teletext |
+| 1 | 12 | 100 목차 (데모 주소 첫 화면) | — | This is Ghost Teletext. A dead 1970s screen, brought back as a small web app. Forty columns, twenty-four rows, and you open a page by typing three digits. | Three digits. One page. |
+| 2 | 7 | 101 도움말 | 1 0 1 | Page 101 is the help page. It fits on one screen. | 101 Help |
+| 3 | 9 | 888 시험 화면 | 8 8 8 | Page 888 is the test card: eight colours, block characters, and wide Korean letters. | 888 Test card |
+| 4 | 8 | 777 없는 페이지 | 7 7 7 | Page 777 does not exist. The app says so and points back to the index. | Missing page? It says so. |
+| 5 | 11 | 110 경보 (빈 스냅숏 안내) | 1 1 0 | Page 110 is the alerts page. No alert data is connected yet, so it says there are none in the snapshot. Wiring that data in is our next step. | No data yet. The page says so. |
+| 6 | 6 | 900 설정 | 9 0 0 | Page 900 lists the settings. Each one is a page number. | 900 Settings |
+| 7 | 8 | 901 큰 글씨 켬 | 9 0 1, 9 0 1 | Type 901, then 901 again, and large text turns on. | 901 Large text |
+| 8 | 7 | 902 고대비 켬 | 9 0 2, 9 0 2 | 902 does the same for high contrast. | 902 High contrast |
+| 9 | 8 | 903 한국어로 바꿈 | 9 0 3, 9 0 3 | 903 switches the language to Korean. | 903 English / Korean |
+| 10 | 6 | 100 목차 (한국어) | 1 0 0 | Back at 100, the index is now in Korean. | 100 목차 |
+| 11 | 9 | GitHub: `.kiro/specs/` 폴더 목록 (4개) | — | We built it with Kiro. The repository has four specs in the kiro specs folder. | Kiro specs: 4 |
+| 12 | 9 | GitHub: spec 파일 하나 (`page-viewer/tasks.md`) | — | Each spec has requirements, a design, and a task list. Kiro's command line tool worked through the tasks one at a time. | Requirements. Design. Tasks. |
+| 13 | 9 | GitHub: `.kiro/hooks/` (2개 파일) | — | Kiro also wrote two hook files: build when a page is saved, and test when the viewer is saved. | Kiro hooks: 2 files |
+| 14 | 9 | GitHub: `.kiro/steering/` (3개 파일) | — | Steering files hold our rules, such as the one kilobyte page limit. Kiro's monthly quota ran out before the data pages, so we shipped the tested core. | Steering. Tested core shipped. |
 
-합계: 15+20+20+30+15+20+15+30+10 = **175초** (한도 175초, 3분 미만).
+합계: 12+7+9+8+11+6+8+7+8+6+9+9+9+9 = **118초** (한도 120초). 내레이션 223단어(한도 300 미만).
 
 ## 낭독 전문 (내레이션만)
 
-When a disaster hits, networks jam. Heavy pages stall exactly when people need them.
-Ghost Teletext is a lifeline you put in front of that. It is plain text pages, opened by three digits. No login. No app store.
-The grid, eight colours, block letters. A missing page says so, in the same shape, and points you home.
-We replay the March 2025 Gyeongbuk wildfire in Yeongdeok: the real alert messages, verbatim, in time order, with source and time on every page.
-Anything we cannot trace to a source goes on hold. We show why, not a guess.
-Large text and high contrast are one number away. After the first load, every page is saved on the device, so it still opens with no signal.
-Page 800 shows what we measured, under which conditions. Numbers we have not measured say so.
-We built it with Kiro. Specs came first: requirements, design, tasks. Steering files held our rules. Hooks rebuilt pages and checked the size budget on every save. Kiro CLI did the implementation. We checked every result.
-Resurrecting a 1970s idea for the worst day of the network.
+This is Ghost Teletext.
+A dead 1970s screen, brought back as a small web app.
+Forty columns, twenty-four rows, and you open a page by typing three digits.
+Page 101 is the help page.
+It fits on one screen.
+Page 888 is the test card: eight colours, block characters, and wide Korean letters.
+Page 777 does not exist.
+The app says so and points back to the index.
+Page 110 is the alerts page.
+No alert data is connected yet, so it says there are none in the snapshot.
+Wiring that data in is our next step.
+Page 900 lists the settings.
+Each one is a page number.
+Type 901, then 901 again, and large text turns on.
+902 does the same for high contrast.
+903 switches the language to Korean.
+Back at 100, the index is now in Korean.
+We built it with Kiro.
+The repository has four specs in the kiro specs folder.
+Each spec has requirements, a design, and a task list.
+Kiro's command line tool worked through the tasks one at a time.
+Kiro also wrote two hook files: build when a page is saved, and test when the viewer is saved.
+Steering files hold our rules, such as the one kilobyte page limit.
+Kiro's monthly quota ran out before the data pages, so we shipped the tested core.
 
-## 확인 필요 (녹화 전)
-- 영덕 사례 문자 건수·날짜는 `docs/case-facts.md` 와 실제 200번대 페이지가 있어야 확정(M2-04 뒤).
-- 4번 "March 2025 Gyeongbuk wildfire" 표현은 case-facts 의 출처 있는 문장만 쓴다.
-- 8번 "Hooks" 문장은 M1-15 가 끝나야 사실이다. 안 되면 그 문장을 지운다.
-- 7번 화면은 M2-16 이 끝나야 있다.
+## 녹화 메모
+- 설정은 같은 번호를 두 번 눌러야 켜진다(901·902·903 모두). 처음 누르면 설명 페이지만 열린다.
+- 7번에서 큰 글씨를 켜면 줄이 화면 폭에 맞게 다시 나뉜다. 그대로 찍는다.
+- 5번 화면 글자는 "No current alerts in snapshot." — 자료가 아직 페이지에 연결되지 않았다는 뜻이다. 자료가 있는 것처럼 말하지 않는다.
+- 100 목차에 190·200·300 줄이 보이지만 그 번호는 누르지 않는다(아직 없는 페이지, 누르면 없는 페이지 안내가 나온다).
+- 11~14번은 로그아웃 상태 브라우저로 GitHub 공개 저장소를 연다.
